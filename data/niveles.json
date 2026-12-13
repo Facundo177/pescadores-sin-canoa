@@ -1,0 +1,250 @@
+{
+  "version": "1.0.0",
+  "idioma": "es-AR",
+  "niveles": [
+    {
+      "id": "colores",
+      "titulo": "Colores",
+      "descripcion": "Identificá cada color por su muestra visual, símbolo y nombre. Cada acierto enseña dónde aparece en la vida cotidiana.",
+      "tipoObjetivo": "color",
+      "estado": "completo",
+      "opcionesPorRonda": 4,
+      "items": [
+        {
+          "id": "rojo",
+          "etiqueta": "Rojo",
+          "consigna": "Elegí el color Rojo",
+          "valorVisual": "#C62828",
+          "contrasteTexto": "#FFFFFF",
+          "simbolo": "●",
+          "pista": "Círculo rojo",
+          "aprendizaje": "¡Muy bien! El rojo es un color primario. En la calle indica detenerse y también está en las frutillas y manzanas.",
+          "audioObjetivo": "assets/audio/colores-rojo-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-rojo-aprendizaje.mp3"
+        },
+        {
+          "id": "azul",
+          "etiqueta": "Azul",
+          "consigna": "Elegí el color Azul",
+          "valorVisual": "#1565C0",
+          "contrasteTexto": "#FFFFFF",
+          "simbolo": "▲",
+          "pista": "Triángulo azul",
+          "aprendizaje": "¡Excelente! El azul es un color primario. Lo asociamos con el cielo despejado y el agua del mar.",
+          "audioObjetivo": "assets/audio/colores-azul-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-azul-aprendizaje.mp3"
+        },
+        {
+          "id": "amarillo",
+          "etiqueta": "Amarillo",
+          "consigna": "Elegí el color Amarillo",
+          "valorVisual": "#F9A825",
+          "contrasteTexto": "#111111",
+          "simbolo": "★",
+          "pista": "Estrella amarilla",
+          "aprendizaje": "¡Correcto! El amarillo es un color primario muy luminoso, como el sol, los limones y los girasoles.",
+          "audioObjetivo": "assets/audio/colores-amarillo-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-amarillo-aprendizaje.mp3"
+        },
+        {
+          "id": "verde",
+          "etiqueta": "Verde",
+          "consigna": "Elegí el color Verde",
+          "valorVisual": "#2E7D32",
+          "contrasteTexto": "#FFFFFF",
+          "simbolo": "■",
+          "pista": "Cuadrado verde",
+          "aprendizaje": "¡Genial! El verde se forma mezclando azul y amarillo. Es el color de las hojas de los árboles y el pasto.",
+          "audioObjetivo": "assets/audio/colores-verde-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-verde-aprendizaje.mp3"
+        },
+        {
+          "id": "naranja",
+          "etiqueta": "Naranja",
+          "consigna": "Elegí el color Naranja",
+          "valorVisual": "#EF6C00",
+          "contrasteTexto": "#111111",
+          "simbolo": "◆",
+          "pista": "Rombo naranja",
+          "aprendizaje": "¡Bien hecho! El naranja nace de mezclar rojo y amarillo. Lleva el nombre de la fruta y de las zanahorias.",
+          "audioObjetivo": "assets/audio/colores-naranja-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-naranja-aprendizaje.mp3"
+        },
+        {
+          "id": "violeta",
+          "etiqueta": "Violeta",
+          "consigna": "Elegí el color Violeta",
+          "valorVisual": "#6A1B9A",
+          "contrasteTexto": "#FFFFFF",
+          "simbolo": "✚",
+          "pista": "Cruz violeta",
+          "aprendizaje": "¡Acertaste! El violeta se obtiene mezclando rojo y azul. Se ve en las flores de lavanda y en las uvas.",
+          "audioObjetivo": "assets/audio/colores-violeta-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-violeta-aprendizaje.mp3"
+        }
+      ]
+    },
+    {
+      "id": "vocabulario",
+      "titulo": "Vocabulario básico",
+      "descripcion": "Palabras cotidianas claras y útiles para asociar significado y uso diario.",
+      "tipoObjetivo": "palabra",
+      "estado": "base",
+      "opcionesPorRonda": 4,
+      "items": [
+        {
+          "id": "agua",
+          "etiqueta": "Agua",
+          "consigna": "Elegí la palabra Agua",
+          "valorVisual": "Agua",
+          "simbolo": "💧",
+          "pista": "Palabra cotidiana",
+          "aprendizaje": "¡Bien! El agua es esencial para hidratarnos todos los días y cuidar la vida.",
+          "audioObjetivo": "assets/audio/vocabulario-agua-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/vocabulario-agua-aprendizaje.mp3"
+        },
+        {
+          "id": "casa",
+          "etiqueta": "Casa",
+          "consigna": "Elegí la palabra Casa",
+          "valorVisual": "Casa",
+          "simbolo": "🏠",
+          "pista": "Palabra cotidiana",
+          "aprendizaje": "¡Correcto! Casa nombra el lugar donde vivimos y descansamos.",
+          "audioObjetivo": "assets/audio/vocabulario-casa-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/vocabulario-casa-aprendizaje.mp3"
+        },
+        {
+          "id": "libro",
+          "etiqueta": "Libro",
+          "consigna": "Elegí la palabra Libro",
+          "valorVisual": "Libro",
+          "simbolo": "📖",
+          "pista": "Palabra cotidiana",
+          "aprendizaje": "¡Muy bien! Un libro guarda historias, conocimientos y palabras para leer.",
+          "audioObjetivo": "assets/audio/vocabulario-libro-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/vocabulario-libro-aprendizaje.mp3"
+        },
+        {
+          "id": "sol",
+          "etiqueta": "Sol",
+          "consigna": "Elegí la palabra Sol",
+          "valorVisual": "Sol",
+          "simbolo": "☀",
+          "pista": "Palabra cotidiana",
+          "aprendizaje": "¡Excelente! El sol nos da luz y calor durante el día.",
+          "audioObjetivo": "assets/audio/vocabulario-sol-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/vocabulario-sol-aprendizaje.mp3"
+        }
+      ]
+    },
+    {
+      "id": "letras",
+      "titulo": "Letras",
+      "descripcion": "Reconocé vocales y letras iniciales con lectura clara y apoyo sonoro.",
+      "tipoObjetivo": "letra",
+      "estado": "base",
+      "opcionesPorRonda": 4,
+      "items": [
+        {
+          "id": "letra-a",
+          "etiqueta": "A",
+          "consigna": "Elegí la letra A",
+          "valorVisual": "A",
+          "simbolo": "A",
+          "pista": "Primera vocal",
+          "aprendizaje": "¡Bien! La A es la primera letra del abecedario y una vocal abierta, como en Árbol.",
+          "audioObjetivo": "assets/audio/letras-a-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-a-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-e",
+          "etiqueta": "E",
+          "consigna": "Elegí la letra E",
+          "valorVisual": "E",
+          "simbolo": "E",
+          "pista": "Segunda vocal",
+          "aprendizaje": "¡Correcto! La E es la segunda vocal y comienza palabras como Estrella.",
+          "audioObjetivo": "assets/audio/letras-e-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-e-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-m",
+          "etiqueta": "M",
+          "consigna": "Elegí la letra M",
+          "valorVisual": "M",
+          "simbolo": "M",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La M suena juntando los labios y abre palabras como Mano y Mesa.",
+          "audioObjetivo": "assets/audio/letras-m-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-m-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-s",
+          "etiqueta": "S",
+          "consigna": "Elegí la letra S",
+          "valorVisual": "S",
+          "simbolo": "S",
+          "pista": "Consonante",
+          "aprendizaje": "¡Genial! La S tiene un sonido suave y aparece en Sol y Sonrisa.",
+          "audioObjetivo": "assets/audio/letras-s-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-s-aprendizaje.mp3"
+        }
+      ]
+    },
+    {
+      "id": "numeros",
+      "titulo": "Números",
+      "descripcion": "Practicá el reconocimiento de números básicos y su significado.",
+      "tipoObjetivo": "numero",
+      "estado": "base",
+      "opcionesPorRonda": 4,
+      "items": [
+        {
+          "id": "num-1",
+          "etiqueta": "1",
+          "consigna": "Elegí el número 1",
+          "valorVisual": "1",
+          "simbolo": "1",
+          "pista": "Uno",
+          "aprendizaje": "¡Bien! El 1 representa una sola unidad, como una luna en el cielo.",
+          "audioObjetivo": "assets/audio/numeros-1-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-1-aprendizaje.mp3"
+        },
+        {
+          "id": "num-2",
+          "etiqueta": "2",
+          "consigna": "Elegí el número 2",
+          "valorVisual": "2",
+          "simbolo": "2",
+          "pista": "Dos",
+          "aprendizaje": "¡Correcto! El 2 representa un par, como dos manos o dos zapatos.",
+          "audioObjetivo": "assets/audio/numeros-2-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-2-aprendizaje.mp3"
+        },
+        {
+          "id": "num-3",
+          "etiqueta": "3",
+          "consigna": "Elegí el número 3",
+          "valorVisual": "3",
+          "simbolo": "3",
+          "pista": "Tres",
+          "aprendizaje": "¡Muy bien! Un triángulo tiene exactamente 3 lados y 3 puntas.",
+          "audioObjetivo": "assets/audio/numeros-3-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-3-aprendizaje.mp3"
+        },
+        {
+          "id": "num-4",
+          "etiqueta": "4",
+          "consigna": "Elegí el número 4",
+          "valorVisual": "4",
+          "simbolo": "4",
+          "pista": "Cuatro",
+          "aprendizaje": "¡Excelente! Un cuadrado tiene 4 lados iguales y el año tiene 4 estaciones.",
+          "audioObjetivo": "assets/audio/numeros-4-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-4-aprendizaje.mp3"
+        }
+      ]
+    }
+  ]
+}

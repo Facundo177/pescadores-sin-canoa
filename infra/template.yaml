@@ -1,0 +1,187 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Reflejos accesibles: aprender jugando (MVP Hackathon Reto 4).
+  Arquitectura serverless en AWS: S3 + CloudFront + API Gateway + Lambda + DynamoDB + Polly + Bedrock (opcional).
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Default: amazon.nova-lite-v1:0
+    Description: ID del modelo de Amazon Bedrock para generar palabras nuevas (opcional).
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 256
+    Environment:
+      Variables:
+        PUNTAJES_TABLE: !Ref TablaPuntajes
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+
+Resources:
+  # 1. Almacenamiento estático (HTML, CSS, JS y audios MP3 de Polly)
+  SitioWebBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  CloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-oac'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # 2. Distribución HTTPS global con Amazon CloudFront
+  SitioWebDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        Origins:
+          - Id: S3Origin
+            DomainName: !GetAtt SitioWebBucket.RegionalDomainName
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+            OriginAccessControlId: !GetAtt CloudFrontOAC.Id
+        DefaultCacheBehavior:
+          TargetOriginId: S3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          ForwardedValues:
+            QueryString: false
+        CustomErrorResponses:
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+
+  SitioWebBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SitioWebBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: PermitirCloudFrontOAC
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${SitioWebBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${SitioWebDistribution}'
+
+  # 3. Base de datos NoSQL sin servidores para la tabla de líderes
+  TablaPuntajes:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: nivelId
+          AttributeType: S
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: nivelId
+          KeyType: HASH
+        - AttributeName: id
+          KeyType: RANGE
+
+  # 4. API HTTP con Amazon API Gateway
+  JuegoHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+
+  # 5. AWS Lambda para guardar y consultar puntajes
+  GuardarPuntajeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/
+      Handler: puntajes.guardar_puntaje
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref TablaPuntajes
+      Events:
+        GuardarPuntaje:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JuegoHttpApi
+            Path: /puntajes
+            Method: POST
+
+  ListarPuntajesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/
+      Handler: puntajes.listar_puntajes
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref TablaPuntajes
+      Events:
+        ListarPuntajes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JuegoHttpApi
+            Path: /puntajes
+            Method: GET
+
+  # 6. AWS Lambda opcional con Amazon Bedrock para generar palabras nuevas
+  GenerarPalabrasFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/
+      Handler: bedrock_palabras.generar_palabras
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:Converse
+              Resource: '*'
+      Events:
+        GenerarPalabras:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JuegoHttpApi
+            Path: /palabras
+            Method: POST
+
+Outputs:
+  CloudFrontUrl:
+    Description: URL pública HTTPS del juego distribuido con CloudFront
+    Value: !Sub 'https://${SitioWebDistribution.DomainName}'
+  S3BucketName:
+    Description: Bucket S3 para subir dist/ (HTML, CSS, JS y audios de Polly)
+    Value: !Ref SitioWebBucket
+  ApiGatewayUrl:
+    Description: URL base de API Gateway (configurar como VITE_API_BASE_URL)
+    Value: !Sub 'https://${JuegoHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  DynamoTableName:
+    Description: Nombre de la tabla de líderes en DynamoDB
+    Value: !Ref TablaPuntajes

@@ -1,0 +1,18 @@
+{
+  "name": "reflejos-accesibles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Juego web accesible por niveles (Reflejos accesibles: aprender jugando) - MVP Hackathon Reto 4",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
+}
