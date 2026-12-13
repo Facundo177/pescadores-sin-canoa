@@ -49,6 +49,10 @@
               <input type="checkbox" id="pref-vibracion" />
               <span>Vibración en celular (baja visión)</span>
             </label>
+            <label class="control-check">
+              <input type="checkbox" id="pref-modo-pictografico" />
+              <span>Modo pictográfico / auditivo</span>
+            </label>
           </fieldset>
 
           <fieldset class="grupo-pref">
@@ -76,13 +80,26 @@
               <input type="checkbox" id="pref-modo-cognitivo" />
               <span>Modo cognitivo (simple, máx. 3 opciones)</span>
             </label>
-            <label class="control-check">
-              <input type="checkbox" id="pref-temporizador" />
-              <span>Activar temporizador opcional (20 s)</span>
-            </label>
+            <div class="control-select">
+              <label for="pref-tiempo">Ritmo de las rondas</label>
+              <select id="pref-tiempo">
+                <option value="0" selected>Sin temporizador</option>
+                <option value="10">Rápido (10 s)</option>
+                <option value="20">Normal (20 s)</option>
+                <option value="30">Relajado (30 s)</option>
+              </select>
+            </div>
             <p id="aviso-cognitivo-timer" class="nota-pref" hidden>
               El modo cognitivo mantiene el temporizador desactivado para evitar apuros.
             </p>
+            <div class="control-select">
+              <label for="pref-idioma-contenido">Idioma del contenido</label>
+              <select id="pref-idioma-contenido">
+                <option value="es" selected>Español</option>
+                <option value="en">Inglés</option>
+                <option value="pt">Portugués</option>
+              </select>
+            </div>
           </fieldset>
         </div>
       </div>

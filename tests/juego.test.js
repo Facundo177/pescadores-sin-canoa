@@ -9,7 +9,8 @@ import {
   obtenerResumenPartida,
   obtenerRondaActual
 } from '../web/js/juego.js';
-import { validarCatalogoNiveles } from '../web/js/niveles.js';
+import { localizarCatalogo, validarCatalogoNiveles } from '../web/js/niveles.js';
+import { normalizarPreferencias } from '../web/js/accesibilidad.js';
 
 const NIVEL_DEMO = {
   id: 'colores',
@@ -120,5 +121,52 @@ describe('Contrato de datos (data/niveles.json)', () => {
     expect(validacion.errores).toEqual([]);
     const ids = validacion.niveles.map((n) => n.id);
     expect(ids).toEqual(expect.arrayContaining(['colores', 'vocabulario', 'letras', 'numeros']));
+  });
+});
+
+describe('Preferencias de ritmo e idioma', () => {
+  it('normaliza las duraciones disponibles y mantiene el modo cognitivo sin tiempo', () => {
+    expect(normalizarPreferencias({ duracionTemporizadorSeg: 30 }).duracionTemporizadorSeg).toBe(30);
+    expect(normalizarPreferencias({ duracionTemporizadorSeg: 30 }).temporizadorActivo).toBe(true);
+
+    const cognitiva = normalizarPreferencias({
+      modoCognitivo: true,
+      duracionTemporizadorSeg: 10
+    });
+    expect(cognitiva.temporizadorActivo).toBe(false);
+  });
+
+  it('acepta solo idiomas de contenido disponibles', () => {
+    expect(normalizarPreferencias({ idiomaContenido: 'en' }).idiomaContenido).toBe('en');
+    expect(normalizarPreferencias({ idiomaContenido: 'pt' }).idiomaContenido).toBe('pt');
+    expect(normalizarPreferencias({ idiomaContenido: 'fr' }).idiomaContenido).toBe('es');
+  });
+
+  it('normaliza el modo pictográfico sin alterar el texto ni la voz', () => {
+    expect(normalizarPreferencias({ modoPictografico: true }).modoPictografico).toBe(true);
+    expect(normalizarPreferencias({ modoPictografico: false }).modoPictografico).toBe(false);
+  });
+
+  it('localiza solo las palabras objetivo y conserva las instrucciones en español', () => {
+    const catalogo = [{
+      id: 'colores',
+      titulo: 'Colores',
+      items: [{
+        id: 'rojo',
+        etiqueta: 'Rojo',
+        consigna: 'Elegí el color Rojo',
+        pista: 'Círculo rojo',
+        aprendizaje: 'El rojo es un color primario.',
+        traducciones: {
+          en: { etiqueta: 'Red' }
+        }
+      }]
+    }];
+
+    const localizado = localizarCatalogo(catalogo, 'en');
+    expect(localizado[0].items[0].etiqueta).toBe('Red');
+    expect(localizado[0].items[0].consigna).toBe('Elegí el color Rojo');
+    expect(localizado[0].items[0].pista).toBe('Círculo rojo');
+    expect(localizado[0].items[0].aprendizaje).toBe('El rojo es un color primario.');
   });
 });

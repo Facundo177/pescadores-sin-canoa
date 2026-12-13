@@ -85,6 +85,30 @@ export function validarCatalogoNiveles(data) {
  * @param {string} [url='/data/niveles.json']
  * @returns {Promise<{ version: string, idioma: string, niveles: Array<object> }>}
  */
+export function localizarCatalogo(catalogo, idioma) {
+  if (!Array.isArray(catalogo) || idioma === 'es') {
+    return catalogo.map((nivel) => ({
+      ...nivel,
+      items: nivel.items.map((item) => ({ ...item }))
+    }));
+  }
+
+  return catalogo.map((nivel) => ({
+    ...nivel,
+    items: nivel.items.map((item) => {
+      const traduccion = item.traducciones && item.traducciones[idioma];
+      if (!traduccion) return { ...item };
+
+      return {
+        ...item,
+        etiqueta: traduccion.etiqueta,
+        audioObjetivo: undefined,
+        audioAprendizaje: undefined
+      };
+    })
+  }));
+}
+
 export async function cargarNiveles(url = '/data/niveles.json') {
   const respuesta = await fetch(url, {
     headers: { Accept: 'application/json' }

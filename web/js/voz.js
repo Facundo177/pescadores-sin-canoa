@@ -94,23 +94,26 @@ function reproducirAudioArchivo(url) {
  * @param {string} texto
  * @returns {boolean}
  */
-function hablarConWebSpeech(texto) {
+function hablarConWebSpeech(texto, idioma = 'es') {
   if (!texto || !soportaWebSpeech()) {
     return false;
   }
 
   try {
     const utterance = new window.SpeechSynthesisUtterance(texto);
-    utterance.lang = 'es-AR';
+    const idiomas = { es: 'es-AR', en: 'en-US', pt: 'pt-BR' };
+    const lang = idiomas[idioma] || idiomas.es;
+    utterance.lang = lang;
     utterance.rate = 0.95;
     utterance.pitch = 1;
 
     const voces = window.speechSynthesis.getVoices();
-    const vozEs =
-      voces.find((v) => v.lang && v.lang.toLowerCase().startsWith('es-ar')) ||
-      voces.find((v) => v.lang && v.lang.toLowerCase().startsWith('es'));
-    if (vozEs) {
-      utterance.voice = vozEs;
+    const prefijo = lang.toLowerCase().split('-')[0];
+    const vozIdioma =
+      voces.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase())) ||
+      voces.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefijo));
+    if (vozIdioma) {
+      utterance.voice = vozIdioma;
     }
 
     window.speechSynthesis.speak(utterance);
@@ -122,10 +125,10 @@ function hablarConWebSpeech(texto) {
 
 /**
  * Lee en voz alta una consigna o aprendizaje usando Polly primero y Web Speech como respaldo.
- * @param {{ texto: string, audioUrl?: string, habilitado?: boolean }} opciones
+ * @param {{ texto: string, audioUrl?: string, habilitado?: boolean, idioma?: 'es'|'en'|'pt' }} opciones
  * @returns {Promise<{ metodo: 'polly' | 'webspeech' | 'silencio' }>}
  */
-export async function hablar({ texto, audioUrl, habilitado = true }) {
+export async function hablar({ texto, audioUrl, habilitado = true, idioma = 'es' }) {
   detenerVoz();
 
   if (!habilitado) {
@@ -139,7 +142,7 @@ export async function hablar({ texto, audioUrl, habilitado = true }) {
     }
   }
 
-  if (hablarConWebSpeech(texto)) {
+  if (hablarConWebSpeech(texto, idioma)) {
     return { metodo: 'webspeech' };
   }
 

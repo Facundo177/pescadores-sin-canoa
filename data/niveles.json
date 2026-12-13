@@ -13,6 +13,20 @@
         {
           "id": "rojo",
           "etiqueta": "Rojo",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Red",
+              "consigna": "Choose the color Red",
+              "pista": "Red circle",
+              "aprendizaje": "Very good! Red is a primary color. It means stop on the road and is found in strawberries and apples."
+            },
+            "pt": {
+              "etiqueta": "Vermelho",
+              "consigna": "Escolha a cor Vermelho",
+              "pista": "Círculo vermelho",
+              "aprendizaje": "Muito bem! O vermelho é uma cor primária. Na rua indica parar e também está em morangos e maçãs."
+            }
+          },
           "consigna": "Elegí el color Rojo",
           "valorVisual": "#C62828",
           "contrasteTexto": "#FFFFFF",
@@ -25,6 +39,20 @@
         {
           "id": "azul",
           "etiqueta": "Azul",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Blue",
+              "consigna": "Choose the color Blue",
+              "pista": "Blue triangle",
+              "aprendizaje": "Excellent! Blue is a primary color. We associate it with a clear sky and the sea."
+            },
+            "pt": {
+              "etiqueta": "Azul",
+              "consigna": "Escolha a cor Azul",
+              "pista": "Triângulo azul",
+              "aprendizaje": "Excelente! O azul é uma cor primária. Associamos com o céu claro e o mar."
+            }
+          },
           "consigna": "Elegí el color Azul",
           "valorVisual": "#1565C0",
           "contrasteTexto": "#FFFFFF",
@@ -37,6 +65,20 @@
         {
           "id": "amarillo",
           "etiqueta": "Amarillo",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Yellow",
+              "consigna": "Choose the color Yellow",
+              "pista": "Yellow star",
+              "aprendizaje": "Correct! Yellow is a bright primary color, like the sun, lemons and sunflowers."
+            },
+            "pt": {
+              "etiqueta": "Amarelo",
+              "consigna": "Escolha a cor Amarelo",
+              "pista": "Estrela amarela",
+              "aprendizaje": "Correto! O amarelo é uma cor primária muito luminosa, como o sol, limões e girassóis."
+            }
+          },
           "consigna": "Elegí el color Amarillo",
           "valorVisual": "#F9A825",
           "contrasteTexto": "#111111",
@@ -49,6 +91,20 @@
         {
           "id": "verde",
           "etiqueta": "Verde",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Green",
+              "consigna": "Choose the color Green",
+              "pista": "Green square",
+              "aprendizaje": "Great! Green is made by mixing blue and yellow. It is the color of leaves and grass."
+            },
+            "pt": {
+              "etiqueta": "Verde",
+              "consigna": "Escolha a cor Verde",
+              "pista": "Quadrado verde",
+              "aprendizaje": "Ótimo! O verde é formado pela mistura de azul e amarelo. É a cor das folhas e da grama."
+            }
+          },
           "consigna": "Elegí el color Verde",
           "valorVisual": "#2E7D32",
           "contrasteTexto": "#FFFFFF",
@@ -61,6 +117,20 @@
         {
           "id": "naranja",
           "etiqueta": "Naranja",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Orange",
+              "consigna": "Choose the color Orange",
+              "pista": "Orange diamond",
+              "aprendizaje": "Well done! Orange is made by mixing red and yellow. It shares a name with the fruit and carrots."
+            },
+            "pt": {
+              "etiqueta": "Laranja",
+              "consigna": "Escolha a cor Laranja",
+              "pista": "Losango laranja",
+              "aprendizaje": "Muito bem! O laranja nasce da mistura de vermelho e amarelo. É o nome da fruta e das cenouras."
+            }
+          },
           "consigna": "Elegí el color Naranja",
           "valorVisual": "#EF6C00",
           "contrasteTexto": "#111111",
@@ -73,6 +143,20 @@
         {
           "id": "violeta",
           "etiqueta": "Violeta",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Purple",
+              "consigna": "Choose the color Purple",
+              "pista": "Purple cross",
+              "aprendizaje": "You got it! Purple is made by mixing red and blue. It appears in lavender flowers and grapes."
+            },
+            "pt": {
+              "etiqueta": "Roxo",
+              "consigna": "Escolha a cor Roxo",
+              "pista": "Cruz roxa",
+              "aprendizaje": "Acertou! O roxo é obtido misturando vermelho e azul. Aparece em lavandas e uvas."
+            }
+          },
           "consigna": "Elegí el color Violeta",
           "valorVisual": "#6A1B9A",
           "contrasteTexto": "#FFFFFF",
@@ -202,7 +286,21 @@
       "items": [
         {
           "id": "num-1",
-          "etiqueta": "1",
+          "etiqueta": "Uno",
+          "traducciones": {
+            "en": {
+              "etiqueta": "One",
+              "consigna": "Choose the number 1",
+              "pista": "One",
+              "aprendizaje": "Good! 1 represents one single unit, like one moon in the sky."
+            },
+            "pt": {
+              "etiqueta": "Um",
+              "consigna": "Escolha o número 1",
+              "pista": "Um",
+              "aprendizaje": "Bem! O número 1 representa uma única unidade, como uma lua no céu."
+            }
+          },
           "consigna": "Elegí el número 1",
           "valorVisual": "1",
           "simbolo": "1",
@@ -213,7 +311,21 @@
         },
         {
           "id": "num-2",
-          "etiqueta": "2",
+          "etiqueta": "Dos",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Two",
+              "consigna": "Choose the number 2",
+              "pista": "Two",
+              "aprendizaje": "Correct! 2 represents a pair, like two hands or two shoes."
+            },
+            "pt": {
+              "etiqueta": "Dois",
+              "consigna": "Escolha o número 2",
+              "pista": "Dois",
+              "aprendizaje": "Correto! O número 2 representa um par, como duas mãos ou dois sapatos."
+            }
+          },
           "consigna": "Elegí el número 2",
           "valorVisual": "2",
           "simbolo": "2",
@@ -224,7 +336,21 @@
         },
         {
           "id": "num-3",
-          "etiqueta": "3",
+          "etiqueta": "Tres",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Three",
+              "consigna": "Choose the number 3",
+              "pista": "Three",
+              "aprendizaje": "Very good! A triangle has exactly 3 sides and 3 corners."
+            },
+            "pt": {
+              "etiqueta": "Três",
+              "consigna": "Escolha o número 3",
+              "pista": "Três",
+              "aprendizaje": "Muito bem! Um triângulo tem exatamente 3 lados e 3 pontas."
+            }
+          },
           "consigna": "Elegí el número 3",
           "valorVisual": "3",
           "simbolo": "3",
@@ -235,7 +361,21 @@
         },
         {
           "id": "num-4",
-          "etiqueta": "4",
+          "etiqueta": "Cuatro",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Four",
+              "consigna": "Choose the number 4",
+              "pista": "Four",
+              "aprendizaje": "Excellent! A square has 4 equal sides and a year has 4 seasons."
+            },
+            "pt": {
+              "etiqueta": "Quatro",
+              "consigna": "Escolha o número 4",
+              "pista": "Quatro",
+              "aprendizaje": "Excelente! Um quadrado tem 4 lados iguais e o ano tem 4 estações."
+            }
+          },
           "consigna": "Elegí el número 4",
           "valorVisual": "4",
           "simbolo": "4",
@@ -243,6 +383,56 @@
           "aprendizaje": "¡Excelente! Un cuadrado tiene 4 lados iguales y el año tiene 4 estaciones.",
           "audioObjetivo": "assets/audio/numeros-4-objetivo.mp3",
           "audioAprendizaje": "assets/audio/numeros-4-aprendizaje.mp3"
+        },
+        {
+          "id": "num-5",
+          "etiqueta": "Cinco",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Five",
+              "consigna": "Choose the number 5",
+              "pista": "Five",
+              "aprendizaje": "Great! One hand has 5 fingers and a starfish can have 5 arms."
+            },
+            "pt": {
+              "etiqueta": "Cinco",
+              "consigna": "Escolha o número 5",
+              "pista": "Cinco",
+              "aprendizaje": "Ótimo! Uma mão tem 5 dedos e uma estrela-do-mar pode ter 5 braços."
+            }
+          },
+          "consigna": "Elegí el número 5",
+          "valorVisual": "5",
+          "simbolo": "5",
+          "pista": "Cinco",
+          "aprendizaje": "¡Muy bien! Una mano tiene 5 dedos y una estrella de mar puede tener 5 brazos.",
+          "audioObjetivo": "assets/audio/numeros-5-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-5-aprendizaje.mp3"
+        },
+        {
+          "id": "num-6",
+          "etiqueta": "Seis",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Six",
+              "consigna": "Choose the number 6",
+              "pista": "Six",
+              "aprendizaje": "Excellent! A die has 6 faces and an insect has 6 legs."
+            },
+            "pt": {
+              "etiqueta": "Seis",
+              "consigna": "Escolha o número 6",
+              "pista": "Seis",
+              "aprendizaje": "Excelente! Um dado tem seis faces e um inseto pode ter 6 patas."
+            }
+          },
+          "consigna": "Elegí el número 6",
+          "valorVisual": "6",
+          "simbolo": "6",
+          "pista": "Seis",
+          "aprendizaje": "¡Excelente! Un dado tiene 6 caras y un insecto puede tener 6 patas.",
+          "audioObjetivo": "assets/audio/numeros-6-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-6-aprendizaje.mp3"
         }
       ]
     }

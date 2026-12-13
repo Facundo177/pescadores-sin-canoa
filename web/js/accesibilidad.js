@@ -13,10 +13,13 @@ export const PREFERENCIAS_POR_DEFECTO = {
   letraGrande: false,
   lecturaVoz: true,
   vibracionBajaVision: false,
+  modoPictografico: false,
   modoSwitch: false,
   velocidadEscaneoMs: 2200,
   modoCognitivo: false,
-  temporizadorActivo: false
+  temporizadorActivo: false,
+  duracionTemporizadorSeg: 0,
+  idiomaContenido: 'es'
 };
 
 /**
@@ -34,16 +37,28 @@ export function normalizarPreferencias(raw = {}) {
   combinadas.letraGrande = Boolean(combinadas.letraGrande);
   combinadas.lecturaVoz = Boolean(combinadas.lecturaVoz);
   combinadas.vibracionBajaVision = Boolean(combinadas.vibracionBajaVision);
+  combinadas.modoPictografico = Boolean(combinadas.modoPictografico);
   combinadas.modoSwitch = Boolean(combinadas.modoSwitch);
   combinadas.modoCognitivo = Boolean(combinadas.modoCognitivo);
 
   const velocidad = Number(combinadas.velocidadEscaneoMs);
   combinadas.velocidadEscaneoMs = [1500, 2200, 3200].includes(velocidad) ? velocidad : 2200;
 
+  const duracionTemporizador = Number(combinadas.duracionTemporizadorSeg);
+  combinadas.duracionTemporizadorSeg = [0, 10, 20, 30].includes(duracionTemporizador)
+    ? duracionTemporizador
+    : (combinadas.temporizadorActivo ? 20 : 0);
+  combinadas.temporizadorActivo =
+    combinadas.duracionTemporizadorSeg > 0 && !combinadas.modoCognitivo;
+
+  combinadas.idiomaContenido = ['es', 'en', 'pt'].includes(combinadas.idiomaContenido)
+    ? combinadas.idiomaContenido
+    : 'es';
+
   // Regla de accesibilidad cognitiva: nunca forzar temporizador activo.
-  combinadas.temporizadorActivo = combinadas.modoCognitivo
-    ? false
-    : Boolean(combinadas.temporizadorActivo);
+  if (combinadas.modoCognitivo) {
+    combinadas.temporizadorActivo = false;
+  }
 
   return combinadas;
 }
@@ -88,6 +103,7 @@ export function aplicarPreferenciasDOM(prefs, root = document.documentElement) {
   if (!root) return;
   root.classList.toggle('pref-alto-contraste', Boolean(prefs.altoContraste));
   root.classList.toggle('pref-letra-grande', Boolean(prefs.letraGrande));
+  root.classList.toggle('pref-modo-pictografico', Boolean(prefs.modoPictografico));
   root.classList.toggle('pref-modo-switch', Boolean(prefs.modoSwitch));
   root.classList.toggle('pref-modo-cognitivo', Boolean(prefs.modoCognitivo));
 }

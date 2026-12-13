@@ -151,10 +151,11 @@ export async function obtenerRanking(nivelId = 'colores', deps = {}) {
  * Solicita palabras nuevas generadas con Amazon Bedrock (vía API Gateway + Lambda).
  * Si no hay backend configurado, devuelve origen 'lista_fija' para usar data/niveles.json.
  * @param {string} [nivelId='vocabulario']
- * @param {{ cantidad?: number, apiUrl?: string, fetchImpl?: typeof fetch }} [deps]
+ * @param {{ cantidad?: number, idioma?: 'es'|'en'|'pt', apiUrl?: string, fetchImpl?: typeof fetch }} [deps]
  */
 export async function solicitarPalabrasBedrock(nivelId = 'vocabulario', deps = {}) {
   const cantidad = deps.cantidad ?? 4;
+  const idioma = deps.idioma ?? 'es';
   const apiUrl = deps.apiUrl !== undefined ? deps.apiUrl : obtenerApiBaseUrl();
   const fetchImpl = deps.fetchImpl || globalThis.fetch;
 
@@ -168,7 +169,7 @@ export async function solicitarPalabrasBedrock(nivelId = 'vocabulario', deps = {
   const respuesta = await fetchImpl(`${apiUrl}/palabras`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ nivelId, cantidad })
+    body: JSON.stringify({ nivelId, cantidad, idioma })
   });
 
   const json = await respuesta.json().catch(() => ({}));

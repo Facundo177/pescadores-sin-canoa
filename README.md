@@ -1,128 +1,154 @@
-# Reflejos accesibles: aprender jugando
+# Reflejos Accesibles
 
-MVP funcional para el **Hackathon (Reto 4: Videojuegos con impacto social)** desarrollado por el equipo **pescadores-sin-canoa**.
+> Un juego de vocabulario donde gana quien sabe la respuesta, no quien mueve la mano más rápido.
 
-Un juego web accesible por niveles donde aparece un objetivo (color, palabra, letra o número) y la persona lo selecciona entre varias opciones. Cada acierto enseña algo breve y el jugador elige cómo jugar según sus necesidades, respaldado por una arquitectura serverless en **AWS**.
+## La idea
 
----
+**Reflejos Accesibles** es un juego web educativo. En la pantalla aparecen objetivos (colores y números) y hay que seleccionar el correcto para aprender vocabulario con imagen y sonido. La interfaz estará en español de forma predeterminada, mientras que el contenido de aprendizaje podrá seleccionarse en inglés, español o portugués. Cada partida suma puntaje y puede entrar en una tabla de líderes.
 
-## Stack y servicios utilizados
+A diferencia de un juego de reflejos tradicional, el tiempo se puede ajustar o desactivar y se puede jugar con mouse, pantalla táctil, teclado o un solo botón. Así, cada persona juega a su ritmo y lo que cuenta es lo que aprendió.
 
-### Frontend y navegador
-- **HTML, CSS y JavaScript modular** con **Vite** (sin framework externo, simple de mantener).
-- **CSS con variables** para alto contraste y letra grande.
-- **ARIA y navegación por teclado** para lector de pantalla y uso sin mouse.
-- **Web Speech API** como respaldo de lectura por voz cuando no hay MP3 de Polly disponible.
-- **Vibration API** (`web/js/haptica.js`) para retroalimentación háptica en celulares en modalidad de baja visión.
+Está pensado para chicos de 6 a 10 años con dificultades motrices y se publica en la web con servicios de AWS.
 
-### Backend y AWS (`infra/template.yaml` + `backend/` + `scripts/`)
-- **Amazon S3:** aloja el sitio estático (`dist/`: HTML, CSS, JS, `data/niveles.json`) y los audios MP3 generados por Polly.
-- **Amazon CloudFront:** distribuye el sitio públicamente con HTTPS mediante Origin Access Control (OAC).
-- **Amazon Polly:** pre-genera los audios MP3 de consignas y aprendizajes (`scripts/generar_audios.py`), evitando llamadas en tiempo real durante la partida.
-- **Amazon API Gateway:** expone los endpoints HTTP `GET /puntajes`, `POST /puntajes` y `POST /palabras`.
-- **AWS Lambda (Python 3.12):** ejecuta la lógica para guardar puntajes, listar el ranking (`backend/puntajes.py`) y generar palabras (`backend/bedrock_palabras.py`).
-- **Amazon DynamoDB:** tabla de líderes `TablaPuntajes` con `apodo`, `puntaje`, `totalRondas`, `nivelId` y `fecha`.
-- **Amazon Bedrock (opcional):** genera palabras nuevas para el nivel de vocabulario (`POST /palabras`), con respaldo automático a la lista fija de `data/niveles.json`.
+## 1. Preguntas clave
 
----
+### ¿Quién es el usuario objetivo?
 
-## Cómo correr el proyecto en local
+Chicos de 6 a 10 años con dificultades motrices, que no pueden usar bien el mouse o la pantalla táctil, o necesitan más tiempo para responder.
 
-### Requisitos previos
-- **Node.js** 18 o superior (`npm`).
-- **Python 3** (para pruebas del backend Lambda y script de Polly; `boto3` opcional para llamar a AWS).
+### ¿Qué barrera de accesibilidad resolvemos?
 
-### Instalación y ejecución
+Los juegos de reflejos suelen exigir rapidez y precisión, así que quien se mueve distinto pierde aunque sepa la respuesta. La propuesta es tiempo ajustable (o sin límite), objetivos grandes, juego completo con teclado y un modo de un solo botón que recorre las opciones.
 
-```bash
-npm install
-npm run dev
+### ¿Qué aprendizaje concreto obtiene la persona?
+
+Aprender vocabulario asociándolo con imágenes y sonidos. Como sección inicial, el juego incluye 12 palabras básicas divididas en colores y números.
+
+Antes de empezar, la persona podrá elegir el idioma del contenido que quiere practicar:
+
+- Inglés.
+- Español.
+- Portugués.
+
+La interfaz principal seguirá estando en español. Las consignas, instrucciones, ayuda y aprendizajes también estarán en español. Solo cambiarán las palabras objetivo y las opciones entre inglés, español o portugués. El funcionamiento será similar a una práctica de vocabulario tipo Duolingo: el usuario reconoce el significado en español y elige la palabra correcta en el idioma seleccionado.
+
+Para comprobar el aprendizaje, se hace la misma prueba corta antes y después de jugar. Sin ese dato, decimos que el juego "busca enseñar", no que "enseña".
+
+### Progresión de niveles
+
+- **Nivel de entrada:** colores y números. Son conceptos básicos, visuales y fáciles de asociar con una imagen y una palabra.
+- **Nivel medio:** vocabulario cotidiano, letras y categorías simples, como animales, objetos de la casa, alimentos y acciones.
+- **Nivel avanzado:** frases y situaciones cotidianas. La persona relaciona varias palabras, elige la respuesta adecuada según una imagen o audio y completa asociaciones simples de significado.
+
+### Contenido inicial: 12 palabras
+
+El nivel de entrada combina seis colores y seis números. Estas palabras serán el conjunto base verificable en los tres idiomas disponibles.
+
+| Español | Inglés | Portugués |
+| --- | --- | --- |
+| Rojo | Red | Vermelho |
+| Azul | Blue | Azul |
+| Amarillo | Yellow | Amarelo |
+| Verde | Green | Verde |
+| Naranja | Orange | Laranja |
+| Violeta | Purple | Roxo |
+| Uno | One | Um |
+| Dos | Two | Dois |
+| Tres | Three | Três |
+| Cuatro | Four | Quatro |
+| Cinco | Five | Cinco |
+| Seis | Six | Seis |
+
+La interfaz principal puede seguir en español, mientras el usuario selecciona qué idioma desea practicar. Cada palabra conservará su imagen, símbolo, sonido y aprendizaje asociado.
+
+### ¿Cómo demostramos que es accesible?
+
+- Tomar como referencia WCAG 2.2 nivel AA y mostrar una tabla con cada criterio revisado: teclado, contraste, tiempo ajustable, tamaño de los objetivos y ausencia de destellos.
+- Pasar Lighthouse o axe DevTools, aclarando que las herramientas automáticas detectan solo una parte de los problemas.
+- Probar a mano solo con teclado y con un lector de pantalla (NVDA o TalkBack).
+- Si se puede, probar con 3 a 5 personas del público objetivo, o con docentes o terapistas ocupacionales. Anotar qué falló y qué se cambió.
+
+### Alcance
+
+El foco es la accesibilidad motriz. Se suman adaptaciones visuales y auditivas básicas (contraste, texto grande, avisos con imagen y sonido). Los modos completos quedan como próximos pasos.
+
+> **A definir en el equipo:** el plan de la sección 3 contempla cuatro modos (visual, auditivo, motriz y cognitivo). Conviene ajustarlo a este alcance o confirmar que llegan con los cuatro.
+
+## 2. Tecnologías
+
+### Frontend
+
+- **HTML, CSS y JavaScript:** la base del juego. Todo lo que se ve y se toca en el navegador.
+- **React + TypeScript (opcional):** para organizar mejor los niveles, los modos de accesibilidad y el estado del juego. Para un prototipo rápido, JavaScript puro alcanza.
+- **Vite:** levanta el proyecto en local y genera la versión para publicar.
+- **Web Speech API (opcional):** para que el navegador lea textos sin depender de Polly.
+- **Vibration API:** vibración en celulares, en el modo de baja visión. Safari en iPhone no la admite, así que no puede ser la única señal de nada.
+
+### Accesibilidad
+
+- **ARIA y navegación por teclado:** para jugar con lector de pantalla y sin mouse.
+- **CSS con variables:** alto contraste y letra grande, cambiando clases según el modo elegido.
+
+### Backend y AWS
+
+- **Amazon S3:** guarda los archivos del juego (HTML, CSS, JS) y los audios de Polly.
+- **Amazon CloudFront:** distribuye el sitio con una URL pública y HTTPS.
+- **Amazon Polly:** genera los audios de palabras, números o colores. Conviene generarlos una vez y guardarlos en S3, así el juego no depende de la API en cada partida.
+- **Amazon API Gateway:** expone los endpoints para guardar y leer puntajes.
+- **AWS Lambda (Python o Node.js):** guarda el puntaje y devuelve el ranking.
+- **Amazon DynamoDB:** tabla de líderes con apodo, puntaje y fecha, sin administrar servidores.
+- **Amazon Bedrock (opcional):** genera palabras nuevas por nivel en español, inglés o portugués. La Lambda ya incluye una curación básica: descarta campos incompletos, palabras mayores de 30 caracteres, explicaciones mayores de 18 palabras y elementos duplicados. Antes de publicar contenido generado se deben revisar además la seguridad para niños y la corrección lingüística. Si Bedrock no está disponible o falla, se usa una lista fija por idioma.
+
+### Herramientas de desarrollo
+
+- **Git y GitHub:** control de versiones y colaboración.
+- **AWS CLI o consola de AWS:** para crear los recursos.
+- **AWS SAM o CDK (opcional):** infraestructura como código, para desplegar de forma repetible.
+
+### Orden sugerido
+
+1. El juego en local, con una sola mecánica y un solo nivel.
+2. Los modos de accesibilidad.
+3. Subir el sitio a S3 con CloudFront.
+4. Sumar Polly, la tabla de líderes y, si hay tiempo, Bedrock.
+
+**Tareas compartidas**
+
+- Definir al principio el contrato de datos (formato de un nivel y de un puntaje) para evitar retrabajo.
+- Pruebas finales con personas que usen teclado, lector de pantalla o celular.
+- Presentación y video.
+
+### Estructura de carpetas
+
 ```
-
-Vite inicia el servidor en `http://localhost:5173`. Si todavía no desplegaste el backend AWS (`VITE_API_BASE_URL` vacío), la tabla de líderes funciona automáticamente en modo local con `localStorage` y el nivel de vocabulario usa la lista fija de `data/niveles.json`.
-
-### Conectar el frontend con API Gateway (opcional en local / requerido en producción)
-
-```bash
-cp .env.example .env
-# Editá .env y colocá la URL de salida ApiGatewayUrl de SAM:
-# VITE_API_BASE_URL=https://tu-api.execute-api.us-east-1.amazonaws.com
+reflejos-accesibles/
+├── README.md
+├── docs/
+│   ├── arquitectura.md
+│   └── guia-accesibilidad.md
+├── web/                      # Persona 1 y 2
+│   ├── index.html
+│   ├── css/
+│   │   ├── base.css
+│   │   └── accesibilidad.css # Persona 2
+│   ├── js/
+│   │   ├── main.js           # Persona 1
+│   │   ├── juego.js          # Persona 1
+│   │   ├── niveles.js        # Persona 1
+│   │   ├── accesibilidad.js  # Persona 2
+│   │   └── api.js            # Persona 3
+│   └── assets/
+│       ├── audio/            # generados por Polly
+│       └── imagenes/
+├── data/
+│   └── niveles.json          # contrato de datos compartido
+├── backend/                  # Persona 3
+│   ├── lambda_puntajes/
+│   │   └── handler.py
+│   └── bedrock_palabras/     # opcional
+│       └── handler.py
+├── infra/                    # Persona 3
+│   └── template.yaml         # SAM o CloudFormation
+└── scripts/
+    └── generar_audios.py     # Polly
 ```
-
-### Pruebas y compilación
-
-```bash
-# Pruebas unitarias del juego, haptica y cliente API (Vitest)
-npm test
-
-# Pruebas unitarias de las funciones AWS Lambda (Python unittest)
-python -m unittest discover -s tests -p "test_*.py"
-
-# Compilar sitio estático en dist/
-npm run build
-```
-
----
-
-## Cómo funciona cada modo de accesibilidad
-
-El juego inicia **sin temporizador por defecto**.
-
-1. **Visual (prioridad alta):**
-   - **Alto contraste** y **Letra grande** mediante variables CSS.
-   - **Retroalimentación por voz** con MP3 pre-generados por **Amazon Polly** (respaldo automático con **Web Speech API**).
-   - **Vibration API** en celulares para confirmar aciertos, errores y foco de escaneo en baja visión.
-   - En **Colores**, cada opción combina muestra de color, símbolo geométrico (`●`, `▲`, `★`, `■`, `◆`, `✚`) y texto.
-2. **Motriz (prioridad alta):**
-   - **Teclado completo:** `Tab`, flechas, teclas `1–4`, `R` para repetir audio, `Enter` y `Espacio`.
-   - **Modo un botón / Switch:** escaneo secuencial automático con velocidad configurable (`3,2 s`, `2,2 s`, `1,5 s`). Sin arrastrar ni doble clic.
-3. **Cognitiva (prioridad media):**
-   - Lenguaje simple, una instrucción a la vez, máximo 3 opciones por ronda y temporizador bloqueado en apagado.
-4. **Seguridad sensorial:**
-   - Sin luces parpadeantes ni animaciones intensas (`prefers-reduced-motion: reduce`).
-
----
-
-## Cómo generar los audios con Amazon Polly y desplegar en AWS
-
-### 1. Generar audios con Amazon Polly (y subirlos opcionalmente a S3)
-
-```bash
-pip install boto3
-
-# Previsualizar qué archivos se generarían sin llamar a AWS
-python scripts/generar_audios.py --dry-run
-
-# Generar MP3 localmente en web/assets/audio/
-python scripts/generar_audios.py --nivel colores --voice Lupe --region us-east-1
-
-# Generar todos los audios de todos los niveles
-python scripts/generar_audios.py --voice Lupe --region us-east-1
-```
-
-### 2. Desplegar infraestructura y backend serverless (AWS SAM)
-
-```bash
-sam build --template-file infra/template.yaml
-sam deploy --guided
-```
-
-`sam deploy` creará el bucket **S3**, la distribución **CloudFront**, la tabla **DynamoDB**, la **API Gateway** y las **AWS Lambda** (`GuardarPuntajeFunction`, `ListarPuntajesFunction`, `GenerarPalabrasFunction`).
-
-### 3. Compilar el frontend con la API y publicar en S3 + CloudFront
-
-```bash
-# Usando el output ApiGatewayUrl del deploy de SAM:
-VITE_API_BASE_URL=https://TU_API_ID.execute-api.us-east-1.amazonaws.com npm run build
-
-# Subir dist/ (HTML, CSS, JS, data/niveles.json y web/assets/audio/*.mp3) al bucket S3:
-aws s3 sync dist/ s3://TU_BUCKET_S3 --delete
-```
-
-Luego accedés desde la URL HTTPS de **CloudFront** (`CloudFrontUrl`).
-
----
-
-## Próximas mejoras
-
-- **Modo auditivo con pictogramas completos** para acompañar todas las consignas con iconografía pictográfica dedicada.

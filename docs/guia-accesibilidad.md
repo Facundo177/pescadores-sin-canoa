@@ -13,10 +13,15 @@ Este documento resume las decisiones implementadas para cumplir con las priorida
   - Audios pre-generados con **Amazon Polly** (alojados en S3 / `web/assets/audio/`) y respaldo automático con **Web Speech API**.
 - **Vibration API para celulares (baja visión):**
   - Opción activable en el panel *Visual* (`web/js/haptica.js`), emitiendo patrones breves distintos para acierto (`[60, 45, 90]`), error (`[140]`) y foco de escaneo (`[25]`).
+- **Modo pictográfico / auditivo:**
+  - Hace más grandes los símbolos y pictogramas sin reemplazar el texto.
+  - Mantiene la lectura por voz y permite combinar apoyo visual y auditivo.
 
 ## 2. Prioridad alta: Accesibilidad motriz
 
 - **Sin temporizador por defecto:** jugar sin presión temporal es el comportamiento estándar.
+- **Ritmo configurable:** ofrece sin tiempo, 10, 20 o 30 segundos.
+- **Aviso antes del cierre:** el temporizador anuncia 5 segundos restantes y no bloquea el uso del juego.
 - **Sin gestos complejos:** no hay arrastrar ni doble clic. Todos los botones superan los 44–48 px de área interactiva.
 - **Navegación completa con teclado:** `Tab`, flechas direccionales, teclas `1–4`, `R` para repetir audio, `Enter` y `Espacio`.
 - **Modo un botón / Switch:** escanea automáticamente las opciones activas con velocidad configurable (`3,2 s`, `2,2 s`, `1,5 s`).

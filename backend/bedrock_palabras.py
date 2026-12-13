@@ -57,6 +57,86 @@ PALABRAS_RESPALDO = [
     },
 ]
 
+PALABRAS_RESPALDO_POR_IDIOMA = {
+    "es": PALABRAS_RESPALDO,
+    "en": [
+        {
+            "id": "tree",
+            "etiqueta": "Tree",
+            "consigna": "Choose the word Tree",
+            "valorVisual": "Tree",
+            "simbolo": "🌳",
+            "pista": "Everyday word",
+            "aprendizaje": "A tree gives shade, oxygen and shelter for birds.",
+        },
+        {
+            "id": "bread",
+            "etiqueta": "Bread",
+            "consigna": "Choose the word Bread",
+            "valorVisual": "Bread",
+            "simbolo": "🍞",
+            "pista": "Everyday word",
+            "aprendizaje": "Bread is a classic food made with flour and water.",
+        },
+        {
+            "id": "train",
+            "etiqueta": "Train",
+            "consigna": "Choose the word Train",
+            "valorVisual": "Train",
+            "simbolo": "🚆",
+            "pista": "Everyday word",
+            "aprendizaje": "A train travels on tracks to carry people and goods.",
+        },
+        {
+            "id": "moon",
+            "etiqueta": "Moon",
+            "consigna": "Choose the word Moon",
+            "valorVisual": "Moon",
+            "simbolo": "🌙",
+            "pista": "Everyday word",
+            "aprendizaje": "The moon shines at night by reflecting sunlight.",
+        },
+    ],
+    "pt": [
+        {
+            "id": "arvore",
+            "etiqueta": "Árvore",
+            "consigna": "Escolha a palavra Árvore",
+            "valorVisual": "Árvore",
+            "simbolo": "🌳",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Uma árvore oferece sombra, oxigênio e abrigo para os pássaros.",
+        },
+        {
+            "id": "pao",
+            "etiqueta": "Pão",
+            "consigna": "Escolha a palavra Pão",
+            "valorVisual": "Pão",
+            "simbolo": "🍞",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "O pão é um alimento feito com farinha e água.",
+        },
+        {
+            "id": "trem",
+            "etiqueta": "Trem",
+            "consigna": "Escolha a palavra Trem",
+            "valorVisual": "Trem",
+            "simbolo": "🚆",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "O trem viaja sobre trilhos para transportar pessoas e cargas.",
+        },
+        {
+            "id": "lua",
+            "etiqueta": "Lua",
+            "consigna": "Escolha a palavra Lua",
+            "valorVisual": "Lua",
+            "simbolo": "🌙",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "A lua ilumina a noite refletindo a luz do sol.",
+        },
+    ],
+}
+
 
 def _respuesta(status_code: int, body: dict[str, Any]) -> dict[str, Any]:
     return {
@@ -76,6 +156,10 @@ def _normalizar_items(items_crudos: list[dict[str, Any]]) -> list[dict[str, str]
         etiqueta = str(item.get("etiqueta", "")).strip()
         aprendizaje = str(item.get("aprendizaje", "")).strip()
         if not etiqueta or not aprendizaje:
+            continue
+        if len(etiqueta) > 30:
+            continue
+        if len(aprendizaje.split()) > 18:
             continue
 
         slug_base = re.sub(r"[^a-z0-9]+", "-", etiqueta.lower()).strip("-") or f"palabra-{idx + 1}"
@@ -124,13 +208,23 @@ def generar_palabras(event: dict[str, Any], _context: Any = None, *, bedrock_cli
 
     cantidad = max(3, min(6, int(payload.get("cantidad", 4) or 4)))
     nivel_id = str(payload.get("nivelId", "vocabulario")).strip() or "vocabulario"
+    idioma = str(payload.get("idioma", "es")).strip().lower()
+    if idioma not in {"es", "en", "pt"}:
+        idioma = "es"
     model_id = os.environ.get("BEDROCK_MODEL_ID", "amazon.nova-lite-v1:0")
 
+    nombres_idioma = {
+        "es": "español",
+        "en": "inglés",
+        "pt": "portugués",
+    }
+
     prompt = (
-        f"Generá {cantidad} palabras cotidianas simples en español rioplatense para un juego educativo "
+        f"Generá {cantidad} palabras cotidianas simples en {nombres_idioma[idioma]} aptas para niños de 6 a 10 años para un juego educativo "
         f"accesible (nivel '{nivel_id}'). Devolvé ÚNICAMENTE un arreglo JSON válido con objetos que tengan "
         'las claves: "etiqueta" (una palabra simple), "simbolo" (1 emoji claro) y '
-        '"aprendizaje" (una oración corta, amable y educativa de máximo 18 palabras).'
+        '"aprendizaje" (una oración corta, amable y educativa de máximo 18 palabras). '
+        "No uses contenido violento, sexual, ofensivo, ambiguo ni palabras repetidas."
     )
 
     try:
@@ -154,6 +248,7 @@ def generar_palabras(event: dict[str, Any], _context: Any = None, *, bedrock_cli
                 "origen": "bedrock",
                 "modelo": model_id,
                 "nivelId": nivel_id,
+                "idioma": idioma,
                 "items": items,
             },
         )
@@ -163,6 +258,7 @@ def generar_palabras(event: dict[str, Any], _context: Any = None, *, bedrock_cli
             {
                 "origen": "lista_fija_respaldo",
                 "nivelId": nivel_id,
-                "items": PALABRAS_RESPALDO[:cantidad],
+                "idioma": idioma,
+                "items": PALABRAS_RESPALDO_POR_IDIOMA[idioma][:cantidad],
             },
         )

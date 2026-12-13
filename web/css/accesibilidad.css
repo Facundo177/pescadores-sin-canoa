@@ -64,3 +64,15 @@ html.pref-modo-cognitivo .grid-opciones {
   max-width: 820px;
   margin: 0 auto;
 }
+
+/* Modalidad pictográfica: símbolos más visibles sin reemplazar texto ni voz */
+html.pref-modo-pictografico .opcion-muestra-color,
+html.pref-modo-pictografico .opcion-muestra-texto {
+  min-width: 104px;
+  min-height: 104px;
+}
+
+html.pref-modo-pictografico .opcion-muestra-simbolo,
+html.pref-modo-pictografico .opcion-muestra-texto {
+  font-size: 2.8rem;
+}

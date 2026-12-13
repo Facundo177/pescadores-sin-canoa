@@ -5,7 +5,7 @@ import {
   obtenerResumenPartida,
   obtenerRondaActual
 } from './juego.js';
-import { cargarNiveles } from './niveles.js';
+import { cargarNiveles, localizarCatalogo } from './niveles.js';
 import {
   aplicarPreferenciasDOM,
   cargarPreferencias,
@@ -27,14 +27,14 @@ import {
   reiniciarProgreso
 } from './progreso.js';
 
-const DURACION_TEMPORIZADOR_SEG = 20;
-
 const appState = {
   catalogo: [],
+  catalogoOriginal: [],
   preferencias: cargarPreferencias(),
   partida: null,
   timerId: null,
-  segundosRestantes: DURACION_TEMPORIZADOR_SEG,
+  timerAvisadoCincoSegundos: false,
+  segundosRestantes: 0,
   switchTimerId: null,
   switchIndice: -1,
   switchTargets: []
@@ -55,11 +55,13 @@ function cachearDOM() {
   dom.chkLetraGrande = document.getElementById('pref-letra-grande');
   dom.chkLecturaVoz = document.getElementById('pref-lectura-voz');
   dom.chkVibracion = document.getElementById('pref-vibracion');
+  dom.chkModoPictografico = document.getElementById('pref-modo-pictografico');
   dom.chkModoSwitch = document.getElementById('pref-modo-switch');
   dom.selVelocidadSwitch = document.getElementById('pref-velocidad-switch');
   dom.grupoVelocidadSwitch = document.getElementById('grupo-velocidad-switch');
   dom.chkModoCognitivo = document.getElementById('pref-modo-cognitivo');
-  dom.chkTemporizador = document.getElementById('pref-temporizador');
+  dom.selTiempo = document.getElementById('pref-tiempo');
+  dom.selIdiomaContenido = document.getElementById('pref-idioma-contenido');
   dom.avisoCognitivoTimer = document.getElementById('aviso-cognitivo-timer');
   dom.btnReiniciarProgreso = document.getElementById('btn-reiniciar-progreso');
 
@@ -107,18 +109,29 @@ function anunciar(mensaje) {
   }, 30);
 }
 
+function hablarContenido({ texto, audioUrl, habilitado = appState.preferencias.lecturaVoz }) {
+  return hablar({
+    texto,
+    audioUrl: appState.preferencias.idiomaContenido === 'es' ? audioUrl : undefined,
+    habilitado,
+    idioma: 'es'
+  });
+}
+
 function actualizarControlesPreferencias() {
   const p = appState.preferencias;
   dom.chkAltoContraste.checked = p.altoContraste;
   dom.chkLetraGrande.checked = p.letraGrande;
   dom.chkLecturaVoz.checked = p.lecturaVoz;
   dom.chkVibracion.checked = p.vibracionBajaVision;
+  dom.chkModoPictografico.checked = p.modoPictografico;
   dom.chkModoSwitch.checked = p.modoSwitch;
   dom.selVelocidadSwitch.value = String(p.velocidadEscaneoMs);
   dom.grupoVelocidadSwitch.hidden = !p.modoSwitch;
   dom.chkModoCognitivo.checked = p.modoCognitivo;
-  dom.chkTemporizador.checked = p.temporizadorActivo;
-  dom.chkTemporizador.disabled = p.modoCognitivo;
+  dom.selTiempo.value = p.modoCognitivo ? '0' : String(p.duracionTemporizadorSeg);
+  dom.selTiempo.disabled = p.modoCognitivo;
+  dom.selIdiomaContenido.value = p.idiomaContenido;
   dom.avisoCognitivoTimer.hidden = !p.modoCognitivo;
 
   aplicarPreferenciasDOM(p);
@@ -126,10 +139,23 @@ function actualizarControlesPreferencias() {
 
 function cambiarPreferencias(parcial) {
   const prevCognitivo = appState.preferencias.modoCognitivo;
+  const idiomaAnterior = appState.preferencias.idiomaContenido;
   appState.preferencias = guardarPreferencias(
     normalizarPreferencias({ ...appState.preferencias, ...parcial })
   );
   actualizarControlesPreferencias();
+
+  if (idiomaAnterior !== appState.preferencias.idiomaContenido) {
+    appState.catalogo = localizarCatalogo(
+      appState.catalogoOriginal,
+      appState.preferencias.idiomaContenido
+    );
+    renderizarCatalogoNiveles();
+    if (appState.partida && appState.partida.estado !== 'completado') {
+      const nivelActual = appState.catalogo.find((nivel) => nivel.id === appState.partida.nivelId);
+      if (nivelActual) iniciarNivel(nivelActual.id);
+    }
+  }
 
   // Si estamos jugando, ajustar temporizador y escaneo switch en vivo
   if (appState.partida && appState.partida.estado !== 'completado') {
@@ -222,7 +248,10 @@ async function manejarGenerarPalabrasBedrock(nivelId, boton) {
   boton.textContent = 'Generando palabras...';
 
   try {
-    const resultado = await solicitarPalabrasBedrock(nivelId, { cantidad: 4 });
+    const resultado = await solicitarPalabrasBedrock(nivelId, {
+      cantidad: 4,
+      idioma: appState.preferencias.idiomaContenido
+    });
     if (resultado.items && resultado.items.length > 0) {
       nivel.items = resultado.items;
       renderizarCatalogoNiveles();
@@ -296,13 +325,23 @@ function iniciarTemporizador() {
     return;
   }
 
-  appState.segundosRestantes = DURACION_TEMPORIZADOR_SEG;
+  appState.segundosRestantes = appState.preferencias.duracionTemporizadorSeg;
+  appState.timerAvisadoCincoSegundos = false;
   dom.cajaTemporizador.hidden = false;
   dom.textoTemporizador.textContent = `${appState.segundosRestantes} s`;
 
   appState.timerId = window.setInterval(() => {
+    if (document.hidden) return;
     appState.segundosRestantes -= 1;
     dom.textoTemporizador.textContent = `${Math.max(0, appState.segundosRestantes)} s`;
+
+    if (appState.segundosRestantes === 5 && !appState.timerAvisadoCincoSegundos) {
+      appState.timerAvisadoCincoSegundos = true;
+      const aviso = 'Quedan 5 segundos. Podés elegir una opción o desactivar el tiempo.';
+      anunciar(aviso);
+      hablarContenido({ texto: aviso, habilitado: appState.preferencias.lecturaVoz });
+      vibrar('foco', { habilitado: appState.preferencias.vibracionBajaVision });
+    }
 
     if (appState.segundosRestantes <= 0) {
       detenerTemporizador();
@@ -314,7 +353,7 @@ function iniciarTemporizador() {
           titulo: 'Tiempo cumplido',
           texto: aviso
         });
-        hablar({
+        hablarContenido({
           texto: aviso,
           habilitado: appState.preferencias.lecturaVoz
         });
@@ -455,7 +494,10 @@ function renderizarRonda() {
     const yaDescartada = partida.opcionesDescartadas.includes(opcion.id);
     if (yaDescartada) {
       btn.classList.add('opcion-btn--descartada');
-      btn.setAttribute('aria-description', 'Opción ya intentada en esta ronda');
+      btn.setAttribute(
+        'aria-label',
+        `${opcion.etiqueta}${opcion.pista ? ` (${opcion.pista})` : ''}. Opción ya intentada. Tecla ${indice + 1}`
+      );
     }
 
     btn.innerHTML = renderizarContenidoOpcion(opcion, partida.tipoObjetivo, indice);
@@ -467,7 +509,7 @@ function renderizarRonda() {
     ocultarFeedback();
     dom.btnSiguiente.hidden = true;
     iniciarTemporizador();
-    hablar({
+    hablarContenido({
       texto: ronda.objetivo.consigna,
       audioUrl: ronda.objetivo.audioObjetivo,
       habilitado: appState.preferencias.lecturaVoz
@@ -509,7 +551,7 @@ function manejarSeleccionOpcion(opcionId) {
     dom.btnSiguiente.hidden = false;
     dom.btnSiguiente.textContent = resultado.esUltimaRonda ? 'Ver resumen final' : 'Siguiente ronda';
 
-    hablar({
+    hablarContenido({
       texto: resultado.aprendizaje,
       audioUrl: resultado.objetivo.audioAprendizaje,
       habilitado: appState.preferencias.lecturaVoz
@@ -535,7 +577,7 @@ function manejarSeleccionOpcion(opcionId) {
     texto: resultado.mensaje
   });
 
-  hablar({
+  hablarContenido({
     texto: resultado.mensaje,
     habilitado: appState.preferencias.lecturaVoz
   });
@@ -580,7 +622,7 @@ function mostrarResumenFinal() {
   });
 
   const textoVoz = `¡Felicitaciones! Completaste el nivel ${resumen.nivelTitulo} con ${resumen.aciertos} de ${resumen.totalRondas} aciertos.`;
-  hablar({
+  hablarContenido({
     texto: textoVoz,
     habilitado: appState.preferencias.lecturaVoz
   });
@@ -629,6 +671,14 @@ function volverAlInicio() {
 }
 
 function configurarEventos() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      detenerEscaneoSwitch();
+      return;
+    }
+    actualizarEscaneoSwitch();
+  });
+
   dom.chkAltoContraste.addEventListener('change', (e) => {
     cambiarPreferencias({ altoContraste: e.target.checked });
   });
@@ -645,6 +695,9 @@ function configurarEventos() {
       vibrar('foco', { habilitado: true });
     }
   });
+  dom.chkModoPictografico.addEventListener('change', (e) => {
+    cambiarPreferencias({ modoPictografico: e.target.checked });
+  });
   dom.chkModoSwitch.addEventListener('change', (e) => {
     cambiarPreferencias({ modoSwitch: e.target.checked });
   });
@@ -654,8 +707,15 @@ function configurarEventos() {
   dom.chkModoCognitivo.addEventListener('change', (e) => {
     cambiarPreferencias({ modoCognitivo: e.target.checked });
   });
-  dom.chkTemporizador.addEventListener('change', (e) => {
-    cambiarPreferencias({ temporizadorActivo: e.target.checked });
+  dom.selTiempo.addEventListener('change', (e) => {
+    const duracion = Number(e.target.value);
+    cambiarPreferencias({
+      duracionTemporizadorSeg: duracion,
+      temporizadorActivo: duracion > 0
+    });
+  });
+  dom.selIdiomaContenido.addEventListener('change', (e) => {
+    cambiarPreferencias({ idiomaContenido: e.target.value });
   });
 
   dom.btnReiniciarProgreso.addEventListener('click', () => {
@@ -667,7 +727,7 @@ function configurarEventos() {
   dom.btnRepetirVoz.addEventListener('click', () => {
     const ronda = obtenerRondaActual(appState.partida);
     if (!ronda) return;
-    hablar({
+    hablarContenido({
       texto: ronda.objetivo.consigna,
       audioUrl: ronda.objetivo.audioObjetivo,
       habilitado: true
@@ -771,7 +831,8 @@ async function inicializar() {
 
   try {
     const { niveles } = await cargarNiveles();
-    appState.catalogo = niveles;
+    appState.catalogoOriginal = niveles;
+    appState.catalogo = localizarCatalogo(niveles, appState.preferencias.idiomaContenido);
     renderizarCatalogoNiveles();
     renderizarTablaRanking();
     mostrarVista('inicio');

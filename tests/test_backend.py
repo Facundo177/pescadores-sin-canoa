@@ -7,7 +7,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
-from backend.bedrock_palabras import generar_palabras
+from backend.bedrock_palabras import extraer_items_desde_texto, generar_palabras
 from backend.puntajes import guardar_puntaje, listar_puntajes
 
 
@@ -84,6 +84,35 @@ class TestBackendAWS(unittest.TestCase):
         body_respaldo = json.loads(respaldo["body"])
         self.assertEqual(body_respaldo["origen"], "lista_fija_respaldo")
         self.assertEqual(len(body_respaldo["items"]), 4)
+        self.assertEqual(body_respaldo["idioma"], "es")
+
+    def test_bedrock_curacion_filtra_textos_extensos(self):
+        texto = json.dumps([
+            {"etiqueta": "Sol", "simbolo": "☀️", "aprendizaje": "El sol brinda luz."},
+            {
+                "etiqueta": "PalabraDemasiadoLargaParaUnaTarjetaDelJuego",
+                "simbolo": "⚠️",
+                "aprendizaje": "Esta explicación es segura.",
+            },
+            {
+                "etiqueta": "Río",
+                "simbolo": "🌊",
+                "aprendizaje": "Este aprendizaje contiene más de dieciocho palabras y debería filtrarse porque una explicación muy larga dificulta la lectura y el uso accesible del juego.",
+            },
+            {"etiqueta": "Luna", "simbolo": "🌙", "aprendizaje": "La luna ilumina la noche."},
+        ])
+
+        items = extraer_items_desde_texto(texto)
+        self.assertEqual(len(items), 2)
+
+    def test_bedrock_respalda_en_el_idioma_solicitado(self):
+        ingles = generar_palabras(
+            {"body": json.dumps({"cantidad": 4, "idioma": "en"})},
+            bedrock_client=BedrockFalsoError(),
+        )
+        body_ingles = json.loads(ingles["body"])
+        self.assertEqual(body_ingles["idioma"], "en")
+        self.assertEqual(body_ingles["items"][0]["etiqueta"], "Tree")
 
 
 if __name__ == "__main__":
