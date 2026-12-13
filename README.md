@@ -9,7 +9,7 @@ Un juego web accesible por niveles donde aparece un objetivo (color, palabra, le
 ## Stack y servicios utilizados
 
 ### Frontend y navegador
-- **HTML, CSS y JavaScript modular** con **Vite** (sin framework externo, simple de mantener).
+- **React** con **Vite**, **CSS** y **JavaScript modular** (`web/src/` para la interfaz en componentes y `web/js/` para la lógica del juego, API y accesibilidad).
 - **CSS con variables** para alto contraste y letra grande.
 - **ARIA y navegación por teclado** para lector de pantalla y uso sin mouse.
 - **Web Speech API** como respaldo de lectura por voz cuando no hay MP3 de Polly disponible.
