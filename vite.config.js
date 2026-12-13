@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,7 +46,7 @@ function servirDataCompartida() {
 export default defineConfig({
   root: 'web',
   publicDir: false,
-  plugins: [servirDataCompartida()],
+  plugins: [react(), servirDataCompartida()],
   server: {
     fs: {
       allow: ['..']

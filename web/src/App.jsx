@@ -1,0 +1,267 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+  avanzarRonda,
+  crearPartida,
+  evaluarSeleccion,
+  obtenerResumenPartida
+} from '../js/juego.js';
+import { cargarNiveles } from '../js/niveles.js';
+import {
+  aplicarPreferenciasDOM,
+  cargarPreferencias,
+  guardarPreferencias,
+  normalizarPreferencias
+} from '../js/accesibilidad.js';
+import { detenerVoz } from '../js/voz.js';
+import { obtenerRanking, solicitarPalabrasBedrock } from '../js/api.js';
+import {
+  cargarProgreso,
+  registrarResultadoNivel,
+  reiniciarProgreso
+} from '../js/progreso.js';
+import { PanelAccesibilidad } from './components/PanelAccesibilidad.jsx';
+import { VistaInicio } from './components/VistaInicio.jsx';
+import { VistaJuego } from './components/VistaJuego.jsx';
+import { VistaResumen } from './components/VistaResumen.jsx';
+
+export default function App() {
+  const [preferencias, setPreferencias] = useState(() => cargarPreferencias());
+  const [catalogo, setCatalogo] = useState([]);
+  const [progreso, setProgreso] = useState(() => cargarProgreso());
+  const [partida, setPartida] = useState(null);
+  const [vista, setVista] = useState('inicio');
+  const [errorCarga, setErrorCarga] = useState('');
+  const [mensajeLive, setMensajeLive] = useState('');
+
+  const [nivelRanking, setNivelRanking] = useState('colores');
+  const [ranking, setRanking] = useState([]);
+  const [errorRanking, setErrorRanking] = useState('');
+
+  const anunciar = useCallback((mensaje) => {
+    setMensajeLive('');
+    window.setTimeout(() => {
+      setMensajeLive(mensaje);
+    }, 30);
+  }, []);
+
+  useEffect(() => {
+    aplicarPreferenciasDOM(preferencias);
+  }, [preferencias]);
+
+  const cargarTablaRanking = useCallback(async (nivelId) => {
+    setErrorRanking('');
+    try {
+      const { ranking: filas } = await obtenerRanking(nivelId, { limite: 10 });
+      setRanking(filas);
+    } catch (error) {
+      setErrorRanking(error.message);
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelado = false;
+
+    async function inicializar() {
+      try {
+        const { niveles } = await cargarNiveles();
+        if (!cancelado) {
+          setCatalogo(niveles);
+          await cargarTablaRanking('colores');
+        }
+      } catch (error) {
+        if (!cancelado) {
+          setErrorCarga(`No se pudo iniciar el juego: ${error.message}`);
+          anunciar(`Error al cargar niveles: ${error.message}`);
+        }
+      }
+    }
+
+    inicializar();
+    return () => {
+      cancelado = true;
+    };
+  }, [cargarTablaRanking, anunciar]);
+
+  const iniciarNivel = useCallback(
+    (nivelId, prefsActuales = preferencias) => {
+      const nivel = catalogo.find((n) => n.id === nivelId);
+      if (!nivel) return;
+
+      detenerVoz();
+      const nuevaPartida = crearPartida(nivel, {
+        modoCognitivo: prefsActuales.modoCognitivo
+      });
+      setPartida(nuevaPartida);
+      setVista('juego');
+    },
+    [catalogo, preferencias]
+  );
+
+  const cambiarPreferencias = useCallback(
+    (parcial) => {
+      const prevCognitivo = preferencias.modoCognitivo;
+      const nuevas = guardarPreferencias(
+        normalizarPreferencias({ ...preferencias, ...parcial })
+      );
+      setPreferencias(nuevas);
+
+      if (
+        partida &&
+        partida.estado !== 'completado' &&
+        prevCognitivo !== nuevas.modoCognitivo
+      ) {
+        iniciarNivel(partida.nivelId, nuevas);
+      }
+    },
+    [preferencias, partida, iniciarNivel]
+  );
+
+  const manejarSeleccionOpcion = useCallback(
+    (opcionId) => {
+      if (!partida || partida.estado !== 'jugando') {
+        return { valido: false };
+      }
+      const { estado, resultado } = evaluarSeleccion(partida, opcionId);
+      if (!resultado.valido) return resultado;
+
+      setPartida(estado);
+      return resultado;
+    },
+    [partida]
+  );
+
+  const manejarAvanzarRonda = useCallback(() => {
+    if (!partida || partida.estado !== 'ronda_resuelta') return;
+
+    const siguiente = avanzarRonda(partida);
+    setPartida(siguiente);
+
+    if (siguiente.estado === 'completado') {
+      const resumen = obtenerResumenPartida(siguiente);
+      registrarResultadoNivel(resumen);
+      setProgreso(cargarProgreso());
+      setNivelRanking(resumen.nivelId);
+      cargarTablaRanking(resumen.nivelId);
+      setVista('resumen');
+    }
+  }, [partida, cargarTablaRanking]);
+
+  const volverAlInicio = useCallback(() => {
+    detenerVoz();
+    setPartida(null);
+    setProgreso(cargarProgreso());
+    cargarTablaRanking(nivelRanking);
+    setVista('inicio');
+  }, [nivelRanking, cargarTablaRanking]);
+
+  const manejarReiniciarProgreso = useCallback(() => {
+    reiniciarProgreso();
+    setProgreso(cargarProgreso());
+    anunciar('Se reinició el progreso guardado en este navegador.');
+  }, [anunciar]);
+
+  const manejarGenerarPalabrasBedrock = useCallback(
+    async (nivelId) => {
+      try {
+        const resultado = await solicitarPalabrasBedrock(nivelId, { cantidad: 4 });
+        if (resultado.items && resultado.items.length > 0) {
+          setCatalogo((prev) =>
+            prev.map((n) => (n.id === nivelId ? { ...n, items: resultado.items } : n))
+          );
+          anunciar(`Se cargaron ${resultado.items.length} palabras nuevas (${resultado.origen}).`);
+        } else {
+          anunciar(
+            'Sin API Gateway configurado: se mantiene la lista fija de palabras de data/niveles.json.'
+          );
+        }
+      } catch (error) {
+        anunciar(`No se pudo consultar Bedrock, se mantiene la lista fija: ${error.message}`);
+      }
+    },
+    [anunciar]
+  );
+
+  const manejarCambiarNivelRanking = useCallback(
+    (nuevoNivelId) => {
+      setNivelRanking(nuevoNivelId);
+      cargarTablaRanking(nuevoNivelId);
+    },
+    [cargarTablaRanking]
+  );
+
+  return (
+    <>
+      <a className="skip-link" href="#contenido-principal">
+        Saltar al contenido principal
+      </a>
+
+      <div id="status-live" className="sr-only" aria-live="polite" aria-atomic="true">
+        {mensajeLive}
+      </div>
+
+      <header className="encabezado">
+        <div className="contenedor encabezado__contenido">
+          <div>
+            <h1 className="titulo-app">Reflejos accesibles</h1>
+            <p className="subtitulo-app">Aprender jugando: vos elegís cómo jugar a tu ritmo.</p>
+          </div>
+        </div>
+      </header>
+
+      <PanelAccesibilidad
+        preferencias={preferencias}
+        onCambiarPreferencias={cambiarPreferencias}
+      />
+
+      <main id="contenido-principal" className="contenedor principal" tabIndex={-1}>
+        <div id="error-carga" className="alerta-error" role="alert" hidden={!errorCarga}>
+          {errorCarga}
+        </div>
+
+        {vista === 'inicio' && (
+          <VistaInicio
+            catalogo={catalogo}
+            progreso={progreso}
+            onIniciarNivel={iniciarNivel}
+            onReiniciarProgreso={manejarReiniciarProgreso}
+            onGenerarPalabrasBedrock={manejarGenerarPalabrasBedrock}
+            nivelRanking={nivelRanking}
+            onCambiarNivelRanking={manejarCambiarNivelRanking}
+            ranking={ranking}
+            errorRanking={errorRanking}
+          />
+        )}
+
+        {vista === 'juego' && partida && (
+          <VistaJuego
+            partida={partida}
+            preferencias={preferencias}
+            onSeleccionarOpcion={manejarSeleccionOpcion}
+            onAvanzarRonda={manejarAvanzarRonda}
+            onVolverInicio={volverAlInicio}
+            onAnunciar={anunciar}
+          />
+        )}
+
+        {vista === 'resumen' && partida && (
+          <VistaResumen
+            partida={partida}
+            preferencias={preferencias}
+            onJugarDeNuevo={iniciarNivel}
+            onVolverInicio={volverAlInicio}
+            onPuntajeGuardado={cargarTablaRanking}
+            onAnunciar={anunciar}
+          />
+        )}
+      </main>
+
+      <footer className="pie">
+        <div className="contenedor">
+          <p>
+            Reflejos accesibles: aprender jugando · MVP Hackathon (Reto 4: Videojuegos con impacto social) · Progreso guardado localmente en tu navegador.
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}
