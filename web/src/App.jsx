@@ -20,6 +20,8 @@ import {
   reiniciarProgreso
 } from '../js/progreso.js';
 import { PanelAccesibilidad } from './components/PanelAccesibilidad.jsx';
+import { Encabezado } from './components/Encabezado.jsx';
+import { PiePagina } from './components/PiePagina.jsx';
 import { VistaInicio } from './components/VistaInicio.jsx';
 import { VistaJuego } from './components/VistaJuego.jsx';
 import { VistaResumen } from './components/VistaResumen.jsx';
@@ -36,6 +38,8 @@ export default function App() {
   const [nivelRanking, setNivelRanking] = useState('colores');
   const [ranking, setRanking] = useState([]);
   const [errorRanking, setErrorRanking] = useState('');
+  const [panelAbierto, setPanelAbierto] = useState(false);
+  const [seccionPendiente, setSeccionPendiente] = useState(null);
 
   const anunciar = useCallback((mensaje) => {
     setMensajeLive('');
@@ -93,6 +97,7 @@ export default function App() {
       });
       setPartida(nuevaPartida);
       setVista('juego');
+      window.scrollTo(0, 0);
     },
     [catalogo, preferencias]
   );
@@ -143,6 +148,7 @@ export default function App() {
       setNivelRanking(resumen.nivelId);
       cargarTablaRanking(resumen.nivelId);
       setVista('resumen');
+      window.scrollTo(0, 0);
     }
   }, [partida, cargarTablaRanking]);
 
@@ -189,6 +195,46 @@ export default function App() {
     [cargarTablaRanking]
   );
 
+  // Navegación a secciones de la landing desde header / footer / CTAs
+  const navegar = useCallback(
+    (seccionId) => {
+      if (vista !== 'inicio') {
+        volverAlInicio();
+      }
+      setSeccionPendiente(seccionId);
+    },
+    [vista, volverAlInicio]
+  );
+
+  const irAlInicio = useCallback(() => {
+    if (vista !== 'inicio') {
+      volverAlInicio();
+    }
+    window.scrollTo(0, 0);
+  }, [vista, volverAlInicio]);
+
+  useEffect(() => {
+    if (!seccionPendiente || vista !== 'inicio') return;
+    const destino = document.getElementById(seccionPendiente);
+    if (destino) {
+      destino.scrollIntoView();
+      destino.focus({ preventScroll: true });
+    }
+    setSeccionPendiente(null);
+  }, [seccionPendiente, vista]);
+
+  const abrirAccesibilidad = useCallback(() => {
+    setPanelAbierto(true);
+    window.setTimeout(() => {
+      document.getElementById('titulo-accesibilidad')?.closest('section')?.querySelector('input')?.focus();
+    }, 0);
+  }, []);
+
+  const cerrarAccesibilidad = useCallback(() => {
+    setPanelAbierto(false);
+    document.getElementById('btn-toggle-accesibilidad')?.focus();
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#contenido-principal">
@@ -199,23 +245,25 @@ export default function App() {
         {mensajeLive}
       </div>
 
-      <header className="encabezado">
-        <div className="contenedor encabezado__contenido">
-          <div>
-            <h1 className="titulo-app">Reflejos accesibles</h1>
-            <p className="subtitulo-app">Aprender jugando: vos elegís cómo jugar a tu ritmo.</p>
+      <Encabezado
+        panelAbierto={panelAbierto}
+        onTogglePanel={() => setPanelAbierto((v) => !v)}
+        onNavegar={navegar}
+        onIrInicio={irAlInicio}
+      >
+        <PanelAccesibilidad
+          preferencias={preferencias}
+          onCambiarPreferencias={cambiarPreferencias}
+          abierto={panelAbierto}
+          onCerrar={cerrarAccesibilidad}
+        />
+      </Encabezado>
+
+      <main id="contenido-principal" className="principal" tabIndex={-1}>
+        <div className="contenedor" hidden={!errorCarga}>
+          <div id="error-carga" className="alerta-error" role="alert">
+            {errorCarga}
           </div>
-        </div>
-      </header>
-
-      <PanelAccesibilidad
-        preferencias={preferencias}
-        onCambiarPreferencias={cambiarPreferencias}
-      />
-
-      <main id="contenido-principal" className="contenedor principal" tabIndex={-1}>
-        <div id="error-carga" className="alerta-error" role="alert" hidden={!errorCarga}>
-          {errorCarga}
         </div>
 
         {vista === 'inicio' && (
@@ -229,6 +277,8 @@ export default function App() {
             onCambiarNivelRanking={manejarCambiarNivelRanking}
             ranking={ranking}
             errorRanking={errorRanking}
+            onJugar={() => navegar('niveles')}
+            onAbrirAccesibilidad={abrirAccesibilidad}
           />
         )}
 
@@ -255,13 +305,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="pie">
-        <div className="contenedor">
-          <p>
-            Reflejos accesibles: aprender jugando · MVP Hackathon (Reto 4: Videojuegos con impacto social) · Progreso guardado localmente en tu navegador.
-          </p>
-        </div>
-      </footer>
+      <PiePagina onNavegar={navegar} onAbrirAccesibilidad={abrirAccesibilidad} />
     </>
   );
 }

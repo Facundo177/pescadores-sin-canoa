@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { TablaRanking } from './TablaRanking.jsx';
+import { Landing } from './landing/Landing.jsx';
 
 export function VistaInicio({
   catalogo,
@@ -10,7 +11,9 @@ export function VistaInicio({
   nivelRanking,
   onCambiarNivelRanking,
   ranking,
-  errorRanking
+  errorRanking,
+  onJugar,
+  onAbrirAccesibilidad
 }) {
   const [generandoBedrock, setGenerandoBedrock] = useState(false);
 
@@ -24,7 +27,15 @@ export function VistaInicio({
   }
 
   return (
-    <section id="vista-inicio" aria-labelledby="titulo-niveles">
+    <div id="vista-inicio">
+      <Landing catalogo={catalogo} onJugar={onJugar} onAbrirAccesibilidad={onAbrirAccesibilidad} />
+
+      <section
+        id="niveles"
+        className="seccion-app contenedor"
+        aria-labelledby="titulo-niveles"
+        tabIndex={-1}
+      >
       <div className="barra-titulo-vista">
         <div>
           <h2 id="titulo-niveles">Elegí un nivel para empezar</h2>
@@ -89,13 +100,16 @@ export function VistaInicio({
           );
         })}
       </div>
+      </section>
 
-      <TablaRanking
-        nivelId={nivelRanking}
-        onCambiarNivel={onCambiarNivelRanking}
-        ranking={ranking}
-        errorRanking={errorRanking}
-      />
-    </section>
+      <div id="ranking" className="contenedor" tabIndex={-1}>
+        <TablaRanking
+          nivelId={nivelRanking}
+          onCambiarNivel={onCambiarNivelRanking}
+          ranking={ranking}
+          errorRanking={errorRanking}
+        />
+      </div>
+    </div>
   );
 }

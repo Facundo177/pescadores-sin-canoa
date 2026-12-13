@@ -65,12 +65,25 @@ export function VistaResumen({
   }
 
   return (
+    <div className="contenedor contenedor--juego">
     <section id="vista-resumen" className="tarjeta-resumen" aria-labelledby="resumen-titulo">
-      <h2 id="resumen-titulo">¡Completaste el nivel {resumen.nivelTitulo}!</h2>
-      <p id="resumen-detalle" className="resumen-detalle">
-        Lograste {resumen.aciertos} de {resumen.totalRondas} aciertos (intentos extra: {resumen.errores}). Tu mejor marca en este nivel es{' '}
-        {progresoNivel ? progresoNivel.mejorAciertos : resumen.aciertos}/{resumen.totalRondas}.
-      </p>
+      <div className="tarjeta-resumen__cabecera">
+        <div>
+          <h2 id="resumen-titulo">¡Completaste el nivel {resumen.nivelTitulo}!</h2>
+          <p id="resumen-detalle" className="resumen-detalle">
+            Lograste {resumen.aciertos} de {resumen.totalRondas} aciertos (intentos extra: {resumen.errores}). Tu mejor marca en este nivel es{' '}
+            {progresoNivel ? progresoNivel.mejorAciertos : resumen.aciertos}/{resumen.totalRondas}.
+          </p>
+        </div>
+        <img
+          className="tarjeta-resumen__mascota img-fundida"
+          src="assets/imagenes/mascota-trofeo.jpg"
+          alt=""
+          aria-hidden="true"
+          width="200"
+          height="200"
+        />
+      </div>
 
       <h3>Lo que repasaste en esta partida</h3>
       <ul id="resumen-aprendizajes" className="lista-aprendizajes">
@@ -128,5 +141,6 @@ export function VistaResumen({
         </button>
       </div>
     </section>
+    </div>
   );
 }

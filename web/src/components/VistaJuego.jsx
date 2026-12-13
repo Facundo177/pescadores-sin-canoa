@@ -246,7 +246,11 @@ export function VistaJuego({
   }
 
   return (
-    <section id="vista-juego" aria-labelledby="titulo-nivel-activo">
+    <section
+      id="vista-juego"
+      className="vista-juego contenedor contenedor--juego"
+      aria-labelledby="titulo-nivel-activo"
+    >
       <div className="barra-juego">
         <div className="barra-juego__estado">
           <h2 id="titulo-nivel-activo">Nivel: {partida.nivelTitulo}</h2>

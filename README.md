@@ -11,6 +11,7 @@ Un juego web accesible por niveles donde aparece un objetivo (color, palabra, le
 ### Frontend y navegador
 - **React** con **Vite**, **CSS** y **JavaScript modular** (`web/src/` para la interfaz en componentes y `web/js/` para la lógica del juego, API y accesibilidad).
 - **CSS con variables** para alto contraste y letra grande.
+- **Sistema visual "Crema & Coral"** documentado en [`DESIGN.md`](DESIGN.md): landing tipo póster, tipografías auto-alojadas **Anton** + **Inter** (`@fontsource`) y mascota 3D en `web/assets/imagenes/`. El plan de aplicación está en [`PLAN.md`](PLAN.md) y la skill `.agents/skills/diseno-crema-coral/` guía a los agentes para respetar el diseño en nuevos componentes.
 - **ARIA y navegación por teclado** para lector de pantalla y uso sin mouse.
 - **Web Speech API** como respaldo de lectura por voz cuando no hay MP3 de Polly disponible.
 - **Vibration API** (`web/js/haptica.js`) para retroalimentación háptica en celulares en modalidad de baja visión.

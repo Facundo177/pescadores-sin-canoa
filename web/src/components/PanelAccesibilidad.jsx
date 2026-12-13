@@ -1,15 +1,27 @@
 import { vibrar } from '../../js/haptica.js';
 import { detenerVoz } from '../../js/voz.js';
 
-export function PanelAccesibilidad({ preferencias, onCambiarPreferencias }) {
+export function PanelAccesibilidad({ preferencias, onCambiarPreferencias, abierto = true, onCerrar }) {
   return (
-    <section className="panel-accesibilidad" aria-labelledby="titulo-accesibilidad">
+    <section
+      id="panel-accesibilidad"
+      className="panel-accesibilidad"
+      aria-labelledby="titulo-accesibilidad"
+      hidden={!abierto}
+    >
       <div className="contenedor">
         <div className="panel-accesibilidad__cabecera">
-          <h2 id="titulo-accesibilidad">Opciones de accesibilidad</h2>
-          <p className="panel-accesibilidad__ayuda">
-            Podés activar o cambiar cualquier modalidad en todo momento. Sin tiempo por defecto.
-          </p>
+          <div>
+            <h2 id="titulo-accesibilidad">Opciones de accesibilidad</h2>
+            <p className="panel-accesibilidad__ayuda">
+              Podés activar o cambiar cualquier modalidad en todo momento. Sin tiempo por defecto.
+            </p>
+          </div>
+          {onCerrar && (
+            <button type="button" className="btn btn--pill btn--secundario" onClick={onCerrar}>
+              Cerrar panel
+            </button>
+          )}
         </div>
 
         <div className="grid-preferencias">
