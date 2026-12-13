@@ -71,6 +71,15 @@ export function PanelAccesibilidad({ preferencias, onCambiarPreferencias, abiert
               />
               <span>Vibración en celular (baja visión)</span>
             </label>
+            <label className="control-check">
+              <input
+                type="checkbox"
+                id="pref-modo-pictografico"
+                checked={preferencias.modoPictografico}
+                onChange={(e) => onCambiarPreferencias({ modoPictografico: e.target.checked })}
+              />
+              <span>Modo pictográfico / auditivo</span>
+            </label>
           </fieldset>
 
           <fieldset className="grupo-pref">
@@ -112,19 +121,41 @@ export function PanelAccesibilidad({ preferencias, onCambiarPreferencias, abiert
               />
               <span>Modo cognitivo (simple, máx. 3 opciones)</span>
             </label>
-            <label className="control-check">
-              <input
-                type="checkbox"
-                id="pref-temporizador"
-                checked={preferencias.temporizadorActivo}
+            <div className="control-select">
+              <label htmlFor="pref-tiempo">Ritmo de las rondas</label>
+              <select
+                id="pref-tiempo"
+                value={preferencias.modoCognitivo ? '0' : String(preferencias.duracionTemporizadorSeg)}
                 disabled={preferencias.modoCognitivo}
-                onChange={(e) => onCambiarPreferencias({ temporizadorActivo: e.target.checked })}
-              />
-              <span>Activar temporizador opcional (20 s)</span>
-            </label>
+                onChange={(e) => {
+                  const duracion = Number(e.target.value);
+                  onCambiarPreferencias({
+                    duracionTemporizadorSeg: duracion,
+                    temporizadorActivo: duracion > 0
+                  });
+                }}
+              >
+                <option value="0">Sin temporizador</option>
+                <option value="10">Rápido (10 s)</option>
+                <option value="20">Normal (20 s)</option>
+                <option value="30">Relajado (30 s)</option>
+              </select>
+            </div>
             <p id="aviso-cognitivo-timer" className="nota-pref" hidden={!preferencias.modoCognitivo}>
               El modo cognitivo mantiene el temporizador desactivado para evitar apuros.
             </p>
+            <div className="control-select">
+              <label htmlFor="pref-idioma-contenido">Idioma del contenido</label>
+              <select
+                id="pref-idioma-contenido"
+                value={preferencias.idiomaContenido}
+                onChange={(e) => onCambiarPreferencias({ idiomaContenido: e.target.value })}
+              >
+                <option value="es">Español</option>
+                <option value="en">Inglés</option>
+                <option value="pt">Portugués</option>
+              </select>
+            </div>
           </fieldset>
         </div>
       </div>

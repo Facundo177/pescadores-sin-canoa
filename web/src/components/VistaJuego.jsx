@@ -3,8 +3,6 @@ import { obtenerRondaActual } from '../../js/juego.js';
 import { vibrar } from '../../js/haptica.js';
 import { hablar } from '../../js/voz.js';
 
-const DURACION_TEMPORIZADOR_SEG = 20;
-
 export function VistaJuego({
   partida,
   preferencias,
@@ -15,7 +13,7 @@ export function VistaJuego({
 }) {
   const ronda = obtenerRondaActual(partida);
   const [feedback, setFeedback] = useState(null);
-  const [segundosRestantes, setSegundosRestantes] = useState(DURACION_TEMPORIZADOR_SEG);
+  const [segundosRestantes, setSegundosRestantes] = useState(preferencias.duracionTemporizadorSeg);
   const [switchIndice, setSwitchIndice] = useState(0);
 
   const gridRef = useRef(null);
@@ -42,12 +40,13 @@ export function VistaJuego({
     if (!ronda || partida.estado !== 'jugando') return;
 
     setFeedback(null);
-    setSegundosRestantes(DURACION_TEMPORIZADOR_SEG);
+    setSegundosRestantes(preferencias.duracionTemporizadorSeg);
 
     hablar({
       texto: ronda.objetivo.consigna,
       audioUrl: ronda.objetivo.audioObjetivo,
-      habilitado: preferencias.lecturaVoz
+      habilitado: preferencias.lecturaVoz,
+      idioma: 'es'
     });
     onAnunciar(`Ronda ${ronda.numero} de ${ronda.total}. ${ronda.objetivo.consigna}`);
 
@@ -64,7 +63,14 @@ export function VistaJuego({
 
     const intervalId = window.setInterval(() => {
       setSegundosRestantes((prev) => {
+        if (document.hidden) return prev;
         const siguiente = prev - 1;
+        if (siguiente === 5) {
+          const aviso = 'Quedan 5 segundos. Podés elegir una opción o desactivar el tiempo.';
+          onAnunciar(aviso);
+          hablar({ texto: aviso, habilitado: preferencias.lecturaVoz, idioma: 'es' });
+          vibrar('foco', { habilitado: preferencias.vibracionBajaVision });
+        }
         if (siguiente <= 0) {
           window.clearInterval(intervalId);
           const aviso = `Se acabó el tiempo opcional. Seguimos sin apuro: buscá ${ronda.objetivo.etiqueta}.`;
@@ -75,7 +81,8 @@ export function VistaJuego({
           });
           hablar({
             texto: aviso,
-            habilitado: preferencias.lecturaVoz
+            habilitado: preferencias.lecturaVoz,
+            idioma: 'es'
           });
           return 0;
         }
@@ -104,15 +111,33 @@ export function VistaJuego({
 
     if (cantidadTargetsSwitch <= 1) return;
 
-    const intervalId = window.setInterval(() => {
+    let intervalId = null;
+    const iniciarEscaneo = () => {
+      if (intervalId) window.clearInterval(intervalId);
+      intervalId = window.setInterval(() => {
+        if (document.hidden) return;
       setSwitchIndice((prev) => {
         const next = (prev + 1) % cantidadTargetsSwitch;
         vibrar('foco', { habilitado: preferencias.vibracionBajaVision });
         return next;
       });
-    }, preferencias.velocidadEscaneoMs);
+      }, preferencias.velocidadEscaneoMs);
+    };
+    const manejarVisibilidad = () => {
+      if (document.hidden) {
+        if (intervalId) window.clearInterval(intervalId);
+        intervalId = null;
+      } else {
+        iniciarEscaneo();
+      }
+    };
 
-    return () => window.clearInterval(intervalId);
+    iniciarEscaneo();
+    document.addEventListener('visibilitychange', manejarVisibilidad);
+    return () => {
+      if (intervalId) window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', manejarVisibilidad);
+    };
   }, [
     preferencias.modoSwitch,
     preferencias.velocidadEscaneoMs,
@@ -136,7 +161,8 @@ export function VistaJuego({
         hablar({
           texto: resultado.aprendizaje,
           audioUrl: resultado.objetivo.audioAprendizaje,
-          habilitado: preferencias.lecturaVoz
+          habilitado: preferencias.lecturaVoz,
+          idioma: 'es'
         });
         vibrar('acierto', { habilitado: preferencias.vibracionBajaVision });
 
@@ -153,7 +179,8 @@ export function VistaJuego({
         });
         hablar({
           texto: resultado.mensaje,
-          habilitado: preferencias.lecturaVoz
+          habilitado: preferencias.lecturaVoz,
+          idioma: 'es'
         });
         vibrar('error', { habilitado: preferencias.vibracionBajaVision });
       }
@@ -180,7 +207,8 @@ export function VistaJuego({
     hablar({
       texto: ronda.objetivo.consigna,
       audioUrl: ronda.objetivo.audioObjetivo,
-      habilitado: true
+      habilitado: true,
+      idioma: 'es'
     });
   }, [ronda]);
 
@@ -321,8 +349,7 @@ export function VistaJuego({
               className={clases.join(' ')}
               data-opcion-id={opcion.id}
               disabled={resuelta}
-              aria-label={`${opcion.etiqueta}${opcion.pista ? ` (${opcion.pista})` : ''} - Tecla ${indice + 1}`}
-              aria-description={yaDescartada ? 'Opción ya intentada en esta ronda' : undefined}
+              aria-label={`${opcion.etiqueta}${opcion.pista ? ` (${opcion.pista})` : ''}${yaDescartada ? '. Opción ya intentada' : ''} - Tecla ${indice + 1}`}
               onClick={() => manejarClickOpcion(opcion.id)}
             >
               <span className="opcion-btn__atajo" aria-hidden="true">

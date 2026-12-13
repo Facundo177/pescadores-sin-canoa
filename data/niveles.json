@@ -179,6 +179,10 @@
         {
           "id": "agua",
           "etiqueta": "Agua",
+          "traducciones": {
+            "en": { "etiqueta": "Water" },
+            "pt": { "etiqueta": "Água" }
+          },
           "consigna": "Elegí la palabra Agua",
           "valorVisual": "Agua",
           "simbolo": "💧",
@@ -190,6 +194,10 @@
         {
           "id": "casa",
           "etiqueta": "Casa",
+          "traducciones": {
+            "en": { "etiqueta": "House" },
+            "pt": { "etiqueta": "Casa" }
+          },
           "consigna": "Elegí la palabra Casa",
           "valorVisual": "Casa",
           "simbolo": "🏠",
@@ -201,6 +209,10 @@
         {
           "id": "libro",
           "etiqueta": "Libro",
+          "traducciones": {
+            "en": { "etiqueta": "Book" },
+            "pt": { "etiqueta": "Livro" }
+          },
           "consigna": "Elegí la palabra Libro",
           "valorVisual": "Libro",
           "simbolo": "📖",
@@ -212,6 +224,10 @@
         {
           "id": "sol",
           "etiqueta": "Sol",
+          "traducciones": {
+            "en": { "etiqueta": "Sun" },
+            "pt": { "etiqueta": "Sol" }
+          },
           "consigna": "Elegí la palabra Sol",
           "valorVisual": "Sol",
           "simbolo": "☀",
@@ -301,7 +317,7 @@
               "aprendizaje": "Bem! O número 1 representa uma única unidade, como uma lua no céu."
             }
           },
-          "consigna": "Elegí el número 1",
+          "consigna": "Elegí el número Uno",
           "valorVisual": "1",
           "simbolo": "1",
           "pista": "Uno",
@@ -326,7 +342,7 @@
               "aprendizaje": "Correto! O número 2 representa um par, como duas mãos ou dois sapatos."
             }
           },
-          "consigna": "Elegí el número 2",
+          "consigna": "Elegí el número Dos",
           "valorVisual": "2",
           "simbolo": "2",
           "pista": "Dos",
@@ -351,7 +367,7 @@
               "aprendizaje": "Muito bem! Um triângulo tem exatamente 3 lados e 3 pontas."
             }
           },
-          "consigna": "Elegí el número 3",
+          "consigna": "Elegí el número Tres",
           "valorVisual": "3",
           "simbolo": "3",
           "pista": "Tres",
@@ -376,7 +392,7 @@
               "aprendizaje": "Excelente! Um quadrado tem 4 lados iguais e o ano tem 4 estações."
             }
           },
-          "consigna": "Elegí el número 4",
+          "consigna": "Elegí el número Cuatro",
           "valorVisual": "4",
           "simbolo": "4",
           "pista": "Cuatro",
@@ -401,7 +417,7 @@
               "aprendizaje": "Ótimo! Uma mão tem 5 dedos e uma estrela-do-mar pode ter 5 braços."
             }
           },
-          "consigna": "Elegí el número 5",
+          "consigna": "Elegí el número Cinco",
           "valorVisual": "5",
           "simbolo": "5",
           "pista": "Cinco",
@@ -426,7 +442,7 @@
               "aprendizaje": "Excelente! Um dado tem seis faces e um inseto pode ter 6 patas."
             }
           },
-          "consigna": "Elegí el número 6",
+          "consigna": "Elegí el número Seis",
           "valorVisual": "6",
           "simbolo": "6",
           "pista": "Seis",

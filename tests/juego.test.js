@@ -164,9 +164,42 @@ describe('Preferencias de ritmo e idioma', () => {
     }];
 
     const localizado = localizarCatalogo(catalogo, 'en');
-    expect(localizado[0].items[0].etiqueta).toBe('Red');
-    expect(localizado[0].items[0].consigna).toBe('Elegí el color Rojo');
+    expect(localizado[0].items[0].etiqueta).toBe('Rojo');
+    expect(localizado[0].items[0].etiquetaObjetivo).toBe('Red');
+    expect(localizado[0].items[0].consigna).toBe('Elegí el color Red');
     expect(localizado[0].items[0].pista).toBe('Círculo rojo');
     expect(localizado[0].items[0].aprendizaje).toBe('El rojo es un color primario.');
+  });
+
+  it('conserva opciones en español en vocabulario y números al practicar otro idioma', () => {
+    const catalogo = [
+      {
+        id: 'vocabulario',
+        titulo: 'Vocabulario',
+        items: [{
+          id: 'agua',
+          etiqueta: 'Agua',
+          consigna: 'Elegí la palabra Agua',
+          traducciones: { en: { etiqueta: 'Water' }, pt: { etiqueta: 'Água' } }
+        }]
+      },
+      {
+        id: 'numeros',
+        titulo: 'Números',
+        items: [{
+          id: 'num-3',
+          etiqueta: 'Tres',
+          consigna: 'Elegí el número Tres',
+          traducciones: { en: { etiqueta: 'Three' }, pt: { etiqueta: 'Três' } }
+        }]
+      }
+    ];
+
+    const ingles = localizarCatalogo(catalogo, 'en');
+    expect(ingles[0].items[0].etiqueta).toBe('Agua');
+    expect(ingles[0].items[0].etiquetaObjetivo).toBe('Water');
+    expect(ingles[0].items[0].consigna).toBe('Elegí la palabra Water');
+    expect(ingles[1].items[0].etiqueta).toBe('Tres');
+    expect(ingles[1].items[0].consigna).toBe('Elegí el número Three');
   });
 });

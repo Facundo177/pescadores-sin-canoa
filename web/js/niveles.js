@@ -99,9 +99,15 @@ export function localizarCatalogo(catalogo, idioma) {
       const traduccion = item.traducciones && item.traducciones[idioma];
       if (!traduccion) return { ...item };
 
+      const consignaLocalizada =
+        typeof item.consigna === 'string'
+          ? item.consigna.replace(item.etiqueta, traduccion.etiqueta)
+          : item.consigna;
+
       return {
         ...item,
-        etiqueta: traduccion.etiqueta,
+        etiquetaObjetivo: traduccion.etiqueta,
+        consigna: consignaLocalizada,
         audioObjetivo: undefined,
         audioAprendizaje: undefined
       };

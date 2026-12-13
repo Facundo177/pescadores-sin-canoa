@@ -5,7 +5,7 @@ import {
   evaluarSeleccion,
   obtenerResumenPartida
 } from '../js/juego.js';
-import { cargarNiveles } from '../js/niveles.js';
+import { cargarNiveles, localizarCatalogo } from '../js/niveles.js';
 import {
   aplicarPreferenciasDOM,
   cargarPreferencias,
@@ -29,6 +29,7 @@ import { VistaResumen } from './components/VistaResumen.jsx';
 export default function App() {
   const [preferencias, setPreferencias] = useState(() => cargarPreferencias());
   const [catalogo, setCatalogo] = useState([]);
+  const [catalogoOriginal, setCatalogoOriginal] = useState([]);
   const [progreso, setProgreso] = useState(() => cargarProgreso());
   const [partida, setPartida] = useState(null);
   const [vista, setVista] = useState('inicio');
@@ -69,7 +70,8 @@ export default function App() {
       try {
         const { niveles } = await cargarNiveles();
         if (!cancelado) {
-          setCatalogo(niveles);
+          setCatalogoOriginal(niveles);
+          setCatalogo(localizarCatalogo(niveles, preferencias.idiomaContenido));
           await cargarTablaRanking('colores');
         }
       } catch (error) {
@@ -105,10 +107,28 @@ export default function App() {
   const cambiarPreferencias = useCallback(
     (parcial) => {
       const prevCognitivo = preferencias.modoCognitivo;
+      const idiomaAnterior = preferencias.idiomaContenido;
       const nuevas = guardarPreferencias(
         normalizarPreferencias({ ...preferencias, ...parcial })
       );
       setPreferencias(nuevas);
+
+      if (idiomaAnterior !== nuevas.idiomaContenido) {
+        setCatalogo(localizarCatalogo(catalogoOriginal, nuevas.idiomaContenido));
+        if (partida && partida.estado !== 'completado') {
+          const nivelActual = catalogoOriginal.find((nivel) => nivel.id === partida.nivelId);
+          if (nivelActual) {
+            const localizado = localizarCatalogo(catalogoOriginal, nuevas.idiomaContenido)
+              .find((nivel) => nivel.id === partida.nivelId);
+            if (localizado) {
+              const nuevaPartida = crearPartida(localizado, {
+                modoCognitivo: nuevas.modoCognitivo
+              });
+              setPartida(nuevaPartida);
+            }
+          }
+        }
+      }
 
       if (
         partida &&
@@ -118,7 +138,7 @@ export default function App() {
         iniciarNivel(partida.nivelId, nuevas);
       }
     },
-    [preferencias, partida, iniciarNivel]
+    [preferencias, partida, iniciarNivel, catalogoOriginal]
   );
 
   const manejarSeleccionOpcion = useCallback(
@@ -169,10 +189,23 @@ export default function App() {
   const manejarGenerarPalabrasBedrock = useCallback(
     async (nivelId) => {
       try {
-        const resultado = await solicitarPalabrasBedrock(nivelId, { cantidad: 4 });
+        const resultado = await solicitarPalabrasBedrock(nivelId, {
+          cantidad: 4,
+          idioma: preferencias.idiomaContenido
+        });
         if (resultado.items && resultado.items.length > 0) {
+          const itemsLocalizados =
+            preferencias.idiomaContenido === 'es'
+              ? resultado.items
+              : resultado.items.map((item) => ({
+                  ...item,
+                  etiqueta: item.etiqueta_espanol || item.etiqueta,
+                  etiquetaObjetivo: item.etiqueta,
+                  consigna: `Elegí la palabra ${item.etiqueta}`,
+                  aprendizaje: item.aprendizaje_espanol || item.aprendizaje
+                }));
           setCatalogo((prev) =>
-            prev.map((n) => (n.id === nivelId ? { ...n, items: resultado.items } : n))
+            prev.map((n) => (n.id === nivelId ? { ...n, items: itemsLocalizados } : n))
           );
           anunciar(`Se cargaron ${resultado.items.length} palabras nuevas (${resultado.origen}).`);
         } else {
@@ -184,7 +217,7 @@ export default function App() {
         anunciar(`No se pudo consultar Bedrock, se mantiene la lista fija: ${error.message}`);
       }
     },
-    [anunciar]
+    [anunciar, preferencias.idiomaContenido]
   );
 
   const manejarCambiarNivelRanking = useCallback(

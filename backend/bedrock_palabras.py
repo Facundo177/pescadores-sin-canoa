@@ -63,76 +63,92 @@ PALABRAS_RESPALDO_POR_IDIOMA = {
         {
             "id": "tree",
             "etiqueta": "Tree",
+            "etiqueta_espanol": "Árbol",
             "consigna": "Choose the word Tree",
             "valorVisual": "Tree",
             "simbolo": "🌳",
             "pista": "Everyday word",
             "aprendizaje": "A tree gives shade, oxygen and shelter for birds.",
+            "aprendizaje_espanol": "Un árbol da sombra, oxígeno y refugio a las aves.",
         },
         {
             "id": "bread",
             "etiqueta": "Bread",
+            "etiqueta_espanol": "Pan",
             "consigna": "Choose the word Bread",
             "valorVisual": "Bread",
             "simbolo": "🍞",
             "pista": "Everyday word",
             "aprendizaje": "Bread is a classic food made with flour and water.",
+            "aprendizaje_espanol": "El pan es un alimento clásico hecho con harina y agua.",
         },
         {
             "id": "train",
             "etiqueta": "Train",
+            "etiqueta_espanol": "Tren",
             "consigna": "Choose the word Train",
             "valorVisual": "Train",
             "simbolo": "🚆",
             "pista": "Everyday word",
             "aprendizaje": "A train travels on tracks to carry people and goods.",
+            "aprendizaje_espanol": "El tren viaja sobre vías para transportar personas y cargas.",
         },
         {
             "id": "moon",
             "etiqueta": "Moon",
+            "etiqueta_espanol": "Luna",
             "consigna": "Choose the word Moon",
             "valorVisual": "Moon",
             "simbolo": "🌙",
             "pista": "Everyday word",
             "aprendizaje": "The moon shines at night by reflecting sunlight.",
+            "aprendizaje_espanol": "La luna ilumina las noches reflejando la luz del sol.",
         },
     ],
     "pt": [
         {
             "id": "arvore",
             "etiqueta": "Árvore",
+            "etiqueta_espanol": "Árvore",
             "consigna": "Escolha a palavra Árvore",
             "valorVisual": "Árvore",
             "simbolo": "🌳",
             "pista": "Palavra cotidiana",
             "aprendizaje": "Uma árvore oferece sombra, oxigênio e abrigo para os pássaros.",
+            "aprendizaje_espanol": "Un árbol da sombra, oxígeno y refugio a las aves.",
         },
         {
             "id": "pao",
             "etiqueta": "Pão",
+            "etiqueta_espanol": "Pan",
             "consigna": "Escolha a palavra Pão",
             "valorVisual": "Pão",
             "simbolo": "🍞",
             "pista": "Palavra cotidiana",
             "aprendizaje": "O pão é um alimento feito com farinha e água.",
+            "aprendizaje_espanol": "El pan es un alimento hecho con harina y agua.",
         },
         {
             "id": "trem",
             "etiqueta": "Trem",
+            "etiqueta_espanol": "Tren",
             "consigna": "Escolha a palavra Trem",
             "valorVisual": "Trem",
             "simbolo": "🚆",
             "pista": "Palavra cotidiana",
             "aprendizaje": "O trem viaja sobre trilhos para transportar pessoas e cargas.",
+            "aprendizaje_espanol": "El tren viaja sobre vías para transportar personas y cargas.",
         },
         {
             "id": "lua",
             "etiqueta": "Lua",
+            "etiqueta_espanol": "Luna",
             "consigna": "Escolha a palavra Lua",
             "valorVisual": "Lua",
             "simbolo": "🌙",
             "pista": "Palavra cotidiana",
             "aprendizaje": "A lua ilumina a noite refletindo a luz do sol.",
+            "aprendizaje_espanol": "La luna ilumina las noches reflejando la luz del sol.",
         },
     ],
 }
@@ -154,7 +170,13 @@ def _normalizar_items(items_crudos: list[dict[str, Any]]) -> list[dict[str, str]
         if not isinstance(item, dict):
             continue
         etiqueta = str(item.get("etiqueta", "")).strip()
+        etiqueta_espanol = str(
+            item.get("etiqueta_espanol", item.get("etiquetaEspañol", ""))
+        ).strip()
         aprendizaje = str(item.get("aprendizaje", "")).strip()
+        aprendizaje_espanol = str(
+            item.get("aprendizaje_espanol", item.get("aprendizajeEspañol", ""))
+        ).strip()
         if not etiqueta or not aprendizaje:
             continue
         if len(etiqueta) > 30:
@@ -172,11 +194,13 @@ def _normalizar_items(items_crudos: list[dict[str, Any]]) -> list[dict[str, str]
             {
                 "id": f"bedrock-{slug_base}",
                 "etiqueta": etiqueta,
+                "etiqueta_espanol": etiqueta_espanol or etiqueta,
                 "consigna": f"Elegí la palabra {etiqueta}",
                 "valorVisual": etiqueta,
                 "simbolo": simbolo,
                 "pista": "Palabra generada con apoyo de IA",
                 "aprendizaje": aprendizaje,
+                "aprendizaje_espanol": aprendizaje_espanol or aprendizaje,
             }
         )
 
@@ -223,7 +247,9 @@ def generar_palabras(event: dict[str, Any], _context: Any = None, *, bedrock_cli
         f"Generá {cantidad} palabras cotidianas simples en {nombres_idioma[idioma]} aptas para niños de 6 a 10 años para un juego educativo "
         f"accesible (nivel '{nivel_id}'). Devolvé ÚNICAMENTE un arreglo JSON válido con objetos que tengan "
         'las claves: "etiqueta" (una palabra simple), "simbolo" (1 emoji claro) y '
-        '"aprendizaje" (una oración corta, amable y educativa de máximo 18 palabras). '
+        '"aprendizaje" (una oración corta, amable y educativa de máximo 18 palabras) y '
+        '"etiqueta_espanol" (la misma palabra traducida al español) y '
+        '"aprendizaje_espanol" (la explicación traducida al español). '
         "No uses contenido violento, sexual, ofensivo, ambiguo ni palabras repetidas."
     )
 
