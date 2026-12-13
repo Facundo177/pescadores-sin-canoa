@@ -45,6 +45,7 @@ function servirDataCompartida() {
 
 export default defineConfig({
   root: 'web',
+  envDir: '..',
   publicDir: false,
   plugins: [react(), servirDataCompartida()],
   server: {
