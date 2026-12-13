@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from typing import Any
 
 
@@ -164,7 +165,8 @@ def _respuesta(status_code: int, body: dict[str, Any]) -> dict[str, Any]:
 
 def _normalizar_items(items_crudos: list[dict[str, Any]]) -> list[dict[str, str]]:
     normalizados: list[dict[str, str]] = []
-    vistos: set[str] = set()
+    vistos_objetivo: set[str] = set()
+    vistos_espanol: set[str] = set()
 
     for idx, item in enumerate(items_crudos):
         if not isinstance(item, dict):
@@ -177,34 +179,42 @@ def _normalizar_items(items_crudos: list[dict[str, Any]]) -> list[dict[str, str]
         aprendizaje_espanol = str(
             item.get("aprendizaje_espanol", item.get("aprendizajeEspañol", ""))
         ).strip()
-        if not etiqueta or not aprendizaje:
+        if not etiqueta or not etiqueta_espanol or not aprendizaje or not aprendizaje_espanol:
             continue
-        if len(etiqueta) > 30:
+        if len(etiqueta) > 30 or len(etiqueta_espanol) > 30:
             continue
-        if len(aprendizaje.split()) > 18:
+        if len(aprendizaje.split()) > 18 or len(aprendizaje_espanol.split()) > 18:
             continue
 
-        slug_base = re.sub(r"[^a-z0-9]+", "-", etiqueta.lower()).strip("-") or f"palabra-{idx + 1}"
-        if slug_base in vistos:
+        slug_base = _normalizar_slug(etiqueta) or f"palabra-{idx + 1}"
+        slug_espanol = _normalizar_slug(etiqueta_espanol) or f"palabra-{idx + 1}"
+        if slug_base in vistos_objetivo or slug_espanol in vistos_espanol:
             continue
-        vistos.add(slug_base)
+        vistos_objetivo.add(slug_base)
+        vistos_espanol.add(slug_espanol)
 
         simbolo = str(item.get("simbolo", "")).strip() or etiqueta[0].upper()
         normalizados.append(
             {
                 "id": f"bedrock-{slug_base}",
                 "etiqueta": etiqueta,
-                "etiqueta_espanol": etiqueta_espanol or etiqueta,
+                "etiqueta_espanol": etiqueta_espanol,
                 "consigna": f"Elegí la palabra {etiqueta}",
                 "valorVisual": etiqueta,
                 "simbolo": simbolo,
                 "pista": "Palabra generada con apoyo de IA",
                 "aprendizaje": aprendizaje,
-                "aprendizaje_espanol": aprendizaje_espanol or aprendizaje,
+                "aprendizaje_espanol": aprendizaje_espanol,
             }
         )
 
     return normalizados
+
+
+def _normalizar_slug(texto: str) -> str:
+    sin_acentos = unicodedata.normalize("NFKD", texto)
+    ascii_texto = sin_acentos.encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "-", ascii_texto.lower()).strip("-")
 
 
 def extraer_items_desde_texto(texto_respuesta: str) -> list[dict[str, str]]:
@@ -246,10 +256,11 @@ def generar_palabras(event: dict[str, Any], _context: Any = None, *, bedrock_cli
     prompt = (
         f"Generá {cantidad} palabras cotidianas simples en {nombres_idioma[idioma]} aptas para niños de 6 a 10 años para un juego educativo "
         f"accesible (nivel '{nivel_id}'). Devolvé ÚNICAMENTE un arreglo JSON válido con objetos que tengan "
-        'las claves: "etiqueta" (una palabra simple), "simbolo" (1 emoji claro) y '
-        '"aprendizaje" (una oración corta, amable y educativa de máximo 18 palabras) y '
-        '"etiqueta_espanol" (la misma palabra traducida al español) y '
-        '"aprendizaje_espanol" (la explicación traducida al español). '
+        'las claves: "etiqueta" (una palabra simple en el idioma solicitado), '
+        '"etiqueta_espanol" (su traducción al español), "simbolo" (1 emoji claro), '
+        '"aprendizaje" (una oración corta, amable y educativa de máximo 18 palabras en el idioma solicitado) y '
+        '"aprendizaje_espanol" (la explicación traducida al español, máximo 18 palabras). '
+        "Los campos en español son obligatorios; si no puedes traducirlos con seguridad, no inventes la palabra. "
         "No uses contenido violento, sexual, ofensivo, ambiguo ni palabras repetidas."
     )
 

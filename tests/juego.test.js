@@ -122,6 +122,18 @@ describe('Contrato de datos (data/niveles.json)', () => {
     const ids = validacion.niveles.map((n) => n.id);
     expect(ids).toEqual(expect.arrayContaining(['colores', 'vocabulario', 'letras', 'numeros']));
   });
+
+  it('incluye traducciones en inglés y portugués para cada palabra de todos los niveles', () => {
+    const ruta = path.resolve(process.cwd(), 'data', 'niveles.json');
+    const contenido = JSON.parse(fs.readFileSync(ruta, 'utf-8'));
+
+    for (const nivel of contenido.niveles) {
+      for (const item of nivel.items) {
+        expect(item.traducciones?.en?.etiqueta, `${nivel.id}/${item.id} sin inglés`).toBeTruthy();
+        expect(item.traducciones?.pt?.etiqueta, `${nivel.id}/${item.id} sin portugués`).toBeTruthy();
+      }
+    }
+  });
 });
 
 describe('Preferencias de ritmo e idioma', () => {

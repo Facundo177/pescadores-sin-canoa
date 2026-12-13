@@ -29,9 +29,27 @@ class BedrockFalsoExito:
     def converse(self, **_kwargs):
         texto = json.dumps(
             [
-                {"etiqueta": "Puente", "simbolo": "🌉", "aprendizaje": "Un puente une dos caminos."},
-                {"etiqueta": "Río", "simbolo": "🏞️", "aprendizaje": "El río lleva agua dulce."},
-                {"etiqueta": "Barco", "simbolo": "⛵", "aprendizaje": "Un barco navega por el agua."},
+                {
+                    "etiqueta": "Bridge",
+                    "etiqueta_espanol": "Puente",
+                    "simbolo": "🌉",
+                    "aprendizaje": "A bridge connects two roads.",
+                    "aprendizaje_espanol": "Un puente une dos caminos.",
+                },
+                {
+                    "etiqueta": "River",
+                    "etiqueta_espanol": "Río",
+                    "simbolo": "🏞️",
+                    "aprendizaje": "A river carries fresh water.",
+                    "aprendizaje_espanol": "El río lleva agua dulce.",
+                },
+                {
+                    "etiqueta": "Boat",
+                    "etiqueta_espanol": "Barco",
+                    "simbolo": "⛵",
+                    "aprendizaje": "A boat travels on water.",
+                    "aprendizaje_espanol": "Un barco navega por el agua.",
+                },
             ]
         )
         return {"output": {"message": {"content": [{"text": texto}]}}}
@@ -40,6 +58,15 @@ class BedrockFalsoExito:
 class BedrockFalsoError:
     def converse(self, **_kwargs):
         raise RuntimeError("Bedrock no disponible")
+
+
+class BedrockFalsoSinTraduccion:
+    def converse(self, **_kwargs):
+        texto = json.dumps([
+            {"etiqueta": "Book", "simbolo": "📖", "aprendizaje": "A book has stories."},
+            {"etiqueta": "Chair", "simbolo": "🪑", "aprendizaje": "A chair is for sitting."},
+        ])
+        return {"output": {"message": {"content": [{"text": texto}]}}}
 
 
 class TestBackendAWS(unittest.TestCase):
@@ -78,6 +105,7 @@ class TestBackendAWS(unittest.TestCase):
         body_ok = json.loads(ok["body"])
         self.assertEqual(body_ok["origen"], "bedrock")
         self.assertEqual(len(body_ok["items"]), 3)
+        self.assertEqual(body_ok["items"][0]["etiqueta_espanol"], "Puente")
 
         respaldo = generar_palabras({"body": json.dumps({"cantidad": 4})}, bedrock_client=BedrockFalsoError())
         self.assertEqual(respaldo["statusCode"], 200)
@@ -88,18 +116,41 @@ class TestBackendAWS(unittest.TestCase):
 
     def test_bedrock_curacion_filtra_textos_extensos(self):
         texto = json.dumps([
-            {"etiqueta": "Sol", "simbolo": "☀️", "aprendizaje": "El sol brinda luz."},
+            {
+                "etiqueta": "Sun",
+                "etiqueta_espanol": "Sol",
+                "simbolo": "☀️",
+                "aprendizaje": "The sun gives light.",
+                "aprendizaje_espanol": "El sol brinda luz.",
+            },
             {
                 "etiqueta": "PalabraDemasiadoLargaParaUnaTarjetaDelJuego",
+                "etiqueta_espanol": "Palabra",
                 "simbolo": "⚠️",
-                "aprendizaje": "Esta explicación es segura.",
+                "aprendizaje": "This explanation is safe.",
+                "aprendizaje_espanol": "Esta explicación es segura.",
             },
             {
-                "etiqueta": "Río",
+                "etiqueta": "River",
+                "etiqueta_espanol": "Río",
                 "simbolo": "🌊",
-                "aprendizaje": "Este aprendizaje contiene más de dieciocho palabras y debería filtrarse porque una explicación muy larga dificulta la lectura y el uso accesible del juego.",
+                "aprendizaje": "This learning text contains more than eighteen words and should be filtered because a very long explanation makes the game difficult to use.",
+                "aprendizaje_espanol": "Este aprendizaje contiene más de dieciocho palabras y debería filtrarse porque una explicación muy larga dificulta la lectura y el uso accesible del juego.",
             },
-            {"etiqueta": "Luna", "simbolo": "🌙", "aprendizaje": "La luna ilumina la noche."},
+            {
+                "etiqueta": "Sunshine",
+                "etiqueta_espanol": "Sol",
+                "simbolo": "🌞",
+                "aprendizaje": "Sunshine is bright.",
+                "aprendizaje_espanol": "El sol brilla.",
+            },
+            {
+                "etiqueta": "Moon",
+                "etiqueta_espanol": "Luna",
+                "simbolo": "🌙",
+                "aprendizaje": "The moon lights the night.",
+                "aprendizaje_espanol": "La luna ilumina la noche.",
+            },
         ])
 
         items = extraer_items_desde_texto(texto)
@@ -113,6 +164,15 @@ class TestBackendAWS(unittest.TestCase):
         body_ingles = json.loads(ingles["body"])
         self.assertEqual(body_ingles["idioma"], "en")
         self.assertEqual(body_ingles["items"][0]["etiqueta"], "Tree")
+
+    def test_bedrock_usa_respaldo_si_faltan_traducciones_espanolas(self):
+        respuesta = generar_palabras(
+            {"body": json.dumps({"cantidad": 4, "idioma": "en"})},
+            bedrock_client=BedrockFalsoSinTraduccion(),
+        )
+        body = json.loads(respuesta["body"])
+        self.assertEqual(body["origen"], "lista_fija_respaldo")
+        self.assertEqual(body["items"][0]["etiqueta_espanol"], "Árbol")
 
 
 if __name__ == "__main__":

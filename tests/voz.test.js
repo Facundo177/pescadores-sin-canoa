@@ -1,0 +1,82 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { detenerVoz, hablarSecuencia } from '../web/js/voz.js';
+
+function prepararSpeechSynthesis() {
+  const cola = [];
+  const voces = [
+    { lang: 'es-AR', name: 'Spanish' },
+    { lang: 'en-US', name: 'English' },
+    { lang: 'pt-BR', name: 'Portuguese' }
+  ];
+  const speechSynthesis = {
+    cancel: vi.fn(),
+    getVoices: () => voces,
+    speak: vi.fn((utterance) => cola.push(utterance))
+  };
+  class UtteranceFalsa {
+    constructor(text) {
+      this.text = text;
+    }
+  }
+
+  vi.stubGlobal('window', {
+    speechSynthesis,
+    SpeechSynthesisUtterance: UtteranceFalsa
+  });
+  return { cola, speechSynthesis };
+}
+
+afterEach(() => {
+  detenerVoz();
+  vi.unstubAllGlobals();
+});
+
+describe('Lectura secuencial multilingüe', () => {
+  it('pronuncia primero la instrucción en español y luego el objetivo en inglés', async () => {
+    const { cola } = prepararSpeechSynthesis();
+    const resultado = hablarSecuencia({
+      segmentos: [
+        { texto: 'Elegí el color', idioma: 'es' },
+        { texto: 'Yellow', idioma: 'en' }
+      ]
+    });
+
+    expect(cola).toHaveLength(1);
+    expect(cola[0].text).toBe('Elegí el color');
+    expect(cola[0].lang).toBe('es-AR');
+
+    cola[0].onend();
+    expect(cola).toHaveLength(2);
+    expect(cola[1].text).toBe('Yellow');
+    expect(cola[1].lang).toBe('en-US');
+
+    cola[1].onend();
+    await expect(resultado).resolves.toEqual({ metodo: 'webspeech' });
+  });
+
+  it('pronuncia el objetivo en portugués y respeta la opción de voz desactivada', async () => {
+    const { cola } = prepararSpeechSynthesis();
+    const resultado = hablarSecuencia({
+      segmentos: [{ texto: 'Água', idioma: 'pt' }],
+      habilitado: false
+    });
+
+    await expect(resultado).resolves.toEqual({ metodo: 'silencio' });
+    expect(cola).toHaveLength(0);
+  });
+
+  it('detiene la secuencia sin pronunciar fragmentos pendientes', async () => {
+    const { cola } = prepararSpeechSynthesis();
+    const resultado = hablarSecuencia({
+      segmentos: [
+        { texto: 'Elegí la palabra', idioma: 'es' },
+        { texto: 'Water', idioma: 'en' }
+      ]
+    });
+
+    detenerVoz();
+    await expect(resultado).resolves.toEqual({ metodo: 'silencio' });
+    cola[0].onend();
+    expect(cola).toHaveLength(1);
+  });
+});

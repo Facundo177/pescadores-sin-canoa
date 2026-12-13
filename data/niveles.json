@@ -249,6 +249,10 @@
         {
           "id": "letra-a",
           "etiqueta": "A",
+          "traducciones": {
+            "en": { "etiqueta": "A" },
+            "pt": { "etiqueta": "A" }
+          },
           "consigna": "Elegí la letra A",
           "valorVisual": "A",
           "simbolo": "A",
@@ -260,6 +264,10 @@
         {
           "id": "letra-e",
           "etiqueta": "E",
+          "traducciones": {
+            "en": { "etiqueta": "E" },
+            "pt": { "etiqueta": "E" }
+          },
           "consigna": "Elegí la letra E",
           "valorVisual": "E",
           "simbolo": "E",
@@ -271,6 +279,10 @@
         {
           "id": "letra-m",
           "etiqueta": "M",
+          "traducciones": {
+            "en": { "etiqueta": "M" },
+            "pt": { "etiqueta": "M" }
+          },
           "consigna": "Elegí la letra M",
           "valorVisual": "M",
           "simbolo": "M",
@@ -282,6 +294,10 @@
         {
           "id": "letra-s",
           "etiqueta": "S",
+          "traducciones": {
+            "en": { "etiqueta": "S" },
+            "pt": { "etiqueta": "S" }
+          },
           "consigna": "Elegí la letra S",
           "valorVisual": "S",
           "simbolo": "S",

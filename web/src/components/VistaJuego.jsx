@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { obtenerRondaActual } from '../../js/juego.js';
 import { vibrar } from '../../js/haptica.js';
-import { hablar } from '../../js/voz.js';
+import { hablar, hablarSecuencia } from '../../js/voz.js';
 
 export function VistaJuego({
   partida,
@@ -35,27 +35,62 @@ export function VistaJuego({
     [onAnunciar]
   );
 
-  // Al iniciar cada ronda en estado 'jugando': limpiar feedback, hablar consigna y enfocar primera opción
+  const hablarConsigna = useCallback(
+    (habilitado = preferencias.lecturaVoz) => {
+      if (!ronda) return Promise.resolve({ metodo: 'silencio' });
+
+      const idioma = preferencias.idiomaContenido;
+      const etiquetaObjetivo = ronda.objetivo.etiquetaObjetivo || ronda.objetivo.etiqueta;
+
+      if (idioma === 'es') {
+        return hablar({
+          texto: ronda.objetivo.consigna,
+          audioUrl: ronda.objetivo.audioObjetivo,
+          habilitado,
+          idioma: 'es'
+        });
+      }
+
+      const instruccion = ronda.objetivo.consigna
+        .replace(etiquetaObjetivo, '')
+        .replace(/[\s:;,.-]+$/, '')
+        .trim();
+
+      return hablarSecuencia({
+        segmentos: [
+          { texto: instruccion, idioma: 'es' },
+          { texto: etiquetaObjetivo, idioma }
+        ],
+        habilitado
+      });
+    },
+    [ronda, preferencias.idiomaContenido, preferencias.lecturaVoz]
+  );
+
+  // Al iniciar una ronda, leer la instrucción y pronunciar el objetivo en su idioma.
   useEffect(() => {
     if (!ronda || partida.estado !== 'jugando') return;
 
     setFeedback(null);
     setSegundosRestantes(preferencias.duracionTemporizadorSeg);
 
-    hablar({
-      texto: ronda.objetivo.consigna,
-      audioUrl: ronda.objetivo.audioObjetivo,
-      habilitado: preferencias.lecturaVoz,
-      idioma: 'es'
-    });
+    hablarConsigna();
     onAnunciar(`Ronda ${ronda.numero} de ${ronda.total}. ${ronda.objetivo.consigna}`);
 
     if (!preferencias.modoSwitch && gridRef.current) {
       const primeraOpcion = gridRef.current.querySelector('button.opcion-btn');
       if (primeraOpcion) primeraOpcion.focus();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [partida.rondaActual, partida.nivelId, partida.estado === 'jugando']);
+  }, [
+    partida.rondaActual,
+    partida.nivelId,
+    partida.estado,
+    ronda,
+    preferencias.duracionTemporizadorSeg,
+    hablarConsigna,
+    onAnunciar,
+    preferencias.modoSwitch
+  ]);
 
   // Temporizador opcional
   useEffect(() => {
@@ -158,12 +193,25 @@ export function VistaJuego({
           titulo: `¡Correcto: ${resultado.objetivo.etiqueta}!`,
           texto: resultado.aprendizaje
         });
-        hablar({
-          texto: resultado.aprendizaje,
-          audioUrl: resultado.objetivo.audioAprendizaje,
-          habilitado: preferencias.lecturaVoz,
-          idioma: 'es'
-        });
+        if (preferencias.idiomaContenido === 'es') {
+          hablar({
+            texto: resultado.aprendizaje,
+            audioUrl: resultado.objetivo.audioAprendizaje,
+            habilitado: preferencias.lecturaVoz,
+            idioma: 'es'
+          });
+        } else {
+          hablarSecuencia({
+            segmentos: [
+              { texto: resultado.aprendizaje, idioma: 'es' },
+              {
+                texto: resultado.objetivo.etiquetaObjetivo || resultado.objetivo.etiqueta,
+                idioma: preferencias.idiomaContenido
+              }
+            ],
+            habilitado: preferencias.lecturaVoz
+          });
+        }
         vibrar('acierto', { habilitado: preferencias.vibracionBajaVision });
 
         if (!preferencias.modoSwitch) {
@@ -203,14 +251,8 @@ export function VistaJuego({
   }, [preferencias.modoSwitch, partida.estado, ronda, switchIndice, onAvanzarRonda, manejarClickOpcion]);
 
   const repetirConsigna = useCallback(() => {
-    if (!ronda) return;
-    hablar({
-      texto: ronda.objetivo.consigna,
-      audioUrl: ronda.objetivo.audioObjetivo,
-      habilitado: true,
-      idioma: 'es'
-    });
-  }, [ronda]);
+    hablarConsigna(true);
+  }, [hablarConsigna]);
 
   // Atajos de teclado globales en la vista de juego
   useEffect(() => {
@@ -301,10 +343,10 @@ export function VistaJuego({
             type="button"
             id="btn-repetir-voz"
             className="btn btn--secundario"
-            aria-label="Repetir consigna por voz (Tecla R)"
+            aria-label="Repetir consigna y palabra objetivo por voz (Tecla R)"
             onClick={repetirConsigna}
           >
-            Escuchar consigna (R)
+            Escuchar consigna y palabra (R)
           </button>
           <button
             type="button"

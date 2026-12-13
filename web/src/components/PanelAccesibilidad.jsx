@@ -78,7 +78,7 @@ export function PanelAccesibilidad({ preferencias, onCambiarPreferencias, abiert
                 checked={preferencias.modoPictografico}
                 onChange={(e) => onCambiarPreferencias({ modoPictografico: e.target.checked })}
               />
-              <span>Modo pictográfico / auditivo</span>
+              <span>Modo pictográfico</span>
             </label>
           </fieldset>
 

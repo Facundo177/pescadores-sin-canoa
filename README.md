@@ -105,7 +105,7 @@ El foco es la accesibilidad motriz. Se suman adaptaciones visuales y auditivas b
 - **Amazon API Gateway:** expone los endpoints para guardar y leer puntajes.
 - **AWS Lambda (Python o Node.js):** guarda el puntaje y devuelve el ranking.
 - **Amazon DynamoDB:** tabla de líderes con apodo, puntaje y fecha, sin administrar servidores.
-- **Amazon Bedrock (opcional):** genera palabras nuevas por nivel en español, inglés o portugués. La Lambda ya incluye una curación básica: descarta campos incompletos, palabras mayores de 30 caracteres, explicaciones mayores de 18 palabras y elementos duplicados. Antes de publicar contenido generado se deben revisar además la seguridad para niños y la corrección lingüística. Si Bedrock no está disponible o falla, se usa una lista fija por idioma.
+- **Amazon Bedrock (opcional):** genera palabras nuevas por nivel en español, inglés o portugués. La Lambda exige palabra y explicación tanto en el idioma de práctica como en español; filtra campos faltantes, textos extensos y duplicados. Si la respuesta no cumple el contrato o Bedrock falla, usa una lista fija por idioma. La seguridad para niños y la corrección lingüística deben seguir revisándose; esta validación de estructura no garantiza por sí sola una traducción correcta. La conexión real a AWS todavía requiere despliegue y credenciales.
 
 ### Herramientas de desarrollo
 

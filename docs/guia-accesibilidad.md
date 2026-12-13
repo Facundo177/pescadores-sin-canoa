@@ -13,9 +13,12 @@ Este documento resume las decisiones implementadas para cumplir con las priorida
   - Audios pre-generados con **Amazon Polly** (alojados en S3 / `web/assets/audio/`) y respaldo automático con **Web Speech API**.
 - **Vibration API para celulares (baja visión):**
   - Opción activable en el panel *Visual* (`web/js/haptica.js`), emitiendo patrones breves distintos para acierto (`[60, 45, 90]`), error (`[140]`) y foco de escaneo (`[25]`).
-- **Modo pictográfico / auditivo:**
-  - Hace más grandes los símbolos y pictogramas sin reemplazar el texto.
-  - Mantiene la lectura por voz y permite combinar apoyo visual y auditivo.
+- **Modo pictográfico (básico):**
+  - Agranda los símbolos y emojis existentes sin reemplazar las etiquetas de texto.
+  - Todavía no incorpora una colección especializada de pictogramas.
+- **Lectura por voz:**
+  - Se activa de forma independiente en el panel visual; anuncia consignas y retroalimentación en español.
+  - La pronunciación de la palabra objetivo en inglés o portugués aún no está integrada.
 
 ## 2. Prioridad alta: Accesibilidad motriz
 
