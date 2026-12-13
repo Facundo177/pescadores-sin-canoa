@@ -9,3 +9,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.aws-sam/
+samconfig.toml
+web/assets/audio/*.mp3

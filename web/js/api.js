@@ -15,7 +15,7 @@ const RANKING_LOCAL_KEY = 'reflejos_accesibles_ranking_local_v1';
  */
 export function obtenerApiBaseUrl() {
   try {
-    const raw = import.meta?.env?.VITE_API_BASE_URL || '';
+    const raw = (import.meta.env && import.meta.env.VITE_API_BASE_URL) || '';
     return String(raw).trim().replace(/\/+$/, '');
   } catch {
     return '';

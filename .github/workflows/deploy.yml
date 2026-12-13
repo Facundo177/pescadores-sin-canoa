@@ -1,0 +1,89 @@
+name: Deploy a AWS (S3 + CloudFront + SAM)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-2
+  S3_BUCKET: reflejos-accesibles-sitiowebbucket-o1jbiv51epjt
+  CLOUDFRONT_DISTRIBUTION_ID: E18UFVTEWN2ICF
+  SAM_STACK_NAME: reflejos-accesibles
+  VITE_API_BASE_URL: https://qfm18ngv07.execute-api.us-east-2.amazonaws.com
+
+jobs:
+  test-build-deploy:
+    name: Probar, compilar y desplegar en AWS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias JS
+        run: npm ci
+
+      - name: Ejecutar pruebas unitarias (Vitest + Python)
+        run: |
+          npm test
+          python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Configurar credenciales AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Detectar cambios en backend o infraestructura
+        id: cambios_backend
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "deploy_sam=false" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only HEAD~1 HEAD -- backend/ infra/ | grep -q .; then
+            echo "deploy_sam=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy_sam=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configurar SAM CLI (si cambió backend/ o infra/)
+        if: steps.cambios_backend.outputs.deploy_sam == 'true'
+        uses: aws-actions/setup-sam@v2
+
+      - name: Desplegar infraestructura y Lambdas con SAM (si cambió backend/ o infra/)
+        if: steps.cambios_backend.outputs.deploy_sam == 'true'
+        run: |
+          sam build --template-file infra/template.yaml
+          sam deploy --stack-name "${{ env.SAM_STACK_NAME }}" --resolve-s3 --capabilities CAPABILITY_IAM --region "${{ env.AWS_REGION }}" --no-confirm-changeset --no-fail-on-empty-changeset
+
+      - name: Compilar frontend Vite con API Gateway
+        env:
+          VITE_API_BASE_URL: ${{ env.VITE_API_BASE_URL }}
+        run: npm run build
+
+      - name: Subir dist/ a S3 preservando los audios MP3 de Polly
+        run: |
+          aws s3 sync dist/ "s3://${{ env.S3_BUCKET }}" --delete --exclude "assets/audio/*" --region "${{ env.AWS_REGION }}"
+
+      - name: Invalidar caché de CloudFront
+        run: |
+          aws cloudfront create-invalidation --distribution-id "${{ env.CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/*"
