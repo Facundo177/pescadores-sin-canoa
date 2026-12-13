@@ -1,21 +1,34 @@
-/* Modalidad Visual: Letra grande */
+/* Panel desplegable dentro del header sticky: nunca más alto que la pantalla */
+.encabezado .panel-accesibilidad {
+  max-height: calc(100vh - 4.5rem);
+  overflow-y: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Modalidad Visual: Letra grande
+   -------------------------------------------------------------------------- */
 html.pref-letra-grande {
   --escala-texto: 1.25;
 }
 
 html.pref-letra-grande .opcion-btn {
-  min-height: 184px;
+  min-height: 200px;
 }
 
-/* Modalidad Visual: Alto contraste (sin parpadeos) */
+/* --------------------------------------------------------------------------
+   Modalidad Visual: Alto contraste (negro / amarillo, sin parpadeos)
+   -------------------------------------------------------------------------- */
 html.pref-alto-contraste {
   --color-fondo: #000000;
   --color-superficie: #0a0a0a;
   --color-superficie-suave: #1a1a1a;
-  --color-texto: #ffffff;
-  --color-texto-secundario: #f3f4f6;
+  --color-display: #ffe600;
   --color-primario: #ffe600;
   --color-primario-hover: #ffd000;
+  --color-acento-suave: #ffe600;
+  --color-texto: #ffffff;
+  --color-texto-secundario: #f3f4f6;
+  --color-texto-invertido: #000000;
   --color-borde: #ffffff;
   --color-foco: #00ffff;
   --color-exito-fondo: #052e16;
@@ -24,40 +37,78 @@ html.pref-alto-contraste {
   --color-intento-borde: #facc15;
   --color-error-fondo: #3b0a0a;
   --color-error-borde: #f87171;
+  --sombra-suave: none;
+  --sombra-media: none;
 }
 
-html.pref-alto-contraste .encabezado,
-html.pref-alto-contraste .btn--primario,
-html.pref-alto-contraste .btn--switch,
-html.pref-alto-contraste .insignia--completa {
-  color: #000000;
+html.pref-alto-contraste .tarjeta-nivel,
+html.pref-alto-contraste .opcion-btn,
+html.pref-alto-contraste .tarjeta-consigna,
+html.pref-alto-contraste .seccion-ranking,
+html.pref-alto-contraste .tarjeta-resumen,
+html.pref-alto-contraste .polaroid,
+html.pref-alto-contraste .chip {
+  border: 2px solid var(--color-borde);
+}
+
+html.pref-alto-contraste .arco {
+  border-top: 3px solid var(--color-borde);
+}
+
+html.pref-alto-contraste .burbuja {
+  border: 3px solid var(--color-borde);
 }
 
 html.pref-alto-contraste .opcion-muestra-color {
   border: 4px solid #ffffff;
 }
 
-/* Modalidad Motriz: Resaltado claro de escaneo secuencial (sin parpadeo) */
+html.pref-alto-contraste .img-fundida {
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: 50%;
+  border: 3px solid var(--color-borde);
+}
+
+/* --------------------------------------------------------------------------
+   Modalidad Motriz: resaltado claro de escaneo secuencial (sin parpadeo)
+   -------------------------------------------------------------------------- */
 .switch-foco {
   outline: 6px solid var(--color-foco) !important;
   outline-offset: 4px;
-  box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.28);
+  box-shadow: 0 0 0 6px rgba(31, 95, 209, 0.28);
 }
 
 html.pref-alto-contraste .switch-foco {
   box-shadow: 0 0 0 6px rgba(0, 255, 255, 0.35);
 }
 
-/* Modalidad Cognitiva: Menos carga visual, una instrucción a la vez */
+/* --------------------------------------------------------------------------
+   Modalidad Cognitiva: menos carga visual, una instrucción a la vez
+   -------------------------------------------------------------------------- */
 html.pref-modo-cognitivo .panel-accesibilidad__ayuda,
 html.pref-modo-cognitivo .nota-pref,
 html.pref-modo-cognitivo .tarjeta-nivel__meta,
-html.pref-modo-cognitivo .pista-objetivo {
+html.pref-modo-cognitivo .pista-objetivo,
+html.pref-modo-cognitivo .solo-decorativo {
   display: none;
 }
 
+html.pref-modo-cognitivo .modos__grid {
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+
+html.pref-modo-cognitivo .modos__texto p {
+  margin-inline: auto;
+}
+
+html.pref-modo-cognitivo .flotando {
+  animation: none;
+}
+
 html.pref-modo-cognitivo .consigna-texto {
-  font-size: 1.75rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
 }
 
 html.pref-modo-cognitivo .grid-opciones {
