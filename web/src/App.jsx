@@ -99,6 +99,7 @@ export default function App() {
       });
       setPartida(nuevaPartida);
       setVista('juego');
+      setPanelAbierto(false);
       window.scrollTo(0, 0);
     },
     [catalogo, preferencias]
@@ -177,6 +178,7 @@ export default function App() {
     setPartida(null);
     setProgreso(cargarProgreso());
     cargarTablaRanking(nivelRanking);
+    setPanelAbierto(false);
     setVista('inicio');
   }, [nivelRanking, cargarTablaRanking]);
 
@@ -236,6 +238,7 @@ export default function App() {
       if (vista !== 'inicio') {
         volverAlInicio();
       }
+      setPanelAbierto(false);
       setSeccionPendiente(seccionId);
     },
     [vista, volverAlInicio]
@@ -245,6 +248,7 @@ export default function App() {
     if (vista !== 'inicio') {
       volverAlInicio();
     }
+    setPanelAbierto(false);
     window.scrollTo(0, 0);
   }, [vista, volverAlInicio]);
 

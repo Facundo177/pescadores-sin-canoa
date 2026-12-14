@@ -13,6 +13,9 @@ export function Encabezado({ panelAbierto, onTogglePanel, onNavegar, onIrInicio,
         </button>
 
         <nav className="nav-principal" aria-label="Principal">
+          <button type="button" className="btn btn--pill btn--primario" onClick={() => onNavegar('niveles')}>
+            Jugar
+          </button>
           <button type="button" className="btn btn--pill btn--secundario" onClick={() => onNavegar('modos')}>
             Modos
           </button>
@@ -28,9 +31,6 @@ export function Encabezado({ panelAbierto, onTogglePanel, onNavegar, onIrInicio,
             onClick={onTogglePanel}
           >
             Accesibilidad
-          </button>
-          <button type="button" className="btn btn--pill btn--primario" onClick={() => onNavegar('niveles')}>
-            Jugar
           </button>
         </nav>
       </div>
