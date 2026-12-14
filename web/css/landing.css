@@ -59,7 +59,7 @@
 }
 
 .hero__mascota {
-  width: clamp(140px, 22vw, 230px);
+  width: clamp(170px, 24vw, 260px);
   height: auto;
   margin: 0 auto var(--espacio-2);
   transform: rotate(-3deg);

@@ -1,5 +1,7 @@
 const IMG = {
   hero: 'assets/imagenes/hero-mascota.jpg',
+  heroNavidad: 'assets/imagenes/hero-mascota-navidad.jpg',
+  anteojos: 'assets/imagenes/mascota-anteojos.jpg',
   auriculares: 'assets/imagenes/mascota-auriculares.jpg',
   trofeo: 'assets/imagenes/mascota-trofeo.jpg'
 };
@@ -19,7 +21,7 @@ function Hero({ onJugar, onAbrirAccesibilidad }) {
     <section className="hero contenedor" aria-labelledby="hero-titulo">
       <img
         className="hero__mascota img-fundida flotando"
-        src={IMG.hero}
+        src={IMG.heroNavidad}
         alt=""
         aria-hidden="true"
         width="320"
@@ -55,7 +57,7 @@ function SeccionModos({ onAbrirAccesibilidad }) {
       <div className="modos__grid">
         <div className="polaroids solo-decorativo" aria-hidden="true">
           <figure className="polaroid polaroid--1">
-            <img src={IMG.hero} alt="" width="240" height="240" loading="lazy" />
+            <img src={IMG.anteojos} alt="" width="240" height="240" loading="lazy" />
             <figcaption>Mirá</figcaption>
           </figure>
           <figure className="polaroid polaroid--2">
