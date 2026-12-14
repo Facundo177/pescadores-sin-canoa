@@ -49,8 +49,13 @@ html.pref-alto-contraste .letra-casilla,
 html.pref-alto-contraste .seccion-ranking,
 html.pref-alto-contraste .tarjeta-resumen,
 html.pref-alto-contraste .polaroid,
-html.pref-alto-contraste .chip {
+html.pref-alto-contraste .chip,
+html.pref-alto-contraste .pie__integrante {
   border: 2px solid var(--color-borde);
+}
+
+html.pref-alto-contraste .encabezado--elevado {
+  border-bottom: 3px solid var(--color-borde);
 }
 
 html.pref-alto-contraste .arco {

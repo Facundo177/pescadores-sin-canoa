@@ -1,0 +1,12 @@
+{
+  "equipo": "pescadores-sin-canoa",
+  "evento": "Hackathon AWS 2026 · Reto 4: Videojuegos con impacto social",
+  "anio": 2026,
+  "integrantes": [
+    { "nombre": "Facundo Gaitán", "usuario": "facundogaitansegura", "enlace": "" },
+    { "nombre": "Alex Ortiz", "usuario": "alexmatias12", "enlace": "" },
+    { "nombre": "Delia Alomo", "usuario": "deliaalomo4", "enlace": "" },
+    { "nombre": "Mijail Braian Arispe", "usuario": "mijailarispe907", "enlace": "" }
+  ],
+  "notas": ["Progreso guardado localmente en tu navegador", "Hecho con AWS"]
+}

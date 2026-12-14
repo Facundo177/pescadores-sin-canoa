@@ -59,9 +59,12 @@
 }
 
 .hero__mascota {
-  width: clamp(170px, 24vw, 260px);
+  --mascota-hero: clamp(260px, 38vw, 460px);
+  position: relative;
+  z-index: 0;
+  width: var(--mascota-hero);
   height: auto;
-  margin: 0 auto var(--espacio-2);
+  margin: calc(var(--mascota-hero) * -0.1) auto calc(var(--mascota-hero) * -0.16);
   transform: rotate(-3deg);
   pointer-events: none;
 }

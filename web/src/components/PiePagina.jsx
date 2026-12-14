@@ -1,3 +1,5 @@
+import equipo from '../../../data/equipo.json';
+
 export function PiePagina({ onNavegar, onAbrirAccesibilidad }) {
   return (
     <footer className="pie">
@@ -26,9 +28,34 @@ export function PiePagina({ onNavegar, onAbrirAccesibilidad }) {
             </li>
           </ul>
         </nav>
+
+        <section className="pie__equipo" aria-labelledby="titulo-equipo">
+          <h2 id="titulo-equipo" className="pie__equipo-titulo">
+            Equipo {equipo.equipo}
+          </h2>
+          <ul className="pie__integrantes">
+            {equipo.integrantes.map((p) => (
+              <li key={p.usuario || p.nombre} className="pie__integrante">
+                <span className="pie__nombre">{p.nombre}</span>
+                {p.usuario &&
+                  (p.enlace ? (
+                    <a className="pie__usuario" href={p.enlace} target="_blank" rel="noopener noreferrer">
+                      {p.usuario}
+                      <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                    </a>
+                  ) : (
+                    <span className="pie__usuario">{p.usuario}</span>
+                  ))}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <div className="pie__barra">
-          <p>© 2026 pescadores-sin-canoa · Hackathon Reto 4: Videojuegos con impacto social</p>
-          <p>Progreso guardado localmente en tu navegador · Hecho con AWS</p>
+          <p>
+            © {equipo.anio} {equipo.equipo} · {equipo.evento}
+          </p>
+          <p>{(equipo.notas || []).join(' · ')}</p>
         </div>
       </div>
     </footer>

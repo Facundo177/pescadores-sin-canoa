@@ -18,6 +18,9 @@ Está pensado para chicos de 6 a 10 años con dificultades motrices y se publica
 - **Web Speech API** como respaldo de lectura por voz cuando no hay MP3 de Polly disponible.
 - **Vibration API** (`web/js/haptica.js`) para retroalimentación háptica en celulares en modalidad de baja visión.
 
+### Editar datos del equipo (footer)
+Los nombres, usuarios y textos del pie de página se leen de [`data/equipo.json`](data/equipo.json). Editá ese archivo (`integrantes[].nombre`, `usuario` y opcionalmente `enlace` para convertir el usuario en link) y Vite lo recarga en desarrollo; en producción basta con `npm run build`.
+
 ## 1. Preguntas clave
 
 ### ¿Quién es el usuario objetivo?

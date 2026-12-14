@@ -1,6 +1,17 @@
+import { useEffect, useState } from 'react';
+
 export function Encabezado({ panelAbierto, onTogglePanel, onNavegar, onIrInicio, children }) {
+  const [conScroll, setConScroll] = useState(false);
+
+  useEffect(() => {
+    const actualizar = () => setConScroll(window.scrollY > 8);
+    actualizar();
+    window.addEventListener('scroll', actualizar, { passive: true });
+    return () => window.removeEventListener('scroll', actualizar);
+  }, []);
+
   return (
-    <header className="encabezado">
+    <header className={`encabezado${conScroll || panelAbierto ? ' encabezado--elevado' : ''}`}>
       <div className="contenedor encabezado__contenido">
         <button
           type="button"

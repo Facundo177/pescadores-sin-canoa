@@ -82,7 +82,7 @@ Escala fluida (se multiplica por `--escala-texto` para el modo "Letra grande"):
 ## 5. Componentes
 
 ### Header
-Logo tipográfico (Anton, coral, MAYÚSCULAS) a la izquierda; a la derecha **pastillas outline** pequeñas (`.btn--pill`) y una pastilla rellena para la acción principal ("Jugar"). Fondo transparente sobre crema, `position: sticky` con fondo `--color-fondo`.
+Logo tipográfico (Anton, coral, MAYÚSCULAS) a la izquierda; a la derecha **pastillas outline** pequeñas (`.btn--pill`) y una pastilla rellena para la acción principal ("Jugar"). `position: sticky` con fondo `--color-fondo`; al hacer scroll (o con el panel abierto) pasa a `.encabezado--elevado`: fondo sólido `--color-superficie`, borde inferior 2 px `--color-primario` (≥ 3:1) y `--sombra-media`. No se usan transparencias ni blur: bajan el contraste del texto para personas con baja visión.
 
 ### Botones
 | Clase | Aspecto |
