@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reflejos accesibles · Presentación Hackathon AWS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* === BASE Y ESCENARIO FIJO 1920x1080 === */
+    :root {
+      --crema: #ffe6c4;
+      --crema-suave: #fff4e2;
+      --coral: #b8321f;
+      --coral-vivo: #e2502f;
+      --tinta: #3b1d14;
+      --celeste: #2e7fa8;
+      --amarillo: #f2b705;
+      --borde: #d9b89c;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #2a1510; overflow: hidden; }
+    body { font-family: "Baloo 2", "Comic Sans MS", cursive; color: var(--tinta); }
+
+    .deck { position: fixed; inset: 0; overflow: hidden; }
+
+    .slide {
+      position: absolute; top: 50%; left: 50%;
+      width: 1920px; height: 1080px;
+      transform: translate(-50%, -50%) scale(var(--escala, 0.5));
+      background:
+        radial-gradient(1200px 700px at 85% -10%, rgba(226, 80, 47, 0.16), transparent 60%),
+        radial-gradient(900px 600px at -10% 110%, rgba(46, 127, 168, 0.14), transparent 55%),
+        linear-gradient(160deg, var(--crema-suave) 0%, var(--crema) 100%);
+      visibility: hidden; opacity: 0; pointer-events: none;
+      transition: opacity 0.35s ease;
+      padding: 80px 120px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .slide.active { visibility: visible; opacity: 1; pointer-events: auto; }
+
+    /* === GRAFISMO DE FONDO === */
+    .slide::before, .slide::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .slide::before {
+      width: 420px; height: 420px; right: -130px; bottom: -150px;
+      background: radial-gradient(circle at 35% 30%, var(--coral-vivo), var(--coral) 70%);
+      opacity: 0.9;
+    }
+    .slide::after {
+      width: 200px; height: 200px; left: -70px; top: -60px;
+      background: radial-gradient(circle at 35% 35%, var(--amarillo), #d99b00 75%);
+    }
+    .pez {
+      position: absolute; right: 110px; bottom: 80px; font-size: 130px;
+      filter: drop-shadow(0 10px 0 rgba(59, 29, 20, 0.15)); transform: rotate(-6deg);
+    }
+
+    /* === TIPOGRAFÍA === */
+    h1, h2 { font-family: "Anton", "Baloo 2", sans-serif; margin: 0; line-height: 1.04; }
+    h1 { font-size: 150px; color: var(--coral); letter-spacing: 2px; }
+    h2 { font-size: 92px; color: var(--coral); max-width: 1500px; }
+    p.grande { font-size: 48px; font-weight: 700; max-width: 1400px; margin: 26px 0 0; }
+    p.medio { font-size: 36px; font-weight: 500; max-width: 1400px; margin: 20px 0 0; }
+    .etiqueta {
+      display: inline-block; background: var(--coral); color: var(--crema-suave);
+      border-radius: 999px; padding: 10px 32px; font-size: 30px; font-weight: 800;
+      letter-spacing: 1px; margin-bottom: 26px; width: fit-content;
+    }
+    .tiempo { position: absolute; top: 70px; right: 120px; font-size: 28px; font-weight: 800; color: rgba(59,29,20,.5); }
+    .igual { color: var(--tinta); }
+    .acento { color: var(--celeste); }
+
+    /* === TARJETAS === */
+    .fila { display: flex; gap: 36px; margin-top: 40px; }
+    .fila--3 .tarjeta { flex: 1; }
+    .fila--2 .tarjeta { flex: 1; }
+    .tarjeta {
+      background: var(--crema-suave); border: 4px solid var(--borde);
+      border-radius: 30px; padding: 34px 36px; position: relative;
+    }
+    .tarjeta .icono { font-size: 70px; line-height: 1; }
+    .tarjeta h3 { font-size: 40px; margin: 14px 0 8px; color: var(--coral); }
+    .tarjeta p { font-size: 28px; margin: 0; font-weight: 500; }
+    .tarjeta p strong { color: var(--coral); }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; margin-top: 40px; max-width: 1560px; }
+    .mini {
+      background: var(--crema-suave); border: 4px solid var(--borde); border-radius: 26px;
+      padding: 26px 30px; display: flex; gap: 24px; align-items: flex-start;
+    }
+    .mini .icono { font-size: 56px; line-height: 1; }
+    .mini h3 { font-size: 34px; margin: 0 0 6px; color: var(--coral); }
+    .mini p { font-size: 27px; margin: 0; font-weight: 500; }
+
+    ul.chicos { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 60px; max-width: 1520px; }
+    ul.chicos li { font-size: 38px; font-weight: 700; display: flex; align-items: center; gap: 20px; }
+    ul.chicos li span.punto { font-size: 40px; width: 56px; }
+
+    .cinta { margin-top: 46px; display: flex; gap: 22px; flex-wrap: wrap; max-width: 1520px; }
+    .chip {
+      background: #fff; border: 4px solid var(--borde); border-radius: 999px;
+      padding: 14px 30px; font-size: 30px; font-weight: 800; color: var(--tinta);
+    }
+    .chip--coral { background: var(--coral); color: var(--crema-suave); border-color: var(--coral); }
+
+    /* === FLUJO DE ARQUITECTURA === */
+    .flujo { display: flex; align-items: stretch; gap: 18px; margin-top: 46px; }
+    .nodo {
+      background: var(--crema-suave); border: 4px solid var(--borde); border-radius: 24px;
+      padding: 26px 22px; flex: 1; text-align: center;
+    }
+    .nodo .icono { font-size: 58px; line-height: 1; }
+    .nodo h3 { font-size: 30px; margin: 12px 0 6px; color: var(--coral); }
+    .nodo p { font-size: 23px; margin: 0; font-weight: 500; }
+    .flecha { align-self: center; font-size: 44px; color: var(--coral); font-weight: 800; }
+
+    .pie { position: absolute; left: 120px; bottom: 44px; font-size: 24px; font-weight: 700; color: rgba(59,29,20,.55); letter-spacing: 1px; }
+    .num { position: absolute; right: 120px; bottom: 44px; font-size: 24px; font-weight: 800; color: rgba(59,29,20,.55); }
+
+    /* === ANIMACIONES === */
+    .r { opacity: 0; }
+    .slide.active .r { animation: sube 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; animation-delay: var(--d, 0s); }
+    @keyframes sube { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+    .pez { animation: nada 5s ease-in-out infinite alternate; }
+    @keyframes nada { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(-4deg) translateY(-22px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .r { opacity: 1 !important; animation: none !important; }
+      .pez { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="deck" id="mazo">
+
+  <!-- === 1. PORTADA === -->
+  <section class="slide">
+    <span class="etiqueta r" style="--d:.05s">Hackathon AWS · Reto 4 · Código Facilito</span>
+    <h1><span class="r" style="--d:.15s">Jugar</span> <span class="igual r" style="--d:.3s">=</span> <span class="acento r" style="--d:.4s">Aprender</span></h1>
+    <p class="grande r" style="--d:.55s">Reflejos accesibles: aprender jugando.</p>
+    <p class="medio r" style="--d:.7s">Equipo pescadores-sin-canoa. Arquitectura 100 % serverless en AWS.</p>
+    <div class="pez">🐠</div>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 2. BLOQUE 1: EL PROBLEMA === -->
+  <section class="slide">
+    <span class="tiempo">0:00 – 0:45</span>
+    <span class="etiqueta r" style="--d:.05s">El problema</span>
+    <h2 class="r" style="--d:.15s">La velocidad manda. Y deja chicos afuera.</h2>
+    <p class="medio r" style="--d:.3s">En los juegos educativos clásicos gana quien hace clic más rápido.</p>
+    <ul class="chicos">
+      <li class="r" style="--d:.45s"><span class="punto">🖐️</span>Dificultades motrices</li>
+      <li class="r" style="--d:.53s"><span class="punto">👀</span>Baja visión</li>
+      <li class="r" style="--d:.61s"><span class="punto">🧠</span>Consignas que piden calma</li>
+      <li class="r" style="--d:.69s"><span class="punto">🚫</span>Saben la respuesta igual</li>
+    </ul>
+    <p class="medio r" style="--d:.82s">Público: chicos de 6 a 10 años. Pierden por diseño, no por saber menos.</p>
+    <div class="pez">🎣</div>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 3. LA FRASE CENTRAL === -->
+  <section class="slide">
+    <span class="etiqueta r" style="--d:.05s">Nuestra frase</span>
+    <h2 class="r" style="--d:.15s">Gana quien sabe la respuesta, no quien mueve la mano más rápido</h2>
+    <p class="medio r" style="--d:.35s">Accesibilidad real desde el diseño, no un botón de contraste agregado al final.</p>
+    <div class="pez">🏅</div>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 4. BLOQUE 2: LOS SEIS JUEGOS === -->
+  <section class="slide">
+    <span class="tiempo">0:45 – 2:00</span>
+    <span class="etiqueta r" style="--d:.05s">Seis niveles jugables</span>
+    <h2 class="r" style="--d:.12s">Aprender jugando, a tu ritmo</h2>
+    <div class="grid2">
+      <div class="mini r" style="--d:.3s"><span class="icono">🎨</span><div><h3>Colores</h3><p>Color + símbolo geométrico único + texto: nunca solo percepción cromática.</p></div></div>
+      <div class="mini r" style="--d:.38s"><span class="icono">💬</span><div><h3>Vocabulario básico</h3><p>Palabras cotidianas con ilustración y contexto de uso diario.</p></div></div>
+      <div class="mini r" style="--d:.46s"><span class="icono">🔤</span><div><h3>Letras</h3><p>Vocales y consonantes iniciales con apoyo sonoro.</p></div></div>
+      <div class="mini r" style="--d:.54s"><span class="icono">🔢</span><div><h3>Números</h3><p>Números básicos y su significado cotidiano.</p></div></div>
+      <div class="mini r" style="--d:.62s"><span class="icono">🧩</span><div><h3>Completar palabra</h3><p>C _ S _ letra por letra, con mouse, teclas 1-4, alfabeto o Switch.</p></div></div>
+      <div class="mini r" style="--d:.7s"><span class="icono">✍️</span><div><h3>¿Cómo se escribe?</h3><p>Vaca frente a Baca, Vaka, Baka: distractores fonéticos reales.</p></div></div>
+    </div>
+    <p class="medio r" style="--d:.85s">Práctica en español, inglés y portugués. Interfaz siempre en español.</p>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 5. REGLAS DE JUEGO COMPARTIDAS === -->
+  <section class="slide">
+    <span class="etiqueta r" style="--d:.05s">Reglas compartidas</span>
+    <h2 class="r" style="--d:.15s">Cero penalización por error</h2>
+    <ul class="chicos">
+      <li class="r" style="--d:.35s"><span class="punto">🫧</span>Sin temporizador por defecto</li>
+      <li class="r" style="--d:.43s"><span class="punto">🔁</span>Errar marca amable y se reintenta</li>
+      <li class="r" style="--d:.51s"><span class="punto">💡</span>Cada acierto enseña un dato</li>
+      <li class="r" style="--d:.59s"><span class="punto">🏁</span>Cada partida suma al ranking</li>
+      <li class="r" style="--d:.67s"><span class="punto">🔊</span>Consignas por voz disponibles</li>
+      <li class="r" style="--d:.75s"><span class="punto">🌎</span>Contenido es · en · pt</li>
+    </ul>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 6. BLOQUE 3: ACCESIBILIDAD MOTRIZ === -->
+  <section class="slide">
+    <span class="tiempo">2:00 – 3:15</span>
+    <span class="etiqueta r" style="--d:.05s">Accesibilidad · Motriz (prioridad alta)</span>
+    <h2 class="r" style="--d:.15s">Se juega con un solo botón</h2>
+    <div class="fila fila--2">
+      <div class="tarjeta r" style="--d:.35s">
+        <div class="icono">🕹️</div><h3>Modo Switch</h3>
+        <p>Escaneo secuencial automático en tres velocidades: <strong>3,2 s · 2,2 s · 1,5 s</strong>. Se activa con Espacio, Enter o un clic único. Sin arrastrar ni doble clic.</p>
+      </div>
+      <div class="tarjeta r" style="--d:.5s">
+        <div class="icono">⌨️</div><h3>Teclado y objetivos grandes</h3>
+        <p>Tab, flechas, teclas <strong>1-4</strong> y <strong>R</strong> para repetir la consigna. Opciones de mínimo <strong>170 px</strong> en juego; toda la interfaz ≥ <strong>44×44 px</strong>.</p>
+      </div>
+    </div>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 7. ACCESIBILIDAD VISUAL, VOZ Y HÁPTICA === -->
+  <section class="slide">
+    <span class="etiqueta r" style="--d:.05s">Accesibilidad · Visual y sensorial</span>
+    <h2 class="r" style="--d:.15s">Ver mejor, escuchar siempre</h2>
+    <div class="grid2">
+      <div class="mini r" style="--d:.3s"><span class="icono">◐</span><div><h3>Alto contraste</h3><p>Tema negro/amarillo #000000 · #FFE600 con foco cian #00FFFF.</p></div></div>
+      <div class="mini r" style="--d:.38s"><span class="icono">Aa</span><div><h3>Letra grande</h3><p>1,25× mediante variables CSS, sin romper el diseño.</p></div></div>
+      <div class="mini r" style="--d:.46s"><span class="icono">☊</span><div><h3>Doble codificación</h3><p>Forma geométrica + nombre en Colores; contraste WCAG AA ≥ 4,5:1 en Crema & Coral.</p></div></div>
+      <div class="mini r" style="--d:.54s"><span class="icono">♪</span><div><h3>Voz y háptica</h3><p>MP3 pre-generados con Amazon Polly, respaldo Web Speech API y Vibration API en móviles.</p></div></div>
+    </div>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 8. ACCESIBILIDAD COGNITIVA Y SENSORIAL === -->
+  <section class="slide">
+    <span class="etiqueta r" style="--d:.05s">Accesibilidad · Cognitiva</span>
+    <h2 class="r" style="--d:.15s">Una consigna por vez, sin apuros</h2>
+    <ul class="chicos">
+      <li class="r" style="--d:.35s"><span class="punto">3️⃣</span>Máximo 3 opciones por ronda</li>
+      <li class="r" style="--d:.43s"><span class="punto">🧹</span>Oculta lo decorativo</li>
+      <li class="r" style="--d:.51s"><span class="punto">🔒</span>Temporizador bloqueado apagado</li>
+      <li class="r" style="--d:.59s"><span class="punto">🚫</span>Cero parpadeos: respeta prefers-reduced-motion</li>
+    </ul>
+    <p class="medio r" style="--d:.72s">Lenguaje simple y una sola consigna visible en pantalla.</p>
+    <div class="pez">🧠</div>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 9. BLOQUE 4: ARQUITECTURA AWS === -->
+  <section class="slide">
+    <span class="tiempo">3:15 – 4:20</span>
+    <span class="etiqueta r" style="--d:.05s">Arquitectura AWS · SAM</span>
+    <h2 class="r" style="--d:.12s">Serverless de punta a punta</h2>
+    <div class="flujo">
+      <div class="nodo r" style="--d:.3s"><div class="icono">👤</div><h3>Jugador</h3><p>Navegador · Switch · Móvil</p></div>
+      <div class="flecha r" style="--d:.36s">→</div>
+      <div class="nodo r" style="--d:.42s"><div class="icono">🌐</div><h3>CloudFront</h3><p>OAC + HTTPS forzado</p></div>
+      <div class="flecha r" style="--d:.48s">→</div>
+      <div class="nodo r" style="--d:.54s"><div class="icono">🪣</div><h3>S3 privado</h3><p>React/Vite · WebP · MP3</p></div>
+      <div class="flecha r" style="--d:.6s">→</div>
+      <div class="nodo r" style="--d:.66s"><div class="icono">⚡</div><h3>API Gateway</h3><p>HTTP API</p></div>
+      <div class="flecha r" style="--d:.72s">→</div>
+      <div class="nodo r" style="--d:.78s"><div class="icono">λ</div><h3>Lambda</h3><p>Python 3.12</p></div>
+      <div class="flecha r" style="--d:.84s">→</div>
+      <div class="nodo r" style="--d:.9s"><div class="icono">🗄️</div><h3>DynamoDB</h3><p>PAY_PER_REQUEST</p></div>
+    </div>
+    <p class="medio r" style="--d:1s">Bucket sin acceso público: solo CloudFront con firma SigV4. Ranking por nivel con clave nivelId + id.</p>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 10. IA Y VOZ CON CRITERIO DE COSTO === -->
+  <section class="slide">
+    <span class="etiqueta r" style="--d:.05s">IA y voz en AWS</span>
+    <h2 class="r" style="--d:.15s">Inteligente con el costo, rápido en móvil</h2>
+    <div class="grid2">
+      <div class="mini r" style="--d:.3s"><span class="icono">🗣️</span><div><h3>Amazon Polly</h3><p>Audios MP3 pre-generados (voz Lupe) servidos estáticos: cero latencia y cero costo de Polly en partida.</p></div></div>
+      <div class="mini r" style="--d:.38s"><span class="icono">🤖</span><div><h3>Amazon Bedrock · palabras</h3><p>nova-lite genera vocabulario con contrato estricto en 3 idiomas y respaldo local en data/niveles.json.</p></div></div>
+      <div class="mini r" style="--d:.46s"><span class="icono">🖼️</span><div><h3>Amazon Bedrock · imágenes</h3><p>Ilustraciones WebP 512×512 consistentes para el público infantil.</p></div></div>
+      <div class="mini r" style="--d:.54s"><span class="icono">👀</span><div><h3>Revisión humana obligatoria</h3><p>Pasa por pending/imagenes/revision.html y se publica versionada (v1, v2…) para la caché de CloudFront.</p></div></div>
+    </div>
+    <span class="pie">Reflejos accesibles · pescadores-sin-canoa</span><span class="num"></span>
+  </section>
+
+  <!-- === 11. BLOQUE 5: IMPACTO Y CIERRE === -->
+  <section class="slide">
+    <span class="tiempo">4:20 – 4:45</span>
+    <span class="etiqueta r" style="--d:.05s">Cierre</span>
+    <h2 class="r" style="--d:.15s">Cloud económica al servicio de la inclusión</h2>
+    <p class="medio r" style="--d:.3s">Sin servidores ociosos. Rápida en cualquier celular. Lista para escalar.</p>
+    <p class="grande r" style="--d:.5s">Aprender jugando, realmente para todos.</p>
+    <p class="grande r" style="--d:.7s">Gracias. Somos pescadores-sin-canoa. 🐟</p>
+    <span class="pie">Reflejos accesibles · Hackathon AWS · Código Facilito</span><span class="num"></span>
+  </section>
+
+</div>
+
+<script>
+  /* === ESCENARIO FIJO: ESCALA UNICA AL VIEWPORT === */
+  const mazo = document.getElementById("mazo");
+  const slides = Array.from(mazo.querySelectorAll(".slide"));
+  let indice = 0;
+
+  function ajustarEscala() {
+    const escala = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    slides.forEach((s) => s.style.setProperty("--escala", escala));
+  }
+  window.addEventListener("resize", ajustarEscala);
+  ajustarEscala();
+
+  /* === NUMEROS DE DIAPOSITIVA === */
+  slides.forEach((s, i) => {
+    const num = s.querySelector(".num");
+    if (num) num.textContent = String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+  });
+
+  /* === NAVEGACION === */
+  function mostrar(i) {
+    indice = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => s.classList.toggle("active", n === indice));
+  }
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", " ", "PageDown"].includes(e.key)) { e.preventDefault(); mostrar(indice + 1); }
+    if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); mostrar(indice - 1); }
+    if (e.key === "Home") mostrar(0);
+    if (e.key === "End") mostrar(slides.length - 1);
+  });
+  mazo.addEventListener("click", (e) => {
+    mostrar(e.clientX > window.innerWidth / 2 ? indice + 1 : indice - 1);
+  });
+  let toqueX = null;
+  mazo.addEventListener("touchstart", (e) => { toqueX = e.touches[0].clientX; }, { passive: true });
+  mazo.addEventListener("touchend", (e) => {
+    if (toqueX === null) return;
+    const dx = e.changedTouches[0].clientX - toqueX;
+    if (Math.abs(dx) > 40) mostrar(dx < 0 ? indice + 1 : indice - 1);
+    toqueX = null;
+  }, { passive: true });
+
+  mostrar(0);
+</script>
+</body>
+</html>
