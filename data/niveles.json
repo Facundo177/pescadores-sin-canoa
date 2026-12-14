@@ -489,6 +489,7 @@
           "imagenId": "casa",
           "descripcionImagen": "Ilustración de una casa con techo triangular rojo y puerta cálida.",
           "pista": "Lugar donde vivimos",
+          "descripcionAcierto": "nombra el hogar donde vivimos y descansamos.",
           "aprendizaje": "¡Muy bien! Casa se escribe C-A-S-A y nombra el hogar donde vivimos y descansamos."
         },
         {
@@ -504,6 +505,7 @@
           "imagenId": "gato",
           "descripcionImagen": "Ilustración de un gato curioso con orejas en punta y bigotes.",
           "pista": "Animal doméstico que maúlla",
+          "descripcionAcierto": "es un animal ágil al que le gusta jugar y dormir al sol.",
           "aprendizaje": "¡Excelente! Gato se escribe G-A-T-O. Es un animal ágil al que le gusta jugar y dormir al sol."
         },
         {
@@ -519,6 +521,7 @@
           "imagenId": "luna",
           "descripcionImagen": "Ilustración de una luna creciente amarilla acompañada de estrellas.",
           "pista": "Brilla en el cielo de noche",
+          "descripcionAcierto": "gira alrededor de la Tierra e ilumina la noche.",
           "aprendizaje": "¡Genial! Luna se escribe L-U-N-A y gira alrededor de la Tierra iluminando la noche."
         },
         {
@@ -534,6 +537,7 @@
           "imagenId": "mesa",
           "descripcionImagen": "Ilustración de una mesa de madera con cuatro patas.",
           "pista": "Mueble donde comemos o dibujamos",
+          "descripcionAcierto": "nos sirve para comer, estudiar y compartir en familia.",
           "aprendizaje": "¡Correcto! Mesa se escribe M-E-S-A. Nos sirve para comer, estudiar y compartir en familia."
         },
         {
@@ -549,6 +553,7 @@
           "imagenId": "pato",
           "descripcionImagen": "Ilustración de un pato simpático con pico ancho nadando en el agua.",
           "pista": "Ave que nada en lagunas",
+          "descripcionAcierto": "tiene patas con membrana para nadar muy rápido.",
           "aprendizaje": "¡Bien hecho! Pato se escribe P-A-T-O y tiene patas con membrana para nadar muy rápido."
         },
         {
@@ -564,6 +569,7 @@
           "imagenId": "flor",
           "descripcionImagen": "Ilustración de una flor con cinco pétalos abiertos y tallo verde.",
           "pista": "Crece en plantas y jardines",
+          "descripcionAcierto": "ayuda a las plantas a atraer abejas y mariposas.",
           "aprendizaje": "¡Acertaste! Flor se escribe F-L-O-R y ayuda a las plantas a atraer abejas y mariposas."
         }
       ]

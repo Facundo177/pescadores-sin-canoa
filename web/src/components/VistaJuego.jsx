@@ -24,6 +24,67 @@ function describirHuecosParaLector(ronda, huecosCompletados = []) {
     .join(', ');
 }
 
+const PLANTILLAS_ACIERTO = {
+  color: '¡Muy bien! Elegiste {palabra}. {descripcion}',
+  palabra: '¡Bien hecho! La palabra correcta es {palabra}. {descripcion}',
+  letra: '¡Muy bien! Elegiste la letra {palabra}. {descripcion}',
+  numero: '¡Genial! Elegiste el número {palabra}. {descripcion}',
+  completar: '¡Bien hecho! {palabra} se escribe {letras} y {descripcion}',
+  ortografia: '¡Correcto! La forma bien escrita es {palabra}.'
+};
+
+const DESCRIPCIONES_ACIERTO_FALLBACK = {
+  color: 'Es un color que podemos reconocer en nuestro entorno.',
+  palabra: 'Es una palabra nueva para aprender.',
+  letra: 'Es una letra que ayuda a formar palabras.',
+  numero: 'Representa una cantidad que podemos contar.',
+  completar: 'es una palabra nueva para aprender.'
+};
+
+export function crearMensajeAcierto(tipoObjetivo, objetivo, aprendizaje) {
+  const plantilla = PLANTILLAS_ACIERTO[tipoObjetivo];
+  if (!plantilla) {
+    throw new Error(`No hay una plantilla de acierto para "${tipoObjetivo}".`);
+  }
+
+  const palabra = String(objetivo?.etiquetaObjetivo || objetivo?.etiqueta || '').trim();
+  const letras = Array.from(palabra.toLocaleUpperCase()).join('-');
+  const descripcion =
+    tipoObjetivo === 'completar'
+      ? objetivo?.descripcionAcierto || DESCRIPCIONES_ACIERTO_FALLBACK.completar
+      : String(objetivo?.descripcionAcierto || aprendizaje || '')
+          .replace(/^¡[^!]+!\s*/, '')
+          .trim() || DESCRIPCIONES_ACIERTO_FALLBACK[tipoObjetivo] || '';
+
+  return plantilla.replace(/\{(\w+)\}/g, (_coincidencia, clave) =>
+    String({ palabra, letras, descripcion }[clave] ?? '')
+  );
+}
+
+function crearSegmentosVozAcierto(mensaje, palabra, tipoObjetivo, idioma) {
+  if (idioma === 'es') return [{ texto: mensaje, idioma: 'es' }];
+
+  const partesTraducidas = [
+    { texto: palabra, idioma },
+    ...(tipoObjetivo === 'completar'
+      ? [{ texto: Array.from(palabra.toLocaleUpperCase()).join('-'), idioma }]
+      : [])
+  ];
+  const segmentos = [];
+  let cursor = 0;
+
+  for (const parte of partesTraducidas) {
+    const indice = mensaje.indexOf(parte.texto, cursor);
+    if (indice < 0) continue;
+    if (indice > cursor) segmentos.push({ texto: mensaje.slice(cursor, indice), idioma: 'es' });
+    segmentos.push(parte);
+    cursor = indice + parte.texto.length;
+  }
+
+  if (cursor < mensaje.length) segmentos.push({ texto: mensaje.slice(cursor), idioma: 'es' });
+  return segmentos.filter((segmento) => segmento.texto.trim());
+}
+
 export function VistaJuego({
   partida,
   preferencias,
@@ -266,30 +327,25 @@ export function VistaJuego({
 
       if (resultado.acierto) {
         const nombreObjetivo = resultado.objetivo.etiquetaObjetivo || resultado.objetivo.etiqueta;
+        const mensajeAcierto = crearMensajeAcierto(
+          partida.tipoObjetivo,
+          resultado.objetivo,
+          resultado.aprendizaje
+        );
         mostrarFeedback({
           tipo: 'exito',
           titulo: `¡Correcto: ${nombreObjetivo}!`,
-          texto: resultado.aprendizaje
+          texto: mensajeAcierto
         });
-        if (preferencias.idiomaContenido === 'es') {
-          hablar({
-            texto: resultado.aprendizaje,
-            audioUrl: resultado.objetivo.audioAprendizaje,
-            habilitado: preferencias.lecturaVoz,
-            idioma: 'es'
-          });
-        } else {
-          hablarSecuencia({
-            segmentos: [
-              { texto: resultado.aprendizaje, idioma: 'es' },
-              {
-                texto: nombreObjetivo,
-                idioma: preferencias.idiomaContenido
-              }
-            ],
-            habilitado: preferencias.lecturaVoz
-          });
-        }
+        hablarSecuencia({
+          segmentos: crearSegmentosVozAcierto(
+            mensajeAcierto,
+            nombreObjetivo,
+            partida.tipoObjetivo,
+            preferencias.idiomaContenido
+          ),
+          habilitado: preferencias.lecturaVoz
+        });
         vibrar('acierto', { habilitado: preferencias.vibracionBajaVision });
 
         if (!preferencias.modoSwitch) {
@@ -311,7 +367,7 @@ export function VistaJuego({
         vibrar('error', { habilitado: preferencias.vibracionBajaVision });
       }
     },
-    [onSeleccionarOpcion, mostrarFeedback, preferencias]
+    [onSeleccionarOpcion, mostrarFeedback, preferencias, partida.tipoObjetivo]
   );
 
   const activarElementoSwitchActual = useCallback(() => {

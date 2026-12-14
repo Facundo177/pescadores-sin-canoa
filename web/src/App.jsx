@@ -202,7 +202,9 @@ export default function App() {
                   etiqueta: item.etiqueta_espanol || item.etiqueta,
                   etiquetaObjetivo: item.etiqueta,
                   consigna: `Elegí la palabra ${item.etiqueta}`,
-                  aprendizaje: item.aprendizaje_espanol || item.aprendizaje
+                  aprendizaje: item.aprendizaje_espanol || item.aprendizaje,
+                  descripcionAcierto:
+                    item.aprendizaje_espanol || 'Es una palabra nueva para aprender.'
                 }));
           setCatalogo((prev) =>
             prev.map((n) => (n.id === nivelId ? { ...n, items: itemsLocalizados } : n))
