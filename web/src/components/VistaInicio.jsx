@@ -5,6 +5,8 @@ import { Landing } from './landing/Landing.jsx';
 export function VistaInicio({
   catalogo,
   progreso,
+  preferencias,
+  onCambiarPreferencias,
   onIniciarNivel,
   onReiniciarProgreso,
   onGenerarPalabrasBedrock,
@@ -52,6 +54,47 @@ export function VistaInicio({
           Reiniciar progreso guardado
         </button>
       </div>
+
+      <fieldset className="grupo-pref preferencias-juego">
+        <legend>Preferencias del juego</legend>
+        <div className="preferencias-juego__controles">
+          <div className="control-select">
+            <label htmlFor="pref-tiempo">Ritmo de las rondas</label>
+            <select
+              id="pref-tiempo"
+              value={preferencias.modoCognitivo ? '0' : String(preferencias.duracionTemporizadorSeg)}
+              disabled={preferencias.modoCognitivo}
+              onChange={(e) => {
+                const duracion = Number(e.target.value);
+                onCambiarPreferencias({
+                  duracionTemporizadorSeg: duracion,
+                  temporizadorActivo: duracion > 0
+                });
+              }}
+            >
+              <option value="0">Sin temporizador</option>
+              <option value="10">Rápido (10 s)</option>
+              <option value="20">Normal (20 s)</option>
+              <option value="30">Relajado (30 s)</option>
+            </select>
+            <p className="nota-pref" hidden={!preferencias.modoCognitivo}>
+              El modo cognitivo mantiene el temporizador desactivado para evitar apuros.
+            </p>
+          </div>
+          <div className="control-select">
+            <label htmlFor="pref-idioma-contenido">Idioma del contenido</label>
+            <select
+              id="pref-idioma-contenido"
+              value={preferencias.idiomaContenido}
+              onChange={(e) => onCambiarPreferencias({ idiomaContenido: e.target.value })}
+            >
+              <option value="es">Español</option>
+              <option value="en">Inglés</option>
+              <option value="pt">Portugués</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
 
       <div id="lista-niveles" className="grid-niveles">
         {catalogo.map((nivel) => {

@@ -303,6 +303,8 @@ export default function App() {
           <VistaInicio
             catalogo={catalogo}
             progreso={progreso}
+            preferencias={preferencias}
+            onCambiarPreferencias={cambiarPreferencias}
             onIniciarNivel={iniciarNivel}
             onReiniciarProgreso={manejarReiniciarProgreso}
             onGenerarPalabrasBedrock={manejarGenerarPalabrasBedrock}

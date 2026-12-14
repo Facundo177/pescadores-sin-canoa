@@ -11,6 +11,10 @@ Este documento resume las decisiones implementadas para cumplir con las priorida
 - **Retroalimentación por voz y lector de pantalla:**
   - Región viva `#status-live` (`aria-live="polite"`, `aria-atomic="true"`).
   - Audios pre-generados con **Amazon Polly** (alojados en S3 / `web/assets/audio/`) y respaldo automático con **Web Speech API**.
+- **Ayudas contextuales:**
+  - Cada opción del panel de accesibilidad muestra su descripción al pasar el cursor o al recibir foco.
+  - En pantallas táctiles, un toque muestra la ayuda; tocar otra opción o fuera de ella la cierra.
+  - Solo se muestra una ayuda a la vez; el contenido desaparece suavemente al retirar el cursor o el foco.
 - **Vibration API para celulares (baja visión):**
   - Opción activable en el panel *Visual* (`web/js/haptica.js`), emitiendo patrones breves distintos para acierto (`[60, 45, 90]`), error (`[140]`) y foco de escaneo (`[25]`).
 - **Modo pictográfico (básico):**

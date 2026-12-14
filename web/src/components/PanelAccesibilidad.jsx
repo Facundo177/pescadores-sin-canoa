@@ -1,7 +1,54 @@
+import { useEffect, useState } from 'react';
 import { vibrar } from '../../js/haptica.js';
 import { detenerVoz } from '../../js/voz.js';
 
+function TooltipAyuda({ id, opcion, descripcion, activo, onAlternar, onDesactivar }) {
+  return (
+    <div className={`tooltip-ayuda${activo ? ' tooltip-ayuda--activo' : ''}`}>
+      <button
+        type="button"
+        className="tooltip-ayuda__boton"
+        aria-label={`Ayuda para ${opcion}`}
+        aria-describedby={id}
+        onFocus={onDesactivar}
+        onBlur={onDesactivar}
+        onPointerUp={(event) => {
+          if (event.pointerType === 'touch') onAlternar(id);
+        }}
+      >
+        <span aria-hidden="true">?</span>
+      </button>
+      <span id={id} className="tooltip-ayuda__texto" role="tooltip">
+        {descripcion}
+      </span>
+    </div>
+  );
+}
+
 export function PanelAccesibilidad({ preferencias, onCambiarPreferencias, abierto = true, onCerrar }) {
+  const [tooltipActivo, setTooltipActivo] = useState(null);
+
+  useEffect(() => {
+    if (!tooltipActivo) return undefined;
+
+    function cerrarAlTocarFuera(event) {
+      if (!(event.target instanceof Element) || !event.target.closest('.tooltip-ayuda__boton')) {
+        setTooltipActivo(null);
+      }
+    }
+
+    document.addEventListener('pointerdown', cerrarAlTocarFuera);
+    return () => document.removeEventListener('pointerdown', cerrarAlTocarFuera);
+  }, [tooltipActivo]);
+
+  function alternarTooltip(id) {
+    setTooltipActivo((actual) => (actual === id ? null : id));
+  }
+
+  function desactivarTooltip() {
+    setTooltipActivo(null);
+  }
+
   return (
     <section
       id="panel-accesibilidad"
@@ -27,76 +74,153 @@ export function PanelAccesibilidad({ preferencias, onCambiarPreferencias, abiert
         <div className="grid-preferencias">
           <fieldset className="grupo-pref">
             <legend>Visual (prioridad alta)</legend>
-            <label className="control-check">
-              <input
-                type="checkbox"
-                id="pref-alto-contraste"
-                checked={preferencias.altoContraste}
-                onChange={(e) => onCambiarPreferencias({ altoContraste: e.target.checked })}
+            <div className="control-con-ayuda">
+              <label className="control-check">
+                <input
+                  type="checkbox"
+                  id="pref-alto-contraste"
+                  aria-describedby="ayuda-alto-contraste"
+                  checked={preferencias.altoContraste}
+                  onChange={(e) => onCambiarPreferencias({ altoContraste: e.target.checked })}
+                />
+                <span>Alto contraste</span>
+              </label>
+              <TooltipAyuda
+                id="ayuda-alto-contraste"
+                opcion="Alto contraste"
+                descripcion="Aumenta la diferencia entre texto, fondo y botones para facilitar la lectura."
+                activo={tooltipActivo === 'ayuda-alto-contraste'}
+                onAlternar={alternarTooltip}
+                onDesactivar={desactivarTooltip}
               />
-              <span>Alto contraste</span>
-            </label>
-            <label className="control-check">
-              <input
-                type="checkbox"
-                id="pref-letra-grande"
-                checked={preferencias.letraGrande}
-                onChange={(e) => onCambiarPreferencias({ letraGrande: e.target.checked })}
+            </div>
+            <div className="control-con-ayuda">
+              <label className="control-check">
+                <input
+                  type="checkbox"
+                  id="pref-letra-grande"
+                  aria-describedby="ayuda-letra-grande"
+                  checked={preferencias.letraGrande}
+                  onChange={(e) => onCambiarPreferencias({ letraGrande: e.target.checked })}
+                />
+                <span>Letra grande</span>
+              </label>
+              <TooltipAyuda
+                id="ayuda-letra-grande"
+                opcion="Letra grande"
+                descripcion="Amplía el texto y algunos controles para que sean más fáciles de ver."
+                activo={tooltipActivo === 'ayuda-letra-grande'}
+                onAlternar={alternarTooltip}
+                onDesactivar={desactivarTooltip}
               />
-              <span>Letra grande</span>
-            </label>
-            <label className="control-check">
-              <input
-                type="checkbox"
-                id="pref-lectura-voz"
-                checked={preferencias.lecturaVoz}
-                onChange={(e) => {
-                  onCambiarPreferencias({ lecturaVoz: e.target.checked });
-                  if (!e.target.checked) detenerVoz();
-                }}
+            </div>
+            <div className="control-con-ayuda">
+              <label className="control-check">
+                <input
+                  type="checkbox"
+                  id="pref-lectura-voz"
+                  aria-describedby="ayuda-lectura-voz"
+                  checked={preferencias.lecturaVoz}
+                  onChange={(e) => {
+                    onCambiarPreferencias({ lecturaVoz: e.target.checked });
+                    if (!e.target.checked) detenerVoz();
+                  }}
+                />
+                <span>Retroalimentación por voz</span>
+              </label>
+              <TooltipAyuda
+                id="ayuda-lectura-voz"
+                opcion="Retroalimentación por voz"
+                descripcion="Lee instrucciones y resultados; la pronunciación depende de las voces disponibles en el dispositivo."
+                activo={tooltipActivo === 'ayuda-lectura-voz'}
+                onAlternar={alternarTooltip}
+                onDesactivar={desactivarTooltip}
               />
-              <span>Retroalimentación por voz</span>
-            </label>
-            <label className="control-check">
-              <input
-                type="checkbox"
-                id="pref-vibracion"
-                checked={preferencias.vibracionBajaVision}
-                onChange={(e) => {
-                  onCambiarPreferencias({ vibracionBajaVision: e.target.checked });
-                  if (e.target.checked) {
-                    vibrar('foco', { habilitado: true });
-                  }
-                }}
+            </div>
+            <div className="control-con-ayuda">
+              <label className="control-check">
+                <input
+                  type="checkbox"
+                  id="pref-vibracion"
+                  aria-describedby="ayuda-vibracion"
+                  checked={preferencias.vibracionBajaVision}
+                  onChange={(e) => {
+                    onCambiarPreferencias({ vibracionBajaVision: e.target.checked });
+                    if (e.target.checked) {
+                      vibrar('foco', { habilitado: true });
+                    }
+                  }}
+                />
+                <span>Vibración en celular (baja visión)</span>
+              </label>
+              <TooltipAyuda
+                id="ayuda-vibracion"
+                opcion="Vibración en celular"
+                descripcion="Usa vibraciones breves para señalar aciertos, errores y el foco de navegación."
+                activo={tooltipActivo === 'ayuda-vibracion'}
+                onAlternar={alternarTooltip}
+                onDesactivar={desactivarTooltip}
               />
-              <span>Vibración en celular (baja visión)</span>
-            </label>
-            <label className="control-check">
-              <input
-                type="checkbox"
-                id="pref-modo-pictografico"
-                checked={preferencias.modoPictografico}
-                onChange={(e) => onCambiarPreferencias({ modoPictografico: e.target.checked })}
+            </div>
+            <div className="control-con-ayuda">
+              <label className="control-check">
+                <input
+                  type="checkbox"
+                  id="pref-modo-pictografico"
+                  aria-describedby="ayuda-modo-pictografico"
+                  checked={preferencias.modoPictografico}
+                  onChange={(e) => onCambiarPreferencias({ modoPictografico: e.target.checked })}
+                />
+                <span>Modo pictográfico</span>
+              </label>
+              <TooltipAyuda
+                id="ayuda-modo-pictografico"
+                opcion="Modo pictográfico"
+                descripcion="Agranda los símbolos y emojis como apoyo visual, sin reemplazar las etiquetas."
+                activo={tooltipActivo === 'ayuda-modo-pictografico'}
+                onAlternar={alternarTooltip}
+                onDesactivar={desactivarTooltip}
               />
-              <span>Modo pictográfico</span>
-            </label>
+            </div>
           </fieldset>
 
           <fieldset className="grupo-pref">
             <legend>Motriz (prioridad alta)</legend>
-            <label className="control-check">
-              <input
-                type="checkbox"
-                id="pref-modo-switch"
-                checked={preferencias.modoSwitch}
-                onChange={(e) => onCambiarPreferencias({ modoSwitch: e.target.checked })}
+            <div className="control-con-ayuda">
+              <label className="control-check">
+                <input
+                  type="checkbox"
+                  id="pref-modo-switch"
+                  aria-describedby="ayuda-modo-switch"
+                  checked={preferencias.modoSwitch}
+                  onChange={(e) => onCambiarPreferencias({ modoSwitch: e.target.checked })}
+                />
+                <span>Modo un botón / Switch (escaneo)</span>
+              </label>
+              <TooltipAyuda
+                id="ayuda-modo-switch"
+                opcion="Modo un botón o Switch"
+                descripcion="Resalta las opciones automáticamente para seleccionarlas usando un solo botón."
+                activo={tooltipActivo === 'ayuda-modo-switch'}
+                onAlternar={alternarTooltip}
+                onDesactivar={desactivarTooltip}
               />
-              <span>Modo un botón / Switch (escaneo)</span>
-            </label>
+            </div>
             <div id="grupo-velocidad-switch" className="control-select" hidden={!preferencias.modoSwitch}>
-              <label htmlFor="pref-velocidad-switch">Velocidad de escaneo</label>
+              <div className="control-label-ayuda">
+                <label htmlFor="pref-velocidad-switch">Velocidad de escaneo</label>
+                <TooltipAyuda
+                  id="ayuda-velocidad-switch"
+                  opcion="Velocidad de escaneo"
+                  descripcion="Ajusta cuánto tiempo espera el resaltado en cada opción."
+                  activo={tooltipActivo === 'ayuda-velocidad-switch'}
+                  onAlternar={alternarTooltip}
+                  onDesactivar={desactivarTooltip}
+                />
+              </div>
               <select
                 id="pref-velocidad-switch"
+                aria-describedby="ayuda-velocidad-switch"
                 value={String(preferencias.velocidadEscaneoMs)}
                 onChange={(e) => onCambiarPreferencias({ velocidadEscaneoMs: Number(e.target.value) })}
               >
@@ -110,51 +234,27 @@ export function PanelAccesibilidad({ preferencias, onCambiarPreferencias, abiert
             </p>
           </fieldset>
 
-          <fieldset className="grupo-pref">
-            <legend>Cognitiva y ritmo</legend>
-            <label className="control-check">
-              <input
-                type="checkbox"
-                id="pref-modo-cognitivo"
-                checked={preferencias.modoCognitivo}
-                onChange={(e) => onCambiarPreferencias({ modoCognitivo: e.target.checked })}
+          <fieldset className="grupo-pref grupo-pref--tooltip-izquierda">
+            <legend>Cognitiva</legend>
+            <div className="control-con-ayuda">
+              <label className="control-check">
+                <input
+                  type="checkbox"
+                  id="pref-modo-cognitivo"
+                  aria-describedby="ayuda-modo-cognitivo"
+                  checked={preferencias.modoCognitivo}
+                  onChange={(e) => onCambiarPreferencias({ modoCognitivo: e.target.checked })}
+                />
+                <span>Modo cognitivo (simple, máx. 3 opciones)</span>
+              </label>
+              <TooltipAyuda
+                id="ayuda-modo-cognitivo"
+                opcion="Modo cognitivo"
+                descripcion="Reduce las opciones a un máximo de tres y desactiva el temporizador."
+                activo={tooltipActivo === 'ayuda-modo-cognitivo'}
+                onAlternar={alternarTooltip}
+                onDesactivar={desactivarTooltip}
               />
-              <span>Modo cognitivo (simple, máx. 3 opciones)</span>
-            </label>
-            <div className="control-select">
-              <label htmlFor="pref-tiempo">Ritmo de las rondas</label>
-              <select
-                id="pref-tiempo"
-                value={preferencias.modoCognitivo ? '0' : String(preferencias.duracionTemporizadorSeg)}
-                disabled={preferencias.modoCognitivo}
-                onChange={(e) => {
-                  const duracion = Number(e.target.value);
-                  onCambiarPreferencias({
-                    duracionTemporizadorSeg: duracion,
-                    temporizadorActivo: duracion > 0
-                  });
-                }}
-              >
-                <option value="0">Sin temporizador</option>
-                <option value="10">Rápido (10 s)</option>
-                <option value="20">Normal (20 s)</option>
-                <option value="30">Relajado (30 s)</option>
-              </select>
-            </div>
-            <p id="aviso-cognitivo-timer" className="nota-pref" hidden={!preferencias.modoCognitivo}>
-              El modo cognitivo mantiene el temporizador desactivado para evitar apuros.
-            </p>
-            <div className="control-select">
-              <label htmlFor="pref-idioma-contenido">Idioma del contenido</label>
-              <select
-                id="pref-idioma-contenido"
-                value={preferencias.idiomaContenido}
-                onChange={(e) => onCambiarPreferencias({ idiomaContenido: e.target.value })}
-              >
-                <option value="es">Español</option>
-                <option value="en">Inglés</option>
-                <option value="pt">Portugués</option>
-              </select>
             </div>
           </fieldset>
         </div>

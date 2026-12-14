@@ -385,6 +385,16 @@ a {
   padding: 0 0.5rem;
 }
 
+.preferencias-juego {
+  margin-bottom: var(--espacio-3);
+}
+
+.preferencias-juego__controles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-3);
+}
+
 .control-check {
   display: flex;
   align-items: center;
@@ -399,6 +409,156 @@ a {
   height: 22px;
   accent-color: var(--color-primario);
   flex-shrink: 0;
+}
+
+.control-con-ayuda {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+
+.control-con-ayuda > .control-check {
+  flex: 1;
+}
+
+.control-label-ayuda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-1);
+}
+
+.tooltip-ayuda {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tooltip-ayuda__boton {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  min-height: 1.75rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 50%;
+  background-color: var(--color-superficie);
+  color: var(--color-primario);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tooltip-ayuda__texto {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 20;
+  width: min(17rem, calc(100vw - 2rem));
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  box-shadow: var(--sombra-media);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--transicion),
+    transform var(--transicion),
+    visibility 0s linear var(--transicion);
+}
+
+.tooltip-ayuda:has(:focus-visible) .tooltip-ayuda__texto,
+.tooltip-ayuda--activo .tooltip-ayuda__texto {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tooltip-ayuda:hover .tooltip-ayuda__texto {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .panel-accesibilidad:has(.tooltip-ayuda:hover) .tooltip-ayuda:not(:hover) .tooltip-ayuda__texto,
+  .panel-accesibilidad:not(:has(.tooltip-ayuda:hover)):has(.tooltip-ayuda:has(:focus-visible))
+    .tooltip-ayuda:not(:has(:focus-visible)) .tooltip-ayuda__texto {
+    visibility: hidden;
+    opacity: 0;
+    transition-delay: 0s, 0s, var(--transicion);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .tooltip-ayuda__texto {
+    top: 50%;
+    right: auto;
+    left: calc(100% + 0.55rem);
+    transform: translate(-0.3rem, -50%);
+  }
+
+  .tooltip-ayuda:hover .tooltip-ayuda__texto,
+  .tooltip-ayuda:has(:focus-visible) .tooltip-ayuda__texto,
+  .tooltip-ayuda--activo .tooltip-ayuda__texto {
+    transform: translate(0, -50%);
+  }
+
+  .tooltip-ayuda__texto::before,
+  .tooltip-ayuda__texto::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+
+  .tooltip-ayuda__texto::before {
+    left: -0.55rem;
+    border-width: 0.55rem 0.55rem 0.55rem 0;
+    border-color: transparent var(--color-borde) transparent transparent;
+  }
+
+  .tooltip-ayuda__texto::after {
+    left: -0.4rem;
+    border-width: 0.4rem 0.4rem 0.4rem 0;
+    border-color: transparent var(--color-superficie) transparent transparent;
+  }
+
+  .grupo-pref--tooltip-izquierda .tooltip-ayuda__texto {
+    right: calc(100% + 0.55rem);
+    left: auto;
+    transform: translate(0.3rem, -50%);
+  }
+
+  .grupo-pref--tooltip-izquierda .tooltip-ayuda:hover .tooltip-ayuda__texto,
+  .grupo-pref--tooltip-izquierda .tooltip-ayuda:has(:focus-visible) .tooltip-ayuda__texto,
+  .grupo-pref--tooltip-izquierda .tooltip-ayuda--activo .tooltip-ayuda__texto {
+    transform: translate(0, -50%);
+  }
+
+  .grupo-pref--tooltip-izquierda .tooltip-ayuda__texto::before {
+    right: -0.55rem;
+    left: auto;
+    border-width: 0.55rem 0 0.55rem 0.55rem;
+    border-color: transparent transparent transparent var(--color-borde);
+  }
+
+  .grupo-pref--tooltip-izquierda .tooltip-ayuda__texto::after {
+    right: -0.4rem;
+    left: auto;
+    border-width: 0.4rem 0 0.4rem 0.4rem;
+    border-color: transparent transparent transparent var(--color-superficie);
+  }
+}
+
+@media (hover: none) {
+  .tooltip-ayuda--activo .tooltip-ayuda__texto {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
 }
 
 .control-select {
