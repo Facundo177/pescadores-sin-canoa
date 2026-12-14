@@ -1,4 +1,131 @@
 {
   "version": "1.0.0",
-  "imagenes": {}
+  "imagenes": {
+    "agua": {
+      "archivo": "assets/imagenes/palabras/agua-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Gota celeste brillante de líquido transparente",
+        "en": "Bright light-blue drop of clear liquid",
+        "pt": "Gota azul-clara brilhante de líquido transparente"
+      }
+    },
+    "casa": {
+      "archivo": "assets/imagenes/palabras/casa-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Vivienda con techo triangular rojo, ventanas y puerta cálida",
+        "en": "Building with a red triangular roof, windows and a warm door",
+        "pt": "Construção com telhado triangular vermelho, janelas e porta acolhedora"
+      }
+    },
+    "flor": {
+      "archivo": "assets/imagenes/palabras/flor-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Planta con cinco pétalos abiertos de colores vivos y tallo verde",
+        "en": "Plant with five open bright petals and a green stem",
+        "pt": "Planta com cinco pétalas abertas coloridas e caule verde"
+      }
+    },
+    "huevo": {
+      "archivo": "assets/imagenes/palabras/huevo-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Alimento ovalado entero de cáscara clara",
+        "en": "Whole oval food with a light-colored shell",
+        "pt": "Alimento oval inteiro de casca clara"
+      }
+    },
+    "jirafa": {
+      "archivo": "assets/imagenes/palabras/jirafa-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Animal muy alto de cuello largo con manchas marrones",
+        "en": "Very tall animal with a long neck and brown spots",
+        "pt": "Animal muito alto de pescoço comprido com manchas marrons"
+      }
+    },
+    "libro": {
+      "archivo": "assets/imagenes/palabras/libro-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Objeto abierto con páginas blancas y tapa colorida",
+        "en": "Open object with white pages and a colorful cover",
+        "pt": "Objeto aberto com páginas brancas e capa colorida"
+      }
+    },
+    "llave": {
+      "archivo": "assets/imagenes/palabras/llave-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Objeto metálico dorado para abrir puertas",
+        "en": "Golden metal object used to open doors",
+        "pt": "Objeto metálico dourado usado para abrir portas"
+      }
+    },
+    "luna": {
+      "archivo": "assets/imagenes/palabras/luna-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Astro creciente amarillo acompañado de pequeñas estrellas",
+        "en": "Yellow crescent shape accompanied by small stars",
+        "pt": "Astro crescente amarelo acompanhado de pequenas estrelas"
+      }
+    },
+    "mesa": {
+      "archivo": "assets/imagenes/palabras/mesa-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Mueble de madera con superficie plana y cuatro patas",
+        "en": "Wooden furniture piece with a flat top and four legs",
+        "pt": "Móvel de madeira com tampo plano e quatro pés"
+      }
+    },
+    "pato": {
+      "archivo": "assets/imagenes/palabras/pato-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Ave amarilla con pico ancho nadando en el agua",
+        "en": "Yellow bird with a wide beak swimming in water",
+        "pt": "Ave amarela com bico largo nadando na água"
+      }
+    },
+    "queso": {
+      "archivo": "assets/imagenes/palabras/queso-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Porción triangular de alimento amarillo con agujeros",
+        "en": "Triangular wedge of yellow food with holes",
+        "pt": "Fatia triangular de alimento amarelo com furos"
+      }
+    },
+    "sol": {
+      "archivo": "assets/imagenes/palabras/sol-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Astro redondo amarillo con rayos cálidos alrededor",
+        "en": "Round yellow star with warm rays around it",
+        "pt": "Astro redondo amarelo com raios quentes ao redor"
+      }
+    },
+    "vaca": {
+      "archivo": "assets/imagenes/palabras/vaca-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Animal blanco de campo con manchas oscuras y cuernos cortos",
+        "en": "White farm animal with dark spots and short horns",
+        "pt": "Animal branco do campo com manchas escuras e chifres curtos"
+      }
+    },
+    "zapato": {
+      "archivo": "assets/imagenes/palabras/zapato-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Calzado deportivo con cordones para los pies",
+        "en": "Sporty footwear with laces for feet",
+        "pt": "Calçado esportivo com cadarços para os pés"
+      }
+    }
+  }
 }
