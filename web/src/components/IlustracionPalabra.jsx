@@ -1,6 +1,10 @@
+import { useEffect, useState } from 'react';
+
 /**
- * Ilustraciones vectoriales accesibles y de alto contraste para los modos
+ * Ilustraciones accesibles y de alto contraste para Vocabulario,
  * "Completar palabra" y "¿Cómo se escribe?".
+ * Prioriza imágenes aprobadas en catalogo.json (generadas con Bedrock)
+ * y hace fallback automático al SVG vectorial o al emoji si está pendiente o falla.
  */
 
 const TRAZO = '#3b1d14';
@@ -182,16 +186,52 @@ const ILUSTRACIONES = {
   zapato: SvgZapato
 };
 
-export function IlustracionPalabra({ imagenId, simbolo = '', descripcion = '', className = '' }) {
-  const SvgComponente = ILUSTRACIONES[imagenId];
+export function IlustracionPalabra({
+  imagenId,
+  simbolo = '',
+  descripcion = '',
+  catalogoImagenes = null,
+  idioma = 'es',
+  decorativa = false,
+  usarSvgRespaldo = true,
+  className = ''
+}) {
+  const entradaCatalogo = imagenId && catalogoImagenes ? catalogoImagenes[imagenId] : null;
+  const archivo = entradaCatalogo?.archivo || '';
+  const [errorCarga, setErrorCarga] = useState(false);
+
+  useEffect(() => {
+    setErrorCarga(false);
+  }, [imagenId, archivo]);
+
+  if (archivo && !errorCarga) {
+    const altCatalogo =
+      entradaCatalogo?.alt?.[idioma] || entradaCatalogo?.alt?.es || descripcion || '';
+    const altFinal = decorativa ? '' : altCatalogo;
+
+    return (
+      <img
+        src={archivo}
+        alt={altFinal}
+        width="120"
+        height="120"
+        loading="lazy"
+        aria-hidden={decorativa || !altFinal ? true : undefined}
+        className={`ilustracion-imagen ${className}`.trim()}
+        onError={() => setErrorCarga(true)}
+      />
+    );
+  }
+
+  const SvgComponente = usarSvgRespaldo ? ILUSTRACIONES[imagenId] : null;
 
   if (!SvgComponente) {
     return (
       <span
         className={`ilustracion-simbolo ${className}`.trim()}
-        role={descripcion ? 'img' : undefined}
-        aria-label={descripcion || undefined}
-        aria-hidden={descripcion ? undefined : true}
+        role={!decorativa && descripcion ? 'img' : undefined}
+        aria-label={!decorativa && descripcion ? descripcion : undefined}
+        aria-hidden={decorativa || !descripcion ? true : undefined}
       >
         {simbolo}
       </span>
@@ -204,9 +244,9 @@ export function IlustracionPalabra({ imagenId, simbolo = '', descripcion = '', c
       width="120"
       height="120"
       className={`ilustracion-svg ${className}`.trim()}
-      role={descripcion ? 'img' : undefined}
-      aria-label={descripcion || undefined}
-      aria-hidden={descripcion ? undefined : true}
+      role={!decorativa && descripcion ? 'img' : undefined}
+      aria-label={!decorativa && descripcion ? descripcion : undefined}
+      aria-hidden={decorativa || !descripcion ? true : undefined}
     >
       <SvgComponente />
     </svg>

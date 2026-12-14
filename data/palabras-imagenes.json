@@ -1,0 +1,205 @@
+{
+  "version": "1.0.0",
+  "prompts": {
+    "base": "Flat vector illustration for a children's educational game, bold black outline of uniform thickness, solid flat colors with no gradients, simple rounded shapes, minimal details, cute and friendly, single centered subject, plain white background, sticker style, high contrast",
+    "negative": "text, letters, numbers, words, watermark, signature, gradients, shadows, 3d render, photorealistic, realistic textures, blurry, sketchy lines, complex background, multiple subjects, cropped, scary, dark",
+    "personaje_base": "a simple cartoon child with a round head, dot eyes, small smile, plain colored clothes"
+  },
+  "palabras": [
+    {
+      "id": "agua",
+      "tipo": "sustantivo",
+      "es": "agua",
+      "en": "water",
+      "pt": "água",
+      "alt": {
+        "es": "Gota celeste brillante de líquido transparente",
+        "en": "Bright light-blue drop of clear liquid",
+        "pt": "Gota azul-clara brilhante de líquido transparente"
+      },
+      "visual_hint": "a single bright blue water droplet"
+    },
+    {
+      "id": "casa",
+      "tipo": "sustantivo",
+      "es": "casa",
+      "en": "house",
+      "pt": "casa",
+      "alt": {
+        "es": "Vivienda con techo triangular rojo, ventanas y puerta cálida",
+        "en": "Building with a red triangular roof, windows and a warm door",
+        "pt": "Construção com telhado triangular vermelho, janelas e porta acolhedora"
+      },
+      "visual_hint": null
+    },
+    {
+      "id": "libro",
+      "tipo": "sustantivo",
+      "es": "libro",
+      "en": "book",
+      "pt": "livro",
+      "alt": {
+        "es": "Objeto abierto con páginas blancas y tapa colorida",
+        "en": "Open object with white pages and a colorful cover",
+        "pt": "Objeto aberto com páginas brancas e capa colorida"
+      },
+      "visual_hint": "an open picture book with blank pages"
+    },
+    {
+      "id": "sol",
+      "tipo": "sustantivo",
+      "es": "sol",
+      "en": "sun",
+      "pt": "sol",
+      "alt": {
+        "es": "Astro redondo amarillo con rayos cálidos alrededor",
+        "en": "Round yellow star with warm rays around it",
+        "pt": "Astro redondo amarelo com raios quentes ao redor"
+      },
+      "visual_hint": null
+    },
+    {
+      "id": "gato",
+      "tipo": "sustantivo",
+      "es": "gato",
+      "en": "cat",
+      "pt": "gato",
+      "alt": {
+        "es": "Animal pequeño con orejas en punta y bigotes",
+        "en": "Small furry animal with pointed ears and whiskers",
+        "pt": "Animal pequeno com orelhas pontudas e bigodes"
+      },
+      "visual_hint": null
+    },
+    {
+      "id": "luna",
+      "tipo": "sustantivo",
+      "es": "luna",
+      "en": "moon",
+      "pt": "lua",
+      "alt": {
+        "es": "Astro creciente amarillo acompañado de pequeñas estrellas",
+        "en": "Yellow crescent shape accompanied by small stars",
+        "pt": "Astro crescente amarelo acompanhado de pequenas estrelas"
+      },
+      "visual_hint": "a smiling yellow crescent moon with small stars"
+    },
+    {
+      "id": "mesa",
+      "tipo": "sustantivo",
+      "es": "mesa",
+      "en": "table",
+      "pt": "mesa",
+      "alt": {
+        "es": "Mueble de madera con superficie plana y cuatro patas",
+        "en": "Wooden furniture piece with a flat top and four legs",
+        "pt": "Móvel de madeira com tampo plano e quatro pés"
+      },
+      "visual_hint": "a simple wooden table with four legs"
+    },
+    {
+      "id": "pato",
+      "tipo": "sustantivo",
+      "es": "pato",
+      "en": "duck",
+      "pt": "pato",
+      "alt": {
+        "es": "Ave amarilla con pico ancho nadando en el agua",
+        "en": "Yellow bird with a wide beak swimming in water",
+        "pt": "Ave amarela com bico largo nadando na água"
+      },
+      "visual_hint": null
+    },
+    {
+      "id": "flor",
+      "tipo": "sustantivo",
+      "es": "flor",
+      "en": "flower",
+      "pt": "flor",
+      "alt": {
+        "es": "Planta con cinco pétalos abiertos de colores vivos y tallo verde",
+        "en": "Plant with five open bright petals and a green stem",
+        "pt": "Planta com cinco pétalas abertas coloridas e caule verde"
+      },
+      "visual_hint": null
+    },
+    {
+      "id": "vaca",
+      "tipo": "sustantivo",
+      "es": "vaca",
+      "en": "cow",
+      "pt": "vaca",
+      "alt": {
+        "es": "Animal blanco de campo con manchas oscuras y cuernos cortos",
+        "en": "White farm animal with dark spots and short horns",
+        "pt": "Animal branco do campo com manchas escuras e chifres curtos"
+      },
+      "visual_hint": null
+    },
+    {
+      "id": "jirafa",
+      "tipo": "sustantivo",
+      "es": "jirafa",
+      "en": "giraffe",
+      "pt": "girafa",
+      "alt": {
+        "es": "Animal muy alto de cuello largo con manchas marrones",
+        "en": "Very tall animal with a long neck and brown spots",
+        "pt": "Animal muito alto de pescoço comprido com manchas marrons"
+      },
+      "visual_hint": null
+    },
+    {
+      "id": "llave",
+      "tipo": "sustantivo",
+      "es": "llave",
+      "en": "key",
+      "pt": "chave",
+      "alt": {
+        "es": "Objeto metálico dorado para abrir puertas",
+        "en": "Golden metal object used to open doors",
+        "pt": "Objeto metálico dourado usado para abrir portas"
+      },
+      "visual_hint": "a golden metal house key"
+    },
+    {
+      "id": "queso",
+      "tipo": "sustantivo",
+      "es": "queso",
+      "en": "cheese",
+      "pt": "queijo",
+      "alt": {
+        "es": "Porción triangular de alimento amarillo con agujeros",
+        "en": "Triangular wedge of yellow food with holes",
+        "pt": "Fatia triangular de alimento amarelo com furos"
+      },
+      "visual_hint": "a triangular wedge of yellow cheese with holes"
+    },
+    {
+      "id": "huevo",
+      "tipo": "sustantivo",
+      "es": "huevo",
+      "en": "egg",
+      "pt": "ovo",
+      "alt": {
+        "es": "Alimento ovalado entero de cáscara clara",
+        "en": "Whole oval food with a light-colored shell",
+        "pt": "Alimento oval inteiro de casca clara"
+      },
+      "visual_hint": "a single whole light-cream egg"
+    },
+    {
+      "id": "zapato",
+      "tipo": "sustantivo",
+      "es": "zapato",
+      "en": "shoe",
+      "pt": "sapato",
+      "alt": {
+        "es": "Calzado deportivo con cordones para los pies",
+        "en": "Sporty footwear with laces for feet",
+        "pt": "Calçado esportivo com cadarços para os pés"
+      },
+      "visual_hint": "a single colorful sneaker with laces"
+    }
+  ]
+}

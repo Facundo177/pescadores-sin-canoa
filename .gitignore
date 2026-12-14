@@ -12,3 +12,4 @@ venv/
 .aws-sam/
 samconfig.toml
 web/assets/audio/*.mp3
+pending/

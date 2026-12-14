@@ -72,6 +72,10 @@ html.pref-alto-contraste .img-fundida {
   border: 3px solid var(--color-borde);
 }
 
+html.pref-alto-contraste .ilustracion-imagen {
+  border: 2px solid var(--color-borde);
+}
+
 /* --------------------------------------------------------------------------
    Modalidad Motriz: resaltado claro de escaneo secuencial (sin parpadeo)
    -------------------------------------------------------------------------- */
@@ -130,7 +134,13 @@ html.pref-modo-pictografico .opcion-muestra-texto {
   font-size: 2.8rem;
 }
 
-html.pref-modo-pictografico .ilustracion-svg {
+html.pref-modo-pictografico .ilustracion-svg,
+html.pref-modo-pictografico .ilustracion-imagen {
   width: 156px;
   height: 156px;
+}
+
+html.pref-modo-pictografico .ilustracion-imagen.ilustracion-opcion {
+  width: 104px;
+  height: 104px;
 }

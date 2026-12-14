@@ -140,3 +140,30 @@ export async function cargarNiveles(url = '/data/niveles.json') {
     niveles: validacion.niveles
   };
 }
+
+/**
+ * Carga el catálogo público de imágenes aprobadas (generadas con Bedrock).
+ * Si no existe o falla, devuelve un mapa vacío para usar el respaldo SVG/emoji.
+ * @param {string} [url='/assets/imagenes/palabras/catalogo.json']
+ * @param {typeof fetch} [fetchImpl=globalThis.fetch]
+ * @returns {Promise<Record<string, { archivo: string, version?: number, alt?: Record<string, string> }>>}
+ */
+export async function cargarCatalogoImagenes(
+  url = '/assets/imagenes/palabras/catalogo.json',
+  fetchImpl = globalThis.fetch
+) {
+  if (typeof fetchImpl !== 'function') return {};
+  try {
+    const respuesta = await fetchImpl(url, {
+      headers: { Accept: 'application/json' }
+    });
+    if (!respuesta.ok) return {};
+    const data = await respuesta.json();
+    if (!data || typeof data !== 'object' || !data.imagenes || typeof data.imagenes !== 'object') {
+      return {};
+    }
+    return data.imagenes;
+  } catch {
+    return {};
+  }
+}
