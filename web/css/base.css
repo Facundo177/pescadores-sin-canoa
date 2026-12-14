@@ -821,9 +821,26 @@ a {
   height: 120px;
 }
 
+.ilustracion-imagen {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: var(--radio-sm);
+  display: block;
+}
+
+.ilustracion-imagen.ilustracion-opcion {
+  width: 84px;
+  height: 84px;
+}
+
 .ilustracion-simbolo {
   font-size: 4.5rem;
   line-height: 1;
+}
+
+.opcion-muestra-texto .ilustracion-simbolo.ilustracion-opcion {
+  font-size: 3rem;
 }
 
 .palabra-huecos {

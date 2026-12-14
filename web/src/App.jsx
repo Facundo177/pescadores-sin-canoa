@@ -5,7 +5,7 @@ import {
   evaluarSeleccion,
   obtenerResumenPartida
 } from '../js/juego.js';
-import { cargarNiveles, localizarCatalogo } from '../js/niveles.js';
+import { cargarCatalogoImagenes, cargarNiveles, localizarCatalogo } from '../js/niveles.js';
 import {
   aplicarPreferenciasDOM,
   cargarPreferencias,
@@ -13,7 +13,7 @@ import {
   normalizarPreferencias
 } from '../js/accesibilidad.js';
 import { detenerVoz } from '../js/voz.js';
-import { obtenerRanking, solicitarPalabrasBedrock } from '../js/api.js';
+import { obtenerRanking } from '../js/api.js';
 import {
   cargarProgreso,
   registrarResultadoNivel,
@@ -30,6 +30,7 @@ export default function App() {
   const [preferencias, setPreferencias] = useState(() => cargarPreferencias());
   const [catalogo, setCatalogo] = useState([]);
   const [catalogoOriginal, setCatalogoOriginal] = useState([]);
+  const [catalogoImagenes, setCatalogoImagenes] = useState({});
   const [progreso, setProgreso] = useState(() => cargarProgreso());
   const [partida, setPartida] = useState(null);
   const [vista, setVista] = useState('inicio');
@@ -68,10 +69,14 @@ export default function App() {
 
     async function inicializar() {
       try {
-        const { niveles } = await cargarNiveles();
+        const [{ niveles }, imagenesAprobadas] = await Promise.all([
+          cargarNiveles(),
+          cargarCatalogoImagenes()
+        ]);
         if (!cancelado) {
           setCatalogoOriginal(niveles);
           setCatalogo(localizarCatalogo(niveles, preferencias.idiomaContenido));
+          setCatalogoImagenes(imagenesAprobadas);
           await cargarTablaRanking('colores');
         }
       } catch (error) {
@@ -188,42 +193,6 @@ export default function App() {
     anunciar('Se reinició el progreso guardado en este navegador.');
   }, [anunciar]);
 
-  const manejarGenerarPalabrasBedrock = useCallback(
-    async (nivelId) => {
-      try {
-        const resultado = await solicitarPalabrasBedrock(nivelId, {
-          cantidad: 4,
-          idioma: preferencias.idiomaContenido
-        });
-        if (resultado.items && resultado.items.length > 0) {
-          const itemsLocalizados =
-            preferencias.idiomaContenido === 'es'
-              ? resultado.items
-              : resultado.items.map((item) => ({
-                  ...item,
-                  etiqueta: item.etiqueta_espanol || item.etiqueta,
-                  etiquetaObjetivo: item.etiqueta,
-                  consigna: `Elegí la palabra ${item.etiqueta}`,
-                  aprendizaje: item.aprendizaje_espanol || item.aprendizaje,
-                  descripcionAcierto:
-                    item.aprendizaje_espanol || 'Es una palabra nueva para aprender.'
-                }));
-          setCatalogo((prev) =>
-            prev.map((n) => (n.id === nivelId ? { ...n, items: itemsLocalizados } : n))
-          );
-          anunciar(`Se cargaron ${resultado.items.length} palabras nuevas (${resultado.origen}).`);
-        } else {
-          anunciar(
-            'Sin API Gateway configurado: se mantiene la lista fija de palabras de data/niveles.json.'
-          );
-        }
-      } catch (error) {
-        anunciar(`No se pudo consultar Bedrock, se mantiene la lista fija: ${error.message}`);
-      }
-    },
-    [anunciar, preferencias.idiomaContenido]
-  );
-
   const manejarCambiarNivelRanking = useCallback(
     (nuevoNivelId) => {
       setNivelRanking(nuevoNivelId);
@@ -313,7 +282,6 @@ export default function App() {
             onCambiarPreferencias={cambiarPreferencias}
             onIniciarNivel={iniciarNivel}
             onReiniciarProgreso={manejarReiniciarProgreso}
-            onGenerarPalabrasBedrock={manejarGenerarPalabrasBedrock}
             nivelRanking={nivelRanking}
             onCambiarNivelRanking={manejarCambiarNivelRanking}
             ranking={ranking}
@@ -327,6 +295,7 @@ export default function App() {
           <VistaJuego
             partida={partida}
             preferencias={preferencias}
+            catalogoImagenes={catalogoImagenes}
             onSeleccionarOpcion={manejarSeleccionOpcion}
             onAvanzarRonda={manejarAvanzarRonda}
             onVolverInicio={volverAlInicio}

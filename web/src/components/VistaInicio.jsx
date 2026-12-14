@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { TablaRanking } from './TablaRanking.jsx';
 import { Landing } from './landing/Landing.jsx';
 
@@ -9,7 +8,6 @@ export function VistaInicio({
   onCambiarPreferencias,
   onIniciarNivel,
   onReiniciarProgreso,
-  onGenerarPalabrasBedrock,
   nivelRanking,
   onCambiarNivelRanking,
   ranking,
@@ -17,17 +15,6 @@ export function VistaInicio({
   onJugar,
   onAbrirAccesibilidad
 }) {
-  const [generandoBedrock, setGenerandoBedrock] = useState(false);
-
-  async function manejarBedrock(nivelId) {
-    setGenerandoBedrock(true);
-    try {
-      await onGenerarPalabrasBedrock(nivelId);
-    } finally {
-      setGenerandoBedrock(false);
-    }
-  }
-
   return (
     <div id="vista-inicio">
       <Landing catalogo={catalogo} onJugar={onJugar} onAbrirAccesibilidad={onAbrirAccesibilidad} />
@@ -128,16 +115,6 @@ export function VistaInicio({
                 >
                   Jugar {nivel.titulo}
                 </button>
-                {nivel.id === 'vocabulario' && (
-                  <button
-                    type="button"
-                    className="btn btn--secundario"
-                    disabled={generandoBedrock}
-                    onClick={() => manejarBedrock(nivel.id)}
-                  >
-                    {generandoBedrock ? 'Generando palabras...' : 'Generar palabras (Bedrock / respaldo)'}
-                  </button>
-                )}
               </div>
             </article>
           );

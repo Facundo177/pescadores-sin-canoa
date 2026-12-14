@@ -10,7 +10,7 @@ import {
   obtenerResumenPartida,
   obtenerRondaActual
 } from '../web/js/juego.js';
-import { localizarCatalogo, validarCatalogoNiveles } from '../web/js/niveles.js';
+import { cargarCatalogoImagenes, localizarCatalogo, validarCatalogoNiveles } from '../web/js/niveles.js';
 import { normalizarPreferencias } from '../web/js/accesibilidad.js';
 
 const NIVEL_DEMO = {
@@ -331,6 +331,53 @@ describe('Nuevos modos: Completar palabra y ¿Cómo se escribe?', () => {
       expect(item.erroresOrtograficos.length).toBeGreaterThanOrEqual(3);
       expect(item.traducciones.en.erroresOrtograficos.length).toBeGreaterThanOrEqual(3);
       expect(item.traducciones.pt.erroresOrtograficos.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+});
+
+describe('Catálogo de imágenes aprobadas (cargarCatalogoImagenes)', () => {
+  it('carga imágenes aprobadas y hace fallback vacío si falla o no existe', async () => {
+    const okFetch = async () => ({
+      ok: true,
+      json: async () => ({
+        version: '1.0.0',
+        imagenes: {
+          pato: {
+            archivo: 'assets/imagenes/palabras/pato-v1.webp',
+            version: 1,
+            alt: { es: 'Ave amarilla', en: 'Yellow bird', pt: 'Ave amarela' }
+          }
+        }
+      })
+    });
+    const cargado = await cargarCatalogoImagenes('/assets/imagenes/palabras/catalogo.json', okFetch);
+    expect(cargado.pato.archivo).toBe('assets/imagenes/palabras/pato-v1.webp');
+
+    const failFetch = async () => ({ ok: false, status: 404 });
+    expect(await cargarCatalogoImagenes('/404.json', failFetch)).toEqual({});
+
+    const errorFetch = async () => {
+      throw new Error('sin red');
+    };
+    expect(await cargarCatalogoImagenes('/err.json', errorFetch)).toEqual({});
+  });
+
+  it('mantiene sincronizados todos los imagenId de niveles.json con data/palabras-imagenes.json', () => {
+    const nivelesData = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'data', 'niveles.json'), 'utf-8')
+    );
+    const palabrasData = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'data', 'palabras-imagenes.json'), 'utf-8')
+    );
+    const ids = new Set(palabrasData.palabras.map((p) => p.id));
+
+    for (const nivel of nivelesData.niveles) {
+      if (['vocabulario', 'completar-palabra', 'como-se-escribe'].includes(nivel.id)) {
+        for (const item of nivel.items) {
+          expect(item.imagenId, `${nivel.id}/${item.id} sin imagenId`).toBeTruthy();
+          expect(ids.has(item.imagenId), `${item.imagenId} falta en palabras-imagenes.json`).toBe(true);
+        }
+      }
     }
   });
 });

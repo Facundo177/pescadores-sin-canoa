@@ -88,6 +88,7 @@ function crearSegmentosVozAcierto(mensaje, palabra, tipoObjetivo, idioma) {
 export function VistaJuego({
   partida,
   preferencias,
+  catalogoImagenes = {},
   onSeleccionarOpcion,
   onAvanzarRonda,
   onVolverInicio,
@@ -179,9 +180,15 @@ export function VistaJuego({
     setFeedback(null);
     setSegundosRestantes(preferencias.duracionTemporizadorSeg);
 
+    const altObjetivo =
+      catalogoImagenes?.[ronda.objetivo.imagenId]?.alt?.[preferencias.idiomaContenido] ||
+      catalogoImagenes?.[ronda.objetivo.imagenId]?.alt?.es ||
+      ronda.objetivo.descripcionImagen ||
+      '';
+
     hablarConsigna();
     const anuncioInicial = esOrtografia
-      ? `Ronda ${ronda.numero} de ${ronda.total}. Observá la imagen. ${ronda.objetivo.descripcionImagen || ''} ¿Cómo se escribe esta palabra?`
+      ? `Ronda ${ronda.numero} de ${ronda.total}. Observá la imagen. ${altObjetivo} ¿Cómo se escribe esta palabra?`
       : esCompletar
         ? `Ronda ${ronda.numero} de ${ronda.total}. Completá la palabra: ${describirHuecosParaLector(ronda, [])}.`
         : `Ronda ${ronda.numero} de ${ronda.total}. ${ronda.objetivo.consigna}`;
@@ -202,7 +209,9 @@ export function VistaJuego({
     onAnunciar,
     preferencias.modoSwitch,
     esOrtografia,
-    esCompletar
+    esCompletar,
+    catalogoImagenes,
+    preferencias.idiomaContenido
   ]);
 
   // Temporizador opcional
@@ -526,7 +535,15 @@ export function VistaJuego({
             <IlustracionPalabra
               imagenId={ronda.objetivo.imagenId}
               simbolo={ronda.objetivo.simbolo}
-              descripcion={ronda.objetivo.descripcionImagen || ronda.objetivo.pista || ''}
+              descripcion={
+                catalogoImagenes?.[ronda.objetivo.imagenId]?.alt?.[preferencias.idiomaContenido] ||
+                catalogoImagenes?.[ronda.objetivo.imagenId]?.alt?.es ||
+                ronda.objetivo.descripcionImagen ||
+                ronda.objetivo.pista ||
+                ''
+              }
+              catalogoImagenes={catalogoImagenes}
+              idioma={preferencias.idiomaContenido}
             />
           </div>
         )}
@@ -639,7 +656,19 @@ export function VistaJuego({
                 </span>
               ) : (
                 <span className="opcion-muestra-texto" aria-hidden="true">
-                  {opcion.simbolo || opcion.valorVisual || opcion.etiqueta}
+                  {partida.tipoObjetivo === 'palabra' && opcion.imagenId ? (
+                    <IlustracionPalabra
+                      imagenId={opcion.imagenId}
+                      simbolo={opcion.simbolo || opcion.valorVisual || opcion.etiqueta}
+                      catalogoImagenes={catalogoImagenes}
+                      idioma={preferencias.idiomaContenido}
+                      decorativa={true}
+                      usarSvgRespaldo={false}
+                      className="ilustracion-opcion"
+                    />
+                  ) : (
+                    opcion.simbolo || opcion.valorVisual || opcion.etiqueta
+                  )}
                 </span>
               )}
               {!esOrtografia && !esCompletar && (
