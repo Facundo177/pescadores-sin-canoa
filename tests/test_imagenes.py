@@ -6,7 +6,10 @@ import sys
 import tempfile
 import unittest
 
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 RAIZ = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = RAIZ / "scripts"
@@ -19,10 +22,25 @@ from scripts.generar_imagenes import ejecutar_generacion
 from scripts.imagenes_comun import construir_prompt, leer_json, validar_palabras
 
 
-def crear_png_falso_b64(color=(255, 200, 100), size=(256, 256)) -> str:
+# PNG mínimo válido de 1x1 píxel para no depender de Pillow en CI
+PNG_1X1_B64 = (
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8"
+    "/x8AAwMCAO+X2ZkAAAAASUVORK5CYII="
+)
+
+
+def crear_png_falso_b64() -> str:
+    if Image is None:
+        return PNG_1X1_B64
     buf = io.BytesIO()
-    Image.new("RGB", size, color).save(buf, format="PNG")
+    Image.new("RGB", (256, 256), (255, 200, 100)).save(buf, format="PNG")
     return base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def conversor_webp_simulado(imagen_bytes: bytes, destino_webp: Path, *, size: int = 512) -> Path:
+    destino_webp.parent.mkdir(parents=True, exist_ok=True)
+    destino_webp.write_bytes(b"RIFF\x00\x00\x00\x00WEBP" + imagen_bytes[:16])
+    return destino_webp
 
 
 class BedrockImagenFalso:
@@ -156,6 +174,7 @@ class TestPipelineImagenesBedrock(unittest.TestCase):
                 encoding="utf-8",
             )
 
+            conversor = None if Image is not None else conversor_webp_simulado
             bedrock = BedrockImagenFalso()
             res1 = ejecutar_generacion(
                 ruta_palabras=ruta_palabras,
@@ -164,15 +183,17 @@ class TestPipelineImagenesBedrock(unittest.TestCase):
                 dir_web=dir_web,
                 ruta_manifiesto=ruta_manifiesto,
                 bedrock_client=bedrock,
+                conversor_webp=conversor,
             )
             self.assertEqual(res1["generadas"], ["pato", "correr"])
             self.assertEqual(len(bedrock.llamadas), 2)
             self.assertTrue((dir_pending / "pato.webp").exists())
             self.assertTrue((dir_pending / "revision.html").exists())
 
-            with Image.open(dir_pending / "pato.webp") as img:
-                self.assertEqual(img.format, "WEBP")
-                self.assertEqual(img.size, (512, 512))
+            if Image is not None:
+                with Image.open(dir_pending / "pato.webp") as img:
+                    self.assertEqual(img.format, "WEBP")
+                    self.assertEqual(img.size, (512, 512))
 
             # Rechazar 'correr' lo quita de pending/
             rechazadas = rechazar_palabras(
@@ -208,6 +229,7 @@ class TestPipelineImagenesBedrock(unittest.TestCase):
                 dir_web=dir_web,
                 ruta_manifiesto=ruta_manifiesto,
                 bedrock_client=bedrock,
+                conversor_webp=conversor,
             )
             self.assertEqual(res2["generadas"], ["correr"])
 
@@ -221,6 +243,7 @@ class TestPipelineImagenesBedrock(unittest.TestCase):
                 filtro_ids={"pato"},
                 regenerar=True,
                 bedrock_client=bedrock,
+                conversor_webp=conversor,
             )
             aprobadas_v2 = aprobar_palabras(
                 ["pato"],

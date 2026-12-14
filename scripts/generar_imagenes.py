@@ -157,6 +157,7 @@ def ejecutar_generacion(
     region: str = "us-east-1",
     size: int = 512,
     bedrock_client: Any = None,
+    conversor_webp: Any = None,
 ) -> dict[str, Any]:
     """Ejecuta el flujo completo de validación, selección y generación en pending/."""
     if not ruta_palabras.exists():
@@ -214,6 +215,7 @@ def ejecutar_generacion(
         manifiesto = {"pendientes": {}}
 
     generadas: list[str] = []
+    conversor = conversor_webp or convertir_a_webp
     for palabra, prompt, negative in tareas_armadas:
         palabra_id = str(palabra["id"])
         cruda = invocar_bedrock_imagen(
@@ -225,7 +227,7 @@ def ejecutar_generacion(
             height=size,
         )
         destino = dir_pending / f"{palabra_id}.webp"
-        convertir_a_webp(cruda, destino, size=size)
+        conversor(cruda, destino, size=size)
         manifiesto["pendientes"][palabra_id] = {
             "id": palabra_id,
             "archivo": destino.name,
