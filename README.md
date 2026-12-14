@@ -4,7 +4,7 @@
 
 ## La idea
 
-**Reflejos Accesibles** es un juego web educativo. En la pantalla aparecen objetivos (colores y números) y hay que seleccionar el correcto para aprender vocabulario con imagen y sonido. La interfaz estará en español de forma predeterminada, mientras que el contenido de aprendizaje podrá seleccionarse en inglés, español o portugués. Cada partida suma puntaje y puede entrar en una tabla de líderes.
+**Reflejos Accesibles** es un juego web educativo con 6 niveles jugables. En la pantalla aparecen consignas, colores, números, letras, palabras incompletas o imágenes para aprender vocabulario y ortografía con apoyo visual y sonoro. La interfaz está en español de forma predeterminada, mientras que el contenido de aprendizaje puede seleccionarse en español, inglés o portugués. Cada partida suma puntaje y puede entrar en una tabla de líderes.
 
 A diferencia de un juego de reflejos tradicional, el tiempo se puede ajustar o desactivar y se puede jugar con mouse, pantalla táctil, teclado o un solo botón. Así, cada persona juega a su ritmo y lo que cuenta es lo que aprendió.
 
@@ -42,10 +42,23 @@ La interfaz principal seguirá estando en español. Las consignas, instrucciones
 
 Para comprobar el aprendizaje, se hace la misma prueba corta antes y después de jugar. Sin ese dato, decimos que el juego "busca enseñar", no que "enseña".
 
+### Juegos y niveles actuales (`data/niveles.json`)
+
+Actualmente el proyecto cuenta con **6 modos/niveles jugables** en español, inglés y portugués:
+
+| Nivel / Juego | `id` / `tipoObjetivo` | Mecánica | Contenido y accesibilidad |
+| --- | --- | --- | --- |
+| **Colores** *(completo MVP)* | `colores` / `color` | Seleccionar el color pedido entre 4 opciones (máx. 3 en modo cognitivo). | 6 colores básicos (`Rojo`, `Azul`, `Amarillo`, `Verde`, `Naranja`, `Violeta`) acompañados de símbolo geométrico único y etiqueta. |
+| **Vocabulario básico** | `vocabulario` / `palabra` | Asociar palabras cotidianas con su pictograma y significado. | 4 palabras iniciales (`Agua`, `Casa`, `Libro`, `Sol`) + generación opcional de palabras nuevas con Amazon Bedrock. |
+| **Letras** | `letras` / `letra` | Reconocer vocales y consonantes iniciales. | 4 letras (`A`, `E`, `M`, `S`) con lectura clara y apoyo sonoro. |
+| **Números** | `numeros` / `numero` | Identificar números básicos y su representación cotidiana. | 6 números (`Uno` al `Seis`). |
+| **Completar palabra** | `completar-palabra` / `completar` | Aparece una ilustración (`IlustracionPalabra`) y la palabra incompleta en casillas (ej. `C _ S _`); se va completando **letra por letra**. | 6 palabras (`Casa`, `Gato`, `Luna`, `Mesa`, `Pato`, `Flor`). En modo cognitivo reduce a 1 hueco y máx. 3 opciones. Jugable con clic, teclas `1–4`, teclado alfabético o modo Switch. |
+| **¿Cómo se escribe?** | `como-se-escribe` / `ortografia` | Se muestra una ilustración sin revelar el nombre escrito y se pregunta cómo se escribe entre opciones con errores ortográficos comunes (ej. `Vaca` vs `Baca`, `Vaka`, `Baka`). | 6 desafíos (`Vaca`, `Jirafa`, `Llave`, `Queso`, `Huevo`, `Zapato`) con distractores en `es`, `en` y `pt`, tipografía legible y deletreo letra por letra en `aria-label` para lectores de pantalla. |
+
 ### Progresión de niveles
 
 - **Nivel de entrada:** colores y números. Son conceptos básicos, visuales y fáciles de asociar con una imagen y una palabra.
-- **Nivel medio:** vocabulario cotidiano, letras y categorías simples, como animales, objetos de la casa, alimentos y acciones.
+- **Nivel medio:** vocabulario cotidiano, letras, completar palabras letra por letra y desafío de ortografía con imágenes (`¿Cómo se escribe?`).
 - **Nivel avanzado:** frases y situaciones cotidianas. La persona relaciona varias palabras, elige la respuesta adecuada según una imagen o audio y completa asociaciones simples de significado.
 
 ### Contenido inicial: 12 palabras
@@ -134,22 +147,35 @@ reflejos-accesibles/
 ├── docs/
 │   ├── arquitectura.md
 │   └── guia-accesibilidad.md
-├── web/                      # Persona 1 y 2
+├── web/                      # Frontend React + Vite + módulos JS/CSS
 │   ├── index.html
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── components/
+│   │       ├── IlustracionPalabra.jsx
+│   │       ├── VistaInicio.jsx
+│   │       ├── VistaJuego.jsx
+│   │       ├── VistaResumen.jsx
+│   │       ├── PanelAccesibilidad.jsx
+│   │       └── TablaRanking.jsx
 │   ├── css/
 │   │   ├── base.css
-│   │   └── accesibilidad.css # Persona 2
+│   │   ├── landing.css
+│   │   └── accesibilidad.css
 │   ├── js/
-│   │   ├── main.js           # Persona 1
-│   │   ├── juego.js          # Persona 1
-│   │   ├── niveles.js        # Persona 1
-│   │   ├── accesibilidad.js  # Persona 2
-│   │   └── api.js            # Persona 3
+│   │   ├── juego.js
+│   │   ├── niveles.js
+│   │   ├── accesibilidad.js
+│   │   ├── voz.js
+│   │   ├── haptica.js
+│   │   ├── progreso.js
+│   │   └── api.js
 │   └── assets/
 │       ├── audio/            # generados por Polly
 │       └── imagenes/
 ├── data/
-│   └── niveles.json          # contrato de datos compartido
+│   └── niveles.json          # contrato de datos compartido (6 niveles)
 ├── backend/                  # Persona 3
 │   ├── lambda_puntajes/
 │   │   └── handler.py

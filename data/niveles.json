@@ -467,6 +467,248 @@
           "audioAprendizaje": "assets/audio/numeros-6-aprendizaje.mp3"
         }
       ]
+    },
+    {
+      "id": "completar-palabra",
+      "titulo": "Completar palabra",
+      "descripcion": "Aparece una palabra incompleta con su imagen. Elegí las letras que faltan paso a paso hasta formarla.",
+      "tipoObjetivo": "completar",
+      "estado": "completo",
+      "opcionesPorRonda": 4,
+      "items": [
+        {
+          "id": "comp-casa",
+          "etiqueta": "Casa",
+          "traducciones": {
+            "en": { "etiqueta": "House" },
+            "pt": { "etiqueta": "Casa" }
+          },
+          "consigna": "Completá la palabra Casa",
+          "valorVisual": "Casa",
+          "simbolo": "🏠",
+          "imagenId": "casa",
+          "descripcionImagen": "Ilustración de una casa con techo triangular rojo y puerta cálida.",
+          "pista": "Lugar donde vivimos",
+          "aprendizaje": "¡Muy bien! Casa se escribe C-A-S-A y nombra el hogar donde vivimos y descansamos."
+        },
+        {
+          "id": "comp-gato",
+          "etiqueta": "Gato",
+          "traducciones": {
+            "en": { "etiqueta": "Cat" },
+            "pt": { "etiqueta": "Gato" }
+          },
+          "consigna": "Completá la palabra Gato",
+          "valorVisual": "Gato",
+          "simbolo": "🐱",
+          "imagenId": "gato",
+          "descripcionImagen": "Ilustración de un gato curioso con orejas en punta y bigotes.",
+          "pista": "Animal doméstico que maúlla",
+          "aprendizaje": "¡Excelente! Gato se escribe G-A-T-O. Es un animal ágil al que le gusta jugar y dormir al sol."
+        },
+        {
+          "id": "comp-luna",
+          "etiqueta": "Luna",
+          "traducciones": {
+            "en": { "etiqueta": "Moon" },
+            "pt": { "etiqueta": "Lua" }
+          },
+          "consigna": "Completá la palabra Luna",
+          "valorVisual": "Luna",
+          "simbolo": "🌙",
+          "imagenId": "luna",
+          "descripcionImagen": "Ilustración de una luna creciente amarilla acompañada de estrellas.",
+          "pista": "Brilla en el cielo de noche",
+          "aprendizaje": "¡Genial! Luna se escribe L-U-N-A y gira alrededor de la Tierra iluminando la noche."
+        },
+        {
+          "id": "comp-mesa",
+          "etiqueta": "Mesa",
+          "traducciones": {
+            "en": { "etiqueta": "Table" },
+            "pt": { "etiqueta": "Mesa" }
+          },
+          "consigna": "Completá la palabra Mesa",
+          "valorVisual": "Mesa",
+          "simbolo": "🪑",
+          "imagenId": "mesa",
+          "descripcionImagen": "Ilustración de una mesa de madera con cuatro patas.",
+          "pista": "Mueble donde comemos o dibujamos",
+          "aprendizaje": "¡Correcto! Mesa se escribe M-E-S-A. Nos sirve para comer, estudiar y compartir en familia."
+        },
+        {
+          "id": "comp-pato",
+          "etiqueta": "Pato",
+          "traducciones": {
+            "en": { "etiqueta": "Duck" },
+            "pt": { "etiqueta": "Pato" }
+          },
+          "consigna": "Completá la palabra Pato",
+          "valorVisual": "Pato",
+          "simbolo": "🦆",
+          "imagenId": "pato",
+          "descripcionImagen": "Ilustración de un pato simpático con pico ancho nadando en el agua.",
+          "pista": "Ave que nada en lagunas",
+          "aprendizaje": "¡Bien hecho! Pato se escribe P-A-T-O y tiene patas con membrana para nadar muy rápido."
+        },
+        {
+          "id": "comp-flor",
+          "etiqueta": "Flor",
+          "traducciones": {
+            "en": { "etiqueta": "Flower" },
+            "pt": { "etiqueta": "Flor" }
+          },
+          "consigna": "Completá la palabra Flor",
+          "valorVisual": "Flor",
+          "simbolo": "🌸",
+          "imagenId": "flor",
+          "descripcionImagen": "Ilustración de una flor con cinco pétalos abiertos y tallo verde.",
+          "pista": "Crece en plantas y jardines",
+          "aprendizaje": "¡Acertaste! Flor se escribe F-L-O-R y ayuda a las plantas a atraer abejas y mariposas."
+        }
+      ]
+    },
+    {
+      "id": "como-se-escribe",
+      "titulo": "¿Cómo se escribe?",
+      "descripcion": "Observá la imagen y elegí la forma correcta de escribir la palabra entre opciones con errores comunes.",
+      "tipoObjetivo": "ortografia",
+      "estado": "completo",
+      "opcionesPorRonda": 4,
+      "items": [
+        {
+          "id": "ort-vaca",
+          "etiqueta": "Vaca",
+          "erroresOrtograficos": ["Baca", "Vaka", "Baka"],
+          "traducciones": {
+            "en": {
+              "etiqueta": "Cow",
+              "erroresOrtograficos": ["Kow", "Cau", "Cowe"]
+            },
+            "pt": {
+              "etiqueta": "Vaca",
+              "erroresOrtograficos": ["Baca", "Vaka", "Vaça"]
+            }
+          },
+          "consigna": "¿Cómo se escribe Vaca?",
+          "valorVisual": "Vaca",
+          "simbolo": "🐄",
+          "imagenId": "vaca",
+          "descripcionImagen": "Ilustración de una vaca blanca con manchas oscuras y cuernos cortos.",
+          "pista": "Animal de campo que da leche",
+          "aprendizaje": "¡Correcto! Vaca se escribe con V corta al inicio y C antes de la A."
+        },
+        {
+          "id": "ort-jirafa",
+          "etiqueta": "Jirafa",
+          "erroresOrtograficos": ["Girafa", "Jiraffa", "Giraffa"],
+          "traducciones": {
+            "en": {
+              "etiqueta": "Giraffe",
+              "erroresOrtograficos": ["Jiraffe", "Girafe", "Gerafe"]
+            },
+            "pt": {
+              "etiqueta": "Girafa",
+              "erroresOrtograficos": ["Jirafa", "Giraffa", "Jiraffa"]
+            }
+          },
+          "consigna": "¿Cómo se escribe Jirafa?",
+          "valorVisual": "Jirafa",
+          "simbolo": "🦒",
+          "imagenId": "jirafa",
+          "descripcionImagen": "Ilustración de una jirafa alta de cuello largo con manchas marrones.",
+          "pista": "Animal muy alto de cuello largo",
+          "aprendizaje": "¡Muy bien! Jirafa en español se escribe con J al principio y una sola F."
+        },
+        {
+          "id": "ort-llave",
+          "etiqueta": "Llave",
+          "erroresOrtograficos": ["Yave", "Llabe", "Yabe"],
+          "traducciones": {
+            "en": {
+              "etiqueta": "Key",
+              "erroresOrtograficos": ["Kei", "Kie", "Kee"]
+            },
+            "pt": {
+              "etiqueta": "Chave",
+              "erroresOrtograficos": ["Xave", "Chabe", "Xabe"]
+            }
+          },
+          "consigna": "¿Cómo se escribe Llave?",
+          "valorVisual": "Llave",
+          "simbolo": "🔑",
+          "imagenId": "llave",
+          "descripcionImagen": "Ilustración de una llave metálica dorada para abrir puertas.",
+          "pista": "Objeto metálico para abrir puertas",
+          "aprendizaje": "¡Excelente! Llave comienza con doble L (LL) y se escribe con V corta."
+        },
+        {
+          "id": "ort-queso",
+          "etiqueta": "Queso",
+          "erroresOrtograficos": ["Keso", "Cueso", "Quezo"],
+          "traducciones": {
+            "en": {
+              "etiqueta": "Cheese",
+              "erroresOrtograficos": ["Chese", "Cheeze", "Chees"]
+            },
+            "pt": {
+              "etiqueta": "Queijo",
+              "erroresOrtograficos": ["Keijo", "Queixo", "Qeijo"]
+            }
+          },
+          "consigna": "¿Cómo se escribe Queso?",
+          "valorVisual": "Queso",
+          "simbolo": "🧀",
+          "imagenId": "queso",
+          "descripcionImagen": "Ilustración de una porción triangular de queso amarillo con agujeros.",
+          "pista": "Alimento amarillo con agujeros",
+          "aprendizaje": "¡Genial! En español el sonido fuerte antes de la E se escribe con Q-U: Queso."
+        },
+        {
+          "id": "ort-huevo",
+          "etiqueta": "Huevo",
+          "erroresOrtograficos": ["Uevo", "Huebo", "Guevo"],
+          "traducciones": {
+            "en": {
+              "etiqueta": "Egg",
+              "erroresOrtograficos": ["Eg", "Eeg", "Agg"]
+            },
+            "pt": {
+              "etiqueta": "Ovo",
+              "erroresOrtograficos": ["Hovo", "Obo", "Ouvo"]
+            }
+          },
+          "consigna": "¿Cómo se escribe Huevo?",
+          "valorVisual": "Huevo",
+          "simbolo": "🥚",
+          "imagenId": "huevo",
+          "descripcionImagen": "Ilustración de un huevo ovalado entero de color claro.",
+          "pista": "Tiene cáscara ovalada y se cocina",
+          "aprendizaje": "¡Muy bien! Las palabras que empiezan con 'hue-' llevan H muda al inicio y V en Huevo."
+        },
+        {
+          "id": "ort-zapato",
+          "etiqueta": "Zapato",
+          "erroresOrtograficos": ["Sapato", "Zapatto", "Capato"],
+          "traducciones": {
+            "en": {
+              "etiqueta": "Shoe",
+              "erroresOrtograficos": ["Shoo", "Shue", "Soe"]
+            },
+            "pt": {
+              "etiqueta": "Sapato",
+              "erroresOrtograficos": ["Zapato", "Sapatu", "Çapato"]
+            }
+          },
+          "consigna": "¿Cómo se escribe Zapato?",
+          "valorVisual": "Zapato",
+          "simbolo": "👟",
+          "imagenId": "zapato",
+          "descripcionImagen": "Ilustración de un zapato deportivo con cordones.",
+          "pista": "Se usa en los pies para caminar",
+          "aprendizaje": "¡Acertaste! Zapato en español se escribe con Z al inicio y una sola T."
+        }
+      ]
     }
   ]
 }

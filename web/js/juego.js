@@ -19,20 +19,148 @@ export function mezclarLista(lista, rng = Math.random) {
   return copia;
 }
 
+const POOL_LETRAS_DISTRACTORAS = [
+  'A', 'E', 'I', 'O', 'U', 'L', 'M', 'P', 'R', 'S', 'T', 'N', 'C', 'D', 'G', 'B', 'V', 'F'
+];
+
+function normalizarLetra(letra) {
+  return String(letra || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase();
+}
+
+/**
+ * Genera opciones de letras para completar un hueco específico de la palabra.
+ * @param {string} letraCorrecta
+ * @param {number} cantidadOpciones
+ * @param {() => number} [rng=Math.random]
+ * @returns {Array<object>}
+ */
+export function generarOpcionesLetra(letraCorrecta, cantidadOpciones = 4, rng = Math.random) {
+  const correcta = normalizarLetra(letraCorrecta);
+  if (!correcta) {
+    throw new Error('La letra correcta es obligatoria.');
+  }
+
+  const limite = Math.max(2, Math.min(cantidadOpciones || 4, POOL_LETRAS_DISTRACTORAS.length));
+  const candidatas = POOL_LETRAS_DISTRACTORAS.filter((l) => l !== correcta);
+  const distractoras = mezclarLista(candidatas, rng).slice(0, limite - 1);
+
+  return mezclarLista([correcta, ...distractoras], rng).map((letra) => ({
+    id: `letra-${letra}`,
+    etiqueta: letra,
+    letra,
+    valorVisual: letra
+  }));
+}
+
+/**
+ * Construye los huecos progresivos de una palabra para el modo "Completar palabra".
+ * @param {object} objetivo
+ * @param {number} cantidadOpciones
+ * @param {boolean} modoCognitivo
+ * @param {() => number} [rng=Math.random]
+ */
+export function generarPasosCompletarPalabra(
+  objetivo,
+  cantidadOpciones = 4,
+  modoCognitivo = false,
+  rng = Math.random
+) {
+  const palabraObjetivo = String(objetivo?.etiquetaObjetivo || objetivo?.etiqueta || '').trim();
+  const caracteres = Array.from(palabraObjetivo).map((c) => c.toUpperCase());
+  const indicesLetras = [];
+
+  caracteres.forEach((c, idx) => {
+    if (/[A-ZÁÉÍÓÚÜÑÇÃÕÂÊÔ]/.test(c)) {
+      indicesLetras.push(idx);
+    }
+  });
+
+  if (indicesLetras.length === 0) {
+    throw new Error(`El ítem "${objetivo?.id || 'sin-id'}" no contiene letras válidas para completar.`);
+  }
+
+  const cantidadHuecos = modoCognitivo
+    ? 1
+    : indicesLetras.length <= 4
+      ? Math.min(2, indicesLetras.length)
+      : Math.min(3, Math.max(2, Math.floor(indicesLetras.length / 2)));
+
+  const candidatos =
+    indicesLetras.length > cantidadHuecos ? indicesLetras.slice(1) : indicesLetras;
+  const huecos = mezclarLista(candidatos, rng)
+    .slice(0, cantidadHuecos)
+    .sort((a, b) => a - b);
+
+  const pasosHuecos = huecos.map((indiceCaracter) => {
+    const letraCorrecta = normalizarLetra(caracteres[indiceCaracter]);
+    return {
+      indiceCaracter,
+      letraCorrecta,
+      letraMostrada: caracteres[indiceCaracter],
+      opciones: generarOpcionesLetra(letraCorrecta, cantidadOpciones, rng)
+    };
+  });
+
+  return {
+    palabraObjetivo,
+    caracteres,
+    huecos,
+    pasosHuecos
+  };
+}
+
 /**
  * Genera las opciones de una ronda asegurando que el objetivo esté incluido una sola vez.
  * @param {Array<object>} items
  * @param {object} objetivo
  * @param {number} cantidadOpciones
  * @param {() => number} [rng=Math.random]
+ * @param {string} [tipoObjetivo='palabra']
  * @returns {Array<object>}
  */
-export function generarOpcionesRonda(items, objetivo, cantidadOpciones, rng = Math.random) {
+export function generarOpcionesRonda(
+  items,
+  objetivo,
+  cantidadOpciones,
+  rng = Math.random,
+  tipoObjetivo = 'palabra'
+) {
   if (!Array.isArray(items) || items.length === 0) {
     throw new Error('Se necesita al menos un ítem para generar opciones.');
   }
   if (!objetivo || !objetivo.id) {
     throw new Error('El objetivo de la ronda es obligatorio.');
+  }
+
+  if (
+    tipoObjetivo === 'ortografia' &&
+    Array.isArray(objetivo.erroresOrtograficos) &&
+    objetivo.erroresOrtograficos.length > 0
+  ) {
+    const etiquetaCorrecta = objetivo.etiquetaObjetivo || objetivo.etiqueta;
+    const limite = Math.max(
+      2,
+      Math.min(cantidadOpciones || 4, objetivo.erroresOrtograficos.length + 1)
+    );
+    const opcionCorrecta = {
+      ...objetivo,
+      etiqueta: etiquetaCorrecta,
+      valorVisual: etiquetaCorrecta,
+      esCorrecta: true
+    };
+    const distractores = mezclarLista(objetivo.erroresOrtograficos, rng)
+      .slice(0, limite - 1)
+      .map((textoMal, idx) => ({
+        id: `${objetivo.id}__err_${idx}`,
+        etiqueta: textoMal,
+        valorVisual: textoMal,
+        esCorrecta: false
+      }));
+
+    return mezclarLista([opcionCorrecta, ...distractores], rng);
   }
 
   const limite = Math.max(1, Math.min(cantidadOpciones || items.length, items.length));
@@ -63,12 +191,36 @@ export function crearPartida(nivel, config = {}, rng = Math.random) {
   const opcionesPorRonda = modoCognitivo ? Math.min(opcionesBase, 3) : opcionesBase;
 
   const objetivosOrdenados = mezclarLista(nivel.items, rng);
-  const rondas = objetivosOrdenados.map((objetivo, indice) => ({
-    numero: indice + 1,
-    total: objetivosOrdenados.length,
-    objetivo,
-    opciones: generarOpcionesRonda(nivel.items, objetivo, opcionesPorRonda, rng)
-  }));
+  const rondas = objetivosOrdenados.map((objetivo, indice) => {
+    if (nivel.tipoObjetivo === 'completar') {
+      const estructura = generarPasosCompletarPalabra(
+        objetivo,
+        opcionesPorRonda,
+        modoCognitivo,
+        rng
+      );
+      return {
+        numero: indice + 1,
+        total: objetivosOrdenados.length,
+        objetivo,
+        ...estructura,
+        opciones: estructura.pasosHuecos[0]?.opciones || []
+      };
+    }
+
+    return {
+      numero: indice + 1,
+      total: objetivosOrdenados.length,
+      objetivo,
+      opciones: generarOpcionesRonda(
+        nivel.items,
+        objetivo,
+        opcionesPorRonda,
+        rng,
+        nivel.tipoObjetivo
+      )
+    };
+  });
 
   return {
     nivelId: nivel.id,
@@ -77,6 +229,8 @@ export function crearPartida(nivel, config = {}, rng = Math.random) {
     modoCognitivo,
     rondas,
     indiceRondaActual: 0,
+    indiceHuecoActual: 0,
+    huecosCompletados: [],
     aciertos: 0,
     errores: 0,
     intentosRondaActual: 0,
@@ -100,6 +254,125 @@ export function obtenerRondaActual(estado) {
     return null;
   }
   return estado.rondas[estado.indiceRondaActual];
+}
+
+/**
+ * Devuelve las opciones activas de la ronda (adaptado al hueco actual en "completar").
+ * @param {object} estado
+ * @returns {Array<object>}
+ */
+export function obtenerOpcionesActivas(estado) {
+  const ronda = obtenerRondaActual(estado);
+  if (!ronda) return [];
+  if (estado.tipoObjetivo === 'completar' && Array.isArray(ronda.pasosHuecos)) {
+    const paso = ronda.pasosHuecos[estado.indiceHuecoActual];
+    return paso ? paso.opciones : [];
+  }
+  return ronda.opciones || [];
+}
+
+function evaluarSeleccionCompletar(estado, ronda, opcionId) {
+  const pasoActual = ronda.pasosHuecos?.[estado.indiceHuecoActual];
+  if (!pasoActual) {
+    return {
+      estado,
+      resultado: { valido: false, motivo: 'sin_paso_actual' }
+    };
+  }
+
+  const opcionSeleccionada = pasoActual.opciones.find((op) => op.id === opcionId);
+  if (!opcionSeleccionada) {
+    return {
+      estado,
+      resultado: { valido: false, motivo: 'opcion_invalida' }
+    };
+  }
+
+  const esAcierto = opcionSeleccionada.letra === pasoActual.letraCorrecta;
+
+  if (!esAcierto) {
+    const descartadas = estado.opcionesDescartadas.includes(opcionId)
+      ? estado.opcionesDescartadas
+      : [...estado.opcionesDescartadas, opcionId];
+    const mensaje = estado.modoCognitivo
+      ? `La letra ${opcionSeleccionada.letra} no va ahí. Probá otra letra.`
+      : `Elegiste la letra ${opcionSeleccionada.letra}. Probá otra opción para completar ${ronda.palabraObjetivo.length} letras.`;
+
+    const resultado = {
+      valido: true,
+      acierto: false,
+      rondaCompletada: false,
+      opcionSeleccionada,
+      objetivo: ronda.objetivo,
+      mensaje
+    };
+
+    return {
+      estado: {
+        ...estado,
+        errores: estado.errores + 1,
+        intentosRondaActual: estado.intentosRondaActual + 1,
+        opcionesDescartadas: descartadas,
+        ultimoResultado: resultado
+      },
+      resultado
+    };
+  }
+
+  const huecosActualizados = [...(estado.huecosCompletados || []), pasoActual.indiceCaracter];
+  const siguienteHueco = estado.indiceHuecoActual + 1;
+  const palabraCompleta = siguienteHueco >= ronda.pasosHuecos.length;
+
+  if (!palabraCompleta) {
+    const resultado = {
+      valido: true,
+      acierto: true,
+      rondaCompletada: false,
+      letraCompletada: pasoActual.letraMostrada,
+      objetivo: ronda.objetivo,
+      mensaje: `¡Bien! Pusiste la letra ${pasoActual.letraMostrada}. Ahora completá la siguiente letra.`
+    };
+
+    return {
+      estado: {
+        ...estado,
+        indiceHuecoActual: siguienteHueco,
+        huecosCompletados: huecosActualizados,
+        intentosRondaActual: estado.intentosRondaActual + 1,
+        opcionesDescartadas: [],
+        ultimoResultado: resultado
+      },
+      resultado
+    };
+  }
+
+  const esUltimaRonda = estado.indiceRondaActual >= estado.rondas.length - 1;
+  const aprendidosActualizados = estado.itemsAprendidos.includes(ronda.objetivo.id)
+    ? estado.itemsAprendidos
+    : [...estado.itemsAprendidos, ronda.objetivo.id];
+
+  const resultado = {
+    valido: true,
+    acierto: true,
+    rondaCompletada: true,
+    objetivo: ronda.objetivo,
+    aprendizaje: ronda.objetivo.aprendizaje,
+    esUltimaRonda,
+    intentosEnRonda: estado.intentosRondaActual + 1
+  };
+
+  return {
+    estado: {
+      ...estado,
+      huecosCompletados: huecosActualizados,
+      aciertos: estado.aciertos + 1,
+      intentosRondaActual: estado.intentosRondaActual + 1,
+      itemsAprendidos: aprendidosActualizados,
+      estado: 'ronda_resuelta',
+      ultimoResultado: resultado
+    },
+    resultado
+  };
 }
 
 /**
@@ -130,6 +403,10 @@ export function evaluarSeleccion(estado, opcionId) {
     };
   }
 
+  if (estado.tipoObjetivo === 'completar') {
+    return evaluarSeleccionCompletar(estado, ronda, opcionId);
+  }
+
   const opcionSeleccionada = ronda.opciones.find((op) => op.id === opcionId);
   if (!opcionSeleccionada) {
     return {
@@ -152,6 +429,7 @@ export function evaluarSeleccion(estado, opcionId) {
     const resultado = {
       valido: true,
       acierto: true,
+      rondaCompletada: true,
       objetivo: ronda.objetivo,
       aprendizaje: ronda.objetivo.aprendizaje,
       esUltimaRonda,
@@ -175,13 +453,21 @@ export function evaluarSeleccion(estado, opcionId) {
     ? estado.opcionesDescartadas
     : [...estado.opcionesDescartadas, opcionId];
 
-  const mensaje = estado.modoCognitivo
-    ? `Esa opción es ${opcionSeleccionada.etiqueta}. Buscamos ${ronda.objetivo.etiqueta}.`
-    : `Elegiste ${opcionSeleccionada.etiqueta}. Probá otra vez: buscamos ${ronda.objetivo.etiqueta}.`;
+  let mensaje;
+  if (estado.tipoObjetivo === 'ortografia') {
+    mensaje = estado.modoCognitivo
+      ? `"${opcionSeleccionada.etiqueta}" no está bien escrita. Probá otra.`
+      : `"${opcionSeleccionada.etiqueta}" tiene un error de escritura. Observá la imagen y probá otra opción.`;
+  } else {
+    mensaje = estado.modoCognitivo
+      ? `Esa opción es ${opcionSeleccionada.etiqueta}. Buscamos ${ronda.objetivo.etiqueta}.`
+      : `Elegiste ${opcionSeleccionada.etiqueta}. Probá otra vez: buscamos ${ronda.objetivo.etiqueta}.`;
+  }
 
   const resultado = {
     valido: true,
     acierto: false,
+    rondaCompletada: false,
     opcionSeleccionada,
     objetivo: ronda.objetivo,
     mensaje
@@ -221,6 +507,8 @@ export function avanzarRonda(estado) {
   return {
     ...estado,
     indiceRondaActual: siguienteIndice,
+    indiceHuecoActual: 0,
+    huecosCompletados: [],
     intentosRondaActual: 0,
     opcionesDescartadas: [],
     estado: 'jugando',

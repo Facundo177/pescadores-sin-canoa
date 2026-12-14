@@ -1,7 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { obtenerRondaActual } from '../../js/juego.js';
+import { obtenerOpcionesActivas, obtenerRondaActual } from '../../js/juego.js';
 import { vibrar } from '../../js/haptica.js';
 import { hablar, hablarSecuencia } from '../../js/voz.js';
+import { IlustracionPalabra } from './IlustracionPalabra.jsx';
+
+function deletrearParaLector(texto) {
+  return Array.from(String(texto || ''))
+    .filter((c) => c.trim().length > 0)
+    .join(', ');
+}
+
+function describirHuecosParaLector(ronda, huecosCompletados = []) {
+  if (!ronda || !Array.isArray(ronda.caracteres)) return '';
+  const huecosSet = new Set(ronda.huecos || []);
+  const completadosSet = new Set(huecosCompletados);
+  return ronda.caracteres
+    .map((letra, idx) => {
+      if (!huecosSet.has(idx) || completadosSet.has(idx)) {
+        return letra;
+      }
+      return 'espacio';
+    })
+    .join(', ');
+}
 
 export function VistaJuego({
   partida,
@@ -12,6 +33,9 @@ export function VistaJuego({
   onAnunciar
 }) {
   const ronda = obtenerRondaActual(partida);
+  const opcionesActivas = obtenerOpcionesActivas(partida);
+  const esCompletar = partida?.tipoObjetivo === 'completar';
+  const esOrtografia = partida?.tipoObjetivo === 'ortografia';
   const [feedback, setFeedback] = useState(null);
   const [segundosRestantes, setSegundosRestantes] = useState(preferencias.duracionTemporizadorSeg);
   const [switchIndice, setSwitchIndice] = useState(0);
@@ -42,6 +66,26 @@ export function VistaJuego({
       const idioma = preferencias.idiomaContenido;
       const etiquetaObjetivo = ronda.objetivo.etiquetaObjetivo || ronda.objetivo.etiqueta;
 
+      if (esOrtografia) {
+        return hablarSecuencia({
+          segmentos: [
+            { texto: 'Observá la imagen. ¿Cómo se escribe', idioma: 'es' },
+            { texto: etiquetaObjetivo, idioma }
+          ],
+          habilitado
+        });
+      }
+
+      if (esCompletar) {
+        return hablarSecuencia({
+          segmentos: [
+            { texto: 'Completá la palabra', idioma: 'es' },
+            { texto: etiquetaObjetivo, idioma }
+          ],
+          habilitado
+        });
+      }
+
       if (idioma === 'es') {
         return hablar({
           texto: ronda.objetivo.consigna,
@@ -64,7 +108,7 @@ export function VistaJuego({
         habilitado
       });
     },
-    [ronda, preferencias.idiomaContenido, preferencias.lecturaVoz]
+    [ronda, preferencias.idiomaContenido, preferencias.lecturaVoz, esOrtografia, esCompletar]
   );
 
   // Al iniciar una ronda, leer la instrucción y pronunciar el objetivo en su idioma.
@@ -75,7 +119,12 @@ export function VistaJuego({
     setSegundosRestantes(preferencias.duracionTemporizadorSeg);
 
     hablarConsigna();
-    onAnunciar(`Ronda ${ronda.numero} de ${ronda.total}. ${ronda.objetivo.consigna}`);
+    const anuncioInicial = esOrtografia
+      ? `Ronda ${ronda.numero} de ${ronda.total}. Observá la imagen. ${ronda.objetivo.descripcionImagen || ''} ¿Cómo se escribe esta palabra?`
+      : esCompletar
+        ? `Ronda ${ronda.numero} de ${ronda.total}. Completá la palabra: ${describirHuecosParaLector(ronda, [])}.`
+        : `Ronda ${ronda.numero} de ${ronda.total}. ${ronda.objetivo.consigna}`;
+    onAnunciar(anuncioInicial);
 
     if (!preferencias.modoSwitch && gridRef.current) {
       const primeraOpcion = gridRef.current.querySelector('button.opcion-btn');
@@ -83,13 +132,16 @@ export function VistaJuego({
     }
   }, [
     partida.rondaActual,
+    partida.indiceRondaActual,
     partida.nivelId,
     partida.estado,
     ronda,
     preferencias.duracionTemporizadorSeg,
     hablarConsigna,
     onAnunciar,
-    preferencias.modoSwitch
+    preferencias.modoSwitch,
+    esOrtografia,
+    esCompletar
   ]);
 
   // Temporizador opcional
@@ -108,7 +160,9 @@ export function VistaJuego({
         }
         if (siguiente <= 0) {
           window.clearInterval(intervalId);
-          const aviso = `Se acabó el tiempo opcional. Seguimos sin apuro: buscá ${ronda.objetivo.etiqueta}.`;
+          const aviso = esOrtografia || esCompletar
+            ? 'Se acabó el tiempo opcional. Seguimos sin apuro: tomate el tiempo que necesites.'
+            : `Se acabó el tiempo opcional. Seguimos sin apuro: buscá ${ronda.objetivo.etiqueta}.`;
           mostrarFeedback({
             tipo: 'aviso',
             titulo: 'Tiempo cumplido',
@@ -126,12 +180,12 @@ export function VistaJuego({
     }, 1000);
 
     return () => window.clearInterval(intervalId);
-  }, [timerActivo, ronda, preferencias.lecturaVoz, mostrarFeedback]);
+  }, [timerActivo, ronda, preferencias.lecturaVoz, preferencias.vibracionBajaVision, mostrarFeedback, onAnunciar, esOrtografia, esCompletar]);
 
   // Escaneo automático en modo switch / un botón
   const cantidadTargetsSwitch =
     partida.estado === 'jugando'
-      ? (ronda?.opciones?.length || 0)
+      ? opcionesActivas.length
       : partida.estado === 'ronda_resuelta'
         ? 1
         : 0;
@@ -151,11 +205,11 @@ export function VistaJuego({
       if (intervalId) window.clearInterval(intervalId);
       intervalId = window.setInterval(() => {
         if (document.hidden) return;
-      setSwitchIndice((prev) => {
-        const next = (prev + 1) % cantidadTargetsSwitch;
-        vibrar('foco', { habilitado: preferencias.vibracionBajaVision });
-        return next;
-      });
+        setSwitchIndice((prev) => {
+          const next = (prev + 1) % cantidadTargetsSwitch;
+          vibrar('foco', { habilitado: preferencias.vibracionBajaVision });
+          return next;
+        });
       }, preferencias.velocidadEscaneoMs);
     };
     const manejarVisibilidad = () => {
@@ -178,7 +232,8 @@ export function VistaJuego({
     preferencias.velocidadEscaneoMs,
     preferencias.vibracionBajaVision,
     cantidadTargetsSwitch,
-    partida.rondaActual,
+    partida.indiceRondaActual,
+    partida.indiceHuecoActual,
     partida.estado
   ]);
 
@@ -187,10 +242,33 @@ export function VistaJuego({
       const resultado = onSeleccionarOpcion(opcionId);
       if (!resultado || !resultado.valido) return;
 
+      if (resultado.acierto && resultado.rondaCompletada === false) {
+        mostrarFeedback({
+          tipo: 'aviso',
+          titulo: `¡Letra ${resultado.letraCompletada} correcta!`,
+          texto: resultado.mensaje
+        });
+        hablar({
+          texto: resultado.mensaje,
+          habilitado: preferencias.lecturaVoz,
+          idioma: 'es'
+        });
+        vibrar('foco', { habilitado: preferencias.vibracionBajaVision });
+
+        if (!preferencias.modoSwitch && gridRef.current) {
+          window.setTimeout(() => {
+            const primera = gridRef.current?.querySelector('button.opcion-btn');
+            primera?.focus();
+          }, 0);
+        }
+        return;
+      }
+
       if (resultado.acierto) {
+        const nombreObjetivo = resultado.objetivo.etiquetaObjetivo || resultado.objetivo.etiqueta;
         mostrarFeedback({
           tipo: 'exito',
-          titulo: `¡Correcto: ${resultado.objetivo.etiqueta}!`,
+          titulo: `¡Correcto: ${nombreObjetivo}!`,
           texto: resultado.aprendizaje
         });
         if (preferencias.idiomaContenido === 'es') {
@@ -205,7 +283,7 @@ export function VistaJuego({
             segmentos: [
               { texto: resultado.aprendizaje, idioma: 'es' },
               {
-                texto: resultado.objetivo.etiquetaObjetivo || resultado.objetivo.etiqueta,
+                texto: nombreObjetivo,
                 idioma: preferencias.idiomaContenido
               }
             ],
@@ -243,12 +321,12 @@ export function VistaJuego({
       return;
     }
     if (partida.estado === 'jugando' && ronda) {
-      const opcion = ronda.opciones[switchIndice] || ronda.opciones[0];
+      const opcion = opcionesActivas[switchIndice] || opcionesActivas[0];
       if (opcion) {
         manejarClickOpcion(opcion.id);
       }
     }
-  }, [preferencias.modoSwitch, partida.estado, ronda, switchIndice, onAvanzarRonda, manejarClickOpcion]);
+  }, [preferencias.modoSwitch, partida.estado, ronda, opcionesActivas, switchIndice, onAvanzarRonda, manejarClickOpcion]);
 
   const repetirConsigna = useCallback(() => {
     hablarConsigna(true);
@@ -276,6 +354,16 @@ export function VistaJuego({
         return;
       }
 
+      if (esCompletar && partida.estado === 'jugando' && /^[a-zA-ZñÑ]$/.test(e.key)) {
+        const letraTecla = e.key.toUpperCase();
+        const coincidencia = opcionesActivas.find((op) => op.letra === letraTecla);
+        if (coincidencia) {
+          e.preventDefault();
+          manejarClickOpcion(coincidencia.id);
+          return;
+        }
+      }
+
       if (e.key.toLowerCase() === 'r') {
         e.preventDefault();
         btnRepetirVozRef.current?.click();
@@ -298,22 +386,39 @@ export function VistaJuego({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [preferencias.modoSwitch, partida.estado, activarElementoSwitchActual]);
+  }, [
+    preferencias.modoSwitch,
+    partida.estado,
+    activarElementoSwitchActual,
+    esCompletar,
+    opcionesActivas,
+    manejarClickOpcion
+  ]);
 
   if (!ronda) return null;
 
   const resuelta = partida.estado === 'ronda_resuelta';
-  const esUltimaRonda = partida.rondaActual + 1 >= partida.rondas.length;
+  const esUltimaRonda = partida.indiceRondaActual + 1 >= partida.rondas.length;
 
   let etiquetaSwitchActual = '';
   if (preferencias.modoSwitch) {
     if (resuelta) {
       etiquetaSwitchActual = esUltimaRonda ? 'Ver resumen final' : 'Siguiente ronda';
-    } else if (ronda.opciones[switchIndice]) {
-      const op = ronda.opciones[switchIndice];
-      etiquetaSwitchActual = `${op.etiqueta}${op.pista ? ` (${op.pista})` : ''} - Tecla ${switchIndice + 1}`;
+    } else if (opcionesActivas[switchIndice]) {
+      const op = opcionesActivas[switchIndice];
+      etiquetaSwitchActual = `${op.etiqueta}${op.pista && !esOrtografia ? ` (${op.pista})` : ''} - Tecla ${switchIndice + 1}`;
     }
   }
+
+  const textoConsignaVisible = esOrtografia
+    ? 'Observá la imagen: ¿cómo se escribe esta palabra?'
+    : esCompletar
+      ? 'Completá la palabra letra por letra'
+      : ronda.objetivo.consigna;
+
+  const pasoHuecoActual = esCompletar ? ronda.pasosHuecos?.[partida.indiceHuecoActual] : null;
+  const huecosSet = esCompletar ? new Set(ronda.huecos || []) : null;
+  const completadosSet = esCompletar ? new Set(partida.huecosCompletados || []) : null;
 
   return (
     <section
@@ -360,9 +465,65 @@ export function VistaJuego({
       </div>
 
       <div className="tarjeta-consigna" role="region" aria-label="Consigna actual">
+        {(esCompletar || esOrtografia) && (
+          <div className="tarjeta-imagen-juego">
+            <IlustracionPalabra
+              imagenId={ronda.objetivo.imagenId}
+              simbolo={ronda.objetivo.simbolo}
+              descripcion={ronda.objetivo.descripcionImagen || ronda.objetivo.pista || ''}
+            />
+          </div>
+        )}
+
         <p id="consigna-texto" className="consigna-texto">
-          {ronda.objetivo.consigna}
+          {textoConsignaVisible}
         </p>
+
+        {esCompletar && Array.isArray(ronda.caracteres) && (
+          <div
+            className="palabra-huecos"
+            role="group"
+            aria-label={`Palabra a completar: ${describirHuecosParaLector(ronda, partida.huecosCompletados)}`}
+          >
+            {ronda.caracteres.map((caracter, idx) => {
+              const esHueco = huecosSet.has(idx);
+              const estaCompletado = completadosSet.has(idx);
+              const esActivo =
+                !resuelta && pasoHuecoActual && pasoHuecoActual.indiceCaracter === idx;
+
+              let claseCasilla = 'letra-casilla';
+              let contenido = caracter;
+              let etiquetaEstado = caracter;
+
+              if (esHueco && !estaCompletado) {
+                if (esActivo) {
+                  claseCasilla += ' letra-casilla--activa';
+                  contenido = '?';
+                  etiquetaEstado = 'letra faltante actual';
+                } else {
+                  claseCasilla += ' letra-casilla--pendiente';
+                  contenido = '_';
+                  etiquetaEstado = 'letra pendiente';
+                }
+              } else if (esHueco && estaCompletado) {
+                claseCasilla += ' letra-casilla--completada';
+              } else {
+                claseCasilla += ' letra-casilla--fija';
+              }
+
+              return (
+                <span
+                  key={`${idx}-${caracter}`}
+                  className={claseCasilla}
+                  aria-label={`Posición ${idx + 1}: ${etiquetaEstado}`}
+                >
+                  {contenido}
+                </span>
+              );
+            })}
+          </div>
+        )}
+
         <p
           id="pista-objetivo"
           className="pista-objetivo"
@@ -373,9 +534,13 @@ export function VistaJuego({
       </div>
 
       <div ref={gridRef} id="grid-opciones" className="grid-opciones" role="group" aria-label="Opciones para elegir">
-        {ronda.opciones.map((opcion, indice) => {
+        {opcionesActivas.map((opcion, indice) => {
           const yaDescartada = partida.opcionesDescartadas.includes(opcion.id);
-          const esCorrecta = resuelta && opcion.id === ronda.objetivo.id;
+          const esCorrecta =
+            resuelta &&
+            (esCompletar
+              ? opcion.letra === pasoHuecoActual?.letraCorrecta
+              : opcion.id === ronda.objetivo.id);
           const esFocoSwitch =
             preferencias.modoSwitch && partida.estado === 'jugando' && switchIndice === indice;
 
@@ -384,6 +549,10 @@ export function VistaJuego({
           if (esCorrecta) clases.push('opcion-btn--correcta');
           if (esFocoSwitch) clases.push('switch-foco');
 
+          const ariaTexto = esOrtografia
+            ? `${opcion.etiqueta} (${deletrearParaLector(opcion.etiqueta)})${yaDescartada ? '. Opción ya intentada' : ''} - Tecla ${indice + 1}`
+            : `${opcion.etiqueta}${opcion.pista ? ` (${opcion.pista})` : ''}${yaDescartada ? '. Opción ya intentada' : ''} - Tecla ${indice + 1}`;
+
           return (
             <button
               key={opcion.id}
@@ -391,7 +560,7 @@ export function VistaJuego({
               className={clases.join(' ')}
               data-opcion-id={opcion.id}
               disabled={resuelta}
-              aria-label={`${opcion.etiqueta}${opcion.pista ? ` (${opcion.pista})` : ''}${yaDescartada ? '. Opción ya intentada' : ''} - Tecla ${indice + 1}`}
+              aria-label={ariaTexto}
               onClick={() => manejarClickOpcion(opcion.id)}
             >
               <span className="opcion-btn__atajo" aria-hidden="true">
@@ -408,12 +577,21 @@ export function VistaJuego({
                 >
                   <span className="opcion-muestra-simbolo">{opcion.simbolo || ''}</span>
                 </span>
+              ) : esOrtografia ? (
+                <span className="opcion-muestra-ortografia" aria-hidden="true">
+                  {opcion.etiqueta}
+                </span>
               ) : (
                 <span className="opcion-muestra-texto" aria-hidden="true">
                   {opcion.simbolo || opcion.valorVisual || opcion.etiqueta}
                 </span>
               )}
-              <span className="opcion-btn__etiqueta">{opcion.etiqueta}</span>
+              {!esOrtografia && !esCompletar && (
+                <span className="opcion-btn__etiqueta">{opcion.etiqueta}</span>
+              )}
+              {esCompletar && (
+                <span className="opcion-btn__etiqueta">Letra {opcion.etiqueta}</span>
+              )}
             </button>
           );
         })}

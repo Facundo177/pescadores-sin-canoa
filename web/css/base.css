@@ -636,6 +636,71 @@ a {
   font-size: 0.95rem;
 }
 
+.tarjeta-imagen-juego {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espacio-3);
+  margin-bottom: var(--espacio-3);
+  border-radius: var(--radio);
+  background-color: var(--color-fondo);
+  border: 2px solid var(--color-borde);
+}
+
+.ilustracion-svg {
+  width: 120px;
+  height: 120px;
+}
+
+.ilustracion-simbolo {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.palabra-huecos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-1);
+  margin-top: var(--espacio-3);
+}
+
+.letra-casilla {
+  min-width: 3.1rem;
+  min-height: 3.4rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radio-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-texto);
+  font-size: 1.85rem;
+  font-weight: 800;
+  border: 3px solid var(--color-borde);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.letra-casilla--activa {
+  border-color: var(--color-foco);
+  background-color: var(--color-intento-fondo);
+  color: var(--color-primario);
+  outline: 4px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.letra-casilla--completada {
+  border-color: var(--color-exito-borde);
+  background-color: var(--color-exito-fondo);
+  color: var(--color-exito-borde);
+}
+
+.letra-casilla--pendiente {
+  border-style: dashed;
+  border-color: var(--color-primario);
+  color: var(--color-texto-secundario);
+}
+
 .grid-opciones {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -726,6 +791,15 @@ a {
   font-size: 3rem;
   font-weight: 400;
   line-height: 1;
+  color: var(--color-primario);
+}
+
+.opcion-muestra-ortografia {
+  font-family: var(--fuente-texto);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
   color: var(--color-primario);
 }
 

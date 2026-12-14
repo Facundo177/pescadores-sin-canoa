@@ -25,6 +25,8 @@ export function TablaRanking({ nivelId, onCambiarNivel, ranking, errorRanking })
             <option value="vocabulario">Vocabulario básico</option>
             <option value="letras">Letras</option>
             <option value="numeros">Números</option>
+            <option value="completar-palabra">Completar palabra</option>
+            <option value="como-se-escribe">¿Cómo se escribe?</option>
           </select>
         </div>
       </div>

@@ -108,6 +108,9 @@ export function localizarCatalogo(catalogo, idioma) {
         ...item,
         etiquetaObjetivo: traduccion.etiqueta,
         consigna: consignaLocalizada,
+        ...(Array.isArray(traduccion.erroresOrtograficos)
+          ? { erroresOrtograficos: [...traduccion.erroresOrtograficos] }
+          : {}),
         audioObjetivo: undefined,
         audioAprendizaje: undefined
       };

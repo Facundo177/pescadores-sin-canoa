@@ -44,6 +44,8 @@ html.pref-alto-contraste {
 html.pref-alto-contraste .tarjeta-nivel,
 html.pref-alto-contraste .opcion-btn,
 html.pref-alto-contraste .tarjeta-consigna,
+html.pref-alto-contraste .tarjeta-imagen-juego,
+html.pref-alto-contraste .letra-casilla,
 html.pref-alto-contraste .seccion-ranking,
 html.pref-alto-contraste .tarjeta-resumen,
 html.pref-alto-contraste .polaroid,
@@ -126,4 +128,9 @@ html.pref-modo-pictografico .opcion-muestra-texto {
 html.pref-modo-pictografico .opcion-muestra-simbolo,
 html.pref-modo-pictografico .opcion-muestra-texto {
   font-size: 2.8rem;
+}
+
+html.pref-modo-pictografico .ilustracion-svg {
+  width: 156px;
+  height: 156px;
 }

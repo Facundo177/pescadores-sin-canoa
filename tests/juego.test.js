@@ -6,6 +6,7 @@ import {
   crearPartida,
   evaluarSeleccion,
   generarOpcionesRonda,
+  obtenerOpcionesActivas,
   obtenerResumenPartida,
   obtenerRondaActual
 } from '../web/js/juego.js';
@@ -213,5 +214,123 @@ describe('Preferencias de ritmo e idioma', () => {
     expect(ingles[0].items[0].consigna).toBe('Elegí la palabra Water');
     expect(ingles[1].items[0].etiqueta).toBe('Tres');
     expect(ingles[1].items[0].consigna).toBe('Elegí el número Three');
+  });
+});
+
+describe('Nuevos modos: Completar palabra y ¿Cómo se escribe?', () => {
+  const NIVEL_COMPLETAR = {
+    id: 'completar-palabra',
+    titulo: 'Completar palabra',
+    tipoObjetivo: 'completar',
+    opcionesPorRonda: 4,
+    items: [
+      { id: 'comp-casa', etiqueta: 'Casa', consigna: 'Completá Casa', aprendizaje: 'Dato casa' }
+    ]
+  };
+
+  const NIVEL_ORTOGRAFIA = {
+    id: 'como-se-escribe',
+    titulo: '¿Cómo se escribe?',
+    tipoObjetivo: 'ortografia',
+    opcionesPorRonda: 4,
+    items: [
+      {
+        id: 'ort-vaca',
+        etiqueta: 'Vaca',
+        erroresOrtograficos: ['Baca', 'Vaka', 'Baka'],
+        consigna: '¿Cómo se escribe Vaca?',
+        aprendizaje: 'Se escribe Vaca.',
+        traducciones: {
+          en: { etiqueta: 'Cow', erroresOrtograficos: ['Kow', 'Cau', 'Cowe'] },
+          pt: { etiqueta: 'Vaca', erroresOrtograficos: ['Baca', 'Vaka', 'Vaça'] }
+        }
+      }
+    ]
+  };
+
+  it('crea rondas paso a paso en "completar" y limita huecos y opciones en modo cognitivo', () => {
+    const normal = crearPartida(NIVEL_COMPLETAR, { modoCognitivo: false }, rngFijo);
+    const rondaNormal = obtenerRondaActual(normal);
+    expect(rondaNormal.pasosHuecos).toHaveLength(2);
+    expect(obtenerOpcionesActivas(normal)).toHaveLength(4);
+
+    const cognitiva = crearPartida(NIVEL_COMPLETAR, { modoCognitivo: true }, rngFijo);
+    const rondaCog = obtenerRondaActual(cognitiva);
+    expect(rondaCog.pasosHuecos).toHaveLength(1);
+    expect(obtenerOpcionesActivas(cognitiva)).toHaveLength(3);
+  });
+
+  it('permite completar letra por letra hasta resolver la palabra completa', () => {
+    let estado = crearPartida(NIVEL_COMPLETAR, { modoCognitivo: false }, rngFijo);
+    const ronda = obtenerRondaActual(estado);
+
+    // Intento incorrecto en primer hueco
+    const paso1 = ronda.pasosHuecos[0];
+    const letraMala = paso1.opciones.find((op) => op.letra !== paso1.letraCorrecta);
+    const fallo = evaluarSeleccion(estado, letraMala.id);
+    expect(fallo.resultado.acierto).toBe(false);
+    expect(fallo.estado.errores).toBe(1);
+    expect(fallo.estado.indiceHuecoActual).toBe(0);
+    estado = fallo.estado;
+
+    // Acierto en primer hueco: avanza al segundo hueco sin cerrar la ronda
+    const letraBien1 = paso1.opciones.find((op) => op.letra === paso1.letraCorrecta);
+    const parcial = evaluarSeleccion(estado, letraBien1.id);
+    expect(parcial.resultado.acierto).toBe(true);
+    expect(parcial.resultado.rondaCompletada).toBe(false);
+    expect(parcial.estado.estado).toBe('jugando');
+    expect(parcial.estado.indiceHuecoActual).toBe(1);
+    expect(parcial.estado.opcionesDescartadas).toEqual([]);
+    estado = parcial.estado;
+
+    // Acierto en segundo (último) hueco: resuelve la ronda
+    const paso2 = ronda.pasosHuecos[1];
+    const letraBien2 = paso2.opciones.find((op) => op.letra === paso2.letraCorrecta);
+    const final = evaluarSeleccion(estado, letraBien2.id);
+    expect(final.resultado.acierto).toBe(true);
+    expect(final.resultado.rondaCompletada).toBe(true);
+    expect(final.estado.estado).toBe('ronda_resuelta');
+    expect(final.estado.aciertos).toBe(1);
+  });
+
+  it('genera opciones con palabras mal escritas en "ortografia" y evalúa aciertos y errores', () => {
+    const cognitiva = crearPartida(NIVEL_ORTOGRAFIA, { modoCognitivo: true }, rngFijo);
+    expect(obtenerRondaActual(cognitiva).opciones).toHaveLength(3);
+
+    const partida = crearPartida(NIVEL_ORTOGRAFIA, { modoCognitivo: false }, rngFijo);
+    const ronda = obtenerRondaActual(partida);
+    expect(ronda.opciones).toHaveLength(4);
+    expect(ronda.opciones.filter((o) => o.esCorrecta)).toHaveLength(1);
+    expect(ronda.opciones.filter((o) => !o.esCorrecta)).toHaveLength(3);
+
+    const incorrecta = ronda.opciones.find((o) => !o.esCorrecta);
+    const fallo = evaluarSeleccion(partida, incorrecta.id);
+    expect(fallo.resultado.acierto).toBe(false);
+    expect(fallo.resultado.mensaje).not.toContain('Vaca');
+
+    const acierto = evaluarSeleccion(fallo.estado, 'ort-vaca');
+    expect(acierto.resultado.acierto).toBe(true);
+    expect(acierto.estado.estado).toBe('ronda_resuelta');
+  });
+
+  it('localiza erroresOrtograficos y valida los dos niveles nuevos en data/niveles.json', () => {
+    const localizado = localizarCatalogo([NIVEL_ORTOGRAFIA], 'en');
+    expect(localizado[0].items[0].etiquetaObjetivo).toBe('Cow');
+    expect(localizado[0].items[0].erroresOrtograficos).toEqual(['Kow', 'Cau', 'Cowe']);
+
+    const ruta = path.resolve(process.cwd(), 'data', 'niveles.json');
+    const contenido = JSON.parse(fs.readFileSync(ruta, 'utf-8'));
+    const validacion = validarCatalogoNiveles(contenido);
+    expect(validacion.valido).toBe(true);
+
+    const ids = validacion.niveles.map((n) => n.id);
+    expect(ids).toEqual(expect.arrayContaining(['completar-palabra', 'como-se-escribe']));
+
+    const ortografia = validacion.niveles.find((n) => n.id === 'como-se-escribe');
+    for (const item of ortografia.items) {
+      expect(item.erroresOrtograficos.length).toBeGreaterThanOrEqual(3);
+      expect(item.traducciones.en.erroresOrtograficos.length).toBeGreaterThanOrEqual(3);
+      expect(item.traducciones.pt.erroresOrtograficos.length).toBeGreaterThanOrEqual(3);
+    }
   });
 });
