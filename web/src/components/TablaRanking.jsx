@@ -8,11 +8,11 @@ export function TablaRanking({ nivelId, onCambiarNivel, ranking, errorRanking })
       <div className="seccion-ranking__cabecera">
         <div>
           <h3 id="titulo-ranking">Tabla de líderes</h3>
-          <p id="origen-ranking" className="nota-pref">
-            {tieneApi
-              ? 'Conectado a Amazon API Gateway + Lambda + DynamoDB'
-              : 'Modo local (sin VITE_API_BASE_URL): puntajes guardados en este navegador'}
-          </p>
+          {tieneApi && (
+            <p id="origen-ranking" className="nota-pref">
+              Conectado a Amazon API Gateway + Lambda + DynamoDB
+            </p>
+          )}
         </div>
         <div className="control-ranking">
           <label htmlFor="select-nivel-ranking">Nivel</label>

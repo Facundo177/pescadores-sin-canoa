@@ -8,8 +8,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.resolve(__dirname, 'data');
 
 /**
- * Plugin liviano para exponer /data/niveles.json desde la raíz del proyecto
- * tanto en desarrollo (vite dev) como en compilación (vite build).
+ * Plugin liviano para exponer los catálogos de /data/ tanto en desarrollo
+ * (vite dev) como en compilación (vite build).
  */
 function servirDataCompartida() {
   return {
@@ -29,9 +29,12 @@ function servirDataCompartida() {
       const outDir = options.dir || path.resolve(__dirname, 'dist');
       const targetDir = path.join(outDir, 'data');
       fs.mkdirSync(targetDir, { recursive: true });
-      const srcFile = path.join(dataDir, 'niveles.json');
-      if (fs.existsSync(srcFile)) {
-        fs.copyFileSync(srcFile, path.join(targetDir, 'niveles.json'));
+      for (const nombreArchivo of ['niveles.json', 'palabras-imagenes.json']) {
+        const srcFile = path.join(dataDir, nombreArchivo);
+        if (!fs.existsSync(srcFile)) {
+          throw new Error(`Falta el archivo de datos requerido: ${srcFile}`);
+        }
+        fs.copyFileSync(srcFile, path.join(targetDir, nombreArchivo));
       }
 
       const assetsSrc = path.resolve(__dirname, 'web', 'assets');

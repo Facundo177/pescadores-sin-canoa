@@ -279,7 +279,7 @@ async function renderizarTablaRanking(nivelId = dom.selectNivelRanking.value) {
   const tieneApi = Boolean(obtenerApiBaseUrl());
   dom.origenRanking.textContent = tieneApi
     ? 'Conectado a Amazon API Gateway + Lambda + DynamoDB'
-    : 'Modo local (sin VITE_API_BASE_URL): puntajes guardados en este navegador';
+    : '';
 
   try {
     const { ranking } = await obtenerRanking(nivelId, { limite: 10 });

@@ -24,7 +24,7 @@ El proyecto combina un **frontend web accesible sin frameworks** (HTML, CSS con 
 
 | Servicio AWS | Rol en la arquitectura | Archivo relacionado |
 | --- | --- | --- |
-| **Amazon S3** | Almacena el sitio compilado (`dist/`: HTML, CSS, JS, `data/niveles.json`) y los audios MP3 de Polly (`assets/audio/`). | `infra/template.yaml` |
+| **Amazon S3** | Almacena el sitio compilado (`dist/`: HTML, CSS, JS, `data/niveles.json`, `data/palabras-imagenes.json`) y los audios MP3 de Polly (`assets/audio/`). | `infra/template.yaml`, `vite.config.js` |
 | **Amazon CloudFront** | Distribuye el sitio desde S3 con URL pública, caché y HTTPS mediante Origin Access Control (OAC). | `infra/template.yaml` |
 | **Amazon Polly** | Pre-genera los audios MP3 de consignas y aprendizajes para evitar latencia y costo por partida. | `scripts/generar_audios.py` |
 | **Amazon API Gateway** | Expone la HTTP API pública (`GET /puntajes`, `POST /puntajes`, `POST /palabras`). | `infra/template.yaml`, `web/js/api.js` |
