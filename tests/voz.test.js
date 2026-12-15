@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { detenerVoz, esNavegadorBrave, hablarSecuencia, soportaWebSpeech } from '../web/js/voz.js';
+import { detenerVoz, esNavegadorBrave, hablar, hablarSecuencia, soportaWebSpeech } from '../web/js/voz.js';
 
 function prepararSpeechSynthesis() {
   const cola = [];
@@ -101,5 +101,31 @@ describe('Lectura secuencial multilingüe', () => {
       expect(speechSynthesis.speak).not.toHaveBeenCalled();
       expect(speechSynthesis.cancel).not.toHaveBeenCalled();
     });
+  });
+
+  it('evita superponer una segunda voz si se cancela hablar() mientras espera el audio MP3', async () => {
+    const { cola } = prepararSpeechSynthesis();
+    let dispararErrorAudio;
+    vi.stubGlobal(
+      'Audio',
+      class AudioFalso {
+        addEventListener(evento, cb) {
+          if (evento === 'error') dispararErrorAudio = cb;
+        }
+        removeEventListener() {}
+        pause() {}
+        play() {
+          return new Promise(() => {});
+        }
+      }
+    );
+
+    const primera = hablar({ texto: 'Primera consigna', audioUrl: 'assets/audio/no-existe.mp3' });
+    detenerVoz();
+    dispararErrorAudio();
+
+    const resultado = await primera;
+    expect(resultado).toEqual({ metodo: 'silencio' });
+    expect(cola).toHaveLength(0);
   });
 });

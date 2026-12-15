@@ -7,6 +7,7 @@
 let audioActual = null;
 let cancelarSecuenciaActual = null;
 let hablandoWebSpeech = false;
+let secuenciaToken = 0;
 
 const IDIOMAS_VOZ = {
   es: 'es-AR',
@@ -43,6 +44,8 @@ export function soportaWebSpeech() {
  * Detiene cualquier audio de Polly o síntesis de voz en curso para evitar superposiciones.
  */
 export function detenerVoz() {
+  secuenciaToken += 1;
+
   if (cancelarSecuenciaActual) {
     const cancelar = cancelarSecuenciaActual;
     cancelarSecuenciaActual = null;
@@ -138,9 +141,12 @@ function crearUtterance(texto, idioma = 'es') {
     const voces = typeof window.speechSynthesis.getVoices === 'function'
       ? window.speechSynthesis.getVoices()
       : [];
+    const vocesIdioma = voces.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefijo));
     const vozIdioma =
-      voces.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase())) ||
-      voces.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefijo));
+      vocesIdioma.find((v) => v.default && v.lang.toLowerCase().startsWith(lang.toLowerCase())) ||
+      vocesIdioma.find((v) => v.default) ||
+      vocesIdioma.find((v) => v.lang.toLowerCase().startsWith(lang.toLowerCase())) ||
+      vocesIdioma[0];
     if (vozIdioma) {
       utterance.voice = vozIdioma;
     }
@@ -248,6 +254,7 @@ export function hablarSecuencia({ segmentos, habilitado = true }) {
  */
 export async function hablar({ texto, audioUrl, habilitado = true, idioma = 'es' }) {
   detenerVoz();
+  const tokenActual = secuenciaToken;
 
   if (!habilitado) {
     return { metodo: 'silencio' };
@@ -255,9 +262,16 @@ export async function hablar({ texto, audioUrl, habilitado = true, idioma = 'es'
 
   if (audioUrl) {
     const reprodujoPolly = await reproducirAudioArchivo(audioUrl);
+    if (tokenActual !== secuenciaToken) {
+      return { metodo: 'silencio' };
+    }
     if (reprodujoPolly) {
       return { metodo: 'polly' };
     }
+  }
+
+  if (tokenActual !== secuenciaToken) {
+    return { metodo: 'silencio' };
   }
 
   if (hablarConWebSpeech(texto, idioma)) {
