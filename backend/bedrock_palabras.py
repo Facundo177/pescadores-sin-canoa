@@ -110,7 +110,7 @@ PALABRAS_RESPALDO_POR_IDIOMA = {
         {
             "id": "arvore",
             "etiqueta": "Árvore",
-            "etiqueta_espanol": "Árvore",
+            "etiqueta_espanol": "Árbol",
             "consigna": "Escolha a palavra Árvore",
             "valorVisual": "Árvore",
             "simbolo": "🌳",

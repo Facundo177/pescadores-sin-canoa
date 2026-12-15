@@ -11,7 +11,13 @@ import {
   obtenerResumenPartida,
   obtenerRondaActual
 } from '../web/js/juego.js';
-import { cargarCatalogoImagenes, expandirCatalogoComun, localizarCatalogo, validarCatalogoNiveles } from '../web/js/niveles.js';
+import {
+  cargarCatalogoImagenes,
+  combinarItemsSinDuplicados,
+  expandirCatalogoComun,
+  localizarCatalogo,
+  validarCatalogoNiveles
+} from '../web/js/niveles.js';
 import { normalizarPreferencias } from '../web/js/accesibilidad.js';
 import { obtenerRespaldoVisual } from '../web/src/components/IlustracionPalabra.jsx';
 
@@ -163,6 +169,18 @@ describe('Contrato de datos (data/niveles.json)', () => {
 
     expect(vocabulario.items).toHaveLength(27);
     expect(ortografia.items).toHaveLength(27);
+
+    const combinados = combinarItemsSinDuplicados(vocabulario.items, [
+      { id: 'bedrock-arbol', etiqueta: 'ARBOL' },
+      { id: 'bedrock-nube', etiqueta: 'Nube' },
+      { id: 'bedrock-nube-duplicada', etiqueta: 'nube' },
+      { id: 'bedrock-barco', etiqueta: 'Barco', simbolo: '⛵' }
+    ]);
+    expect(combinados).toHaveLength(28);
+    expect(combinados.slice(0, 27)).toEqual(vocabulario.items);
+    expect(combinados[27].imagenId).toBeUndefined();
+    expect(obtenerOpcionesCantidadRondas(combinados.length)).toEqual([6, 9, 12]);
+
     expect(completar.items.every((item) => {
       const largo = Array.from(item.etiqueta).length;
       return largo >= 3 && largo <= 6;

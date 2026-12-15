@@ -165,6 +165,15 @@ class TestBackendAWS(unittest.TestCase):
         self.assertEqual(body_ingles["idioma"], "en")
         self.assertEqual(body_ingles["items"][0]["etiqueta"], "Tree")
 
+        portugues = generar_palabras(
+            {"body": json.dumps({"cantidad": 4, "idioma": "pt"})},
+            bedrock_client=BedrockFalsoError(),
+        )
+        body_portugues = json.loads(portugues["body"])
+        self.assertEqual(body_portugues["idioma"], "pt")
+        self.assertEqual(body_portugues["items"][0]["etiqueta"], "Árvore")
+        self.assertEqual(body_portugues["items"][0]["etiqueta_espanol"], "Árbol")
+
     def test_bedrock_usa_respaldo_si_faltan_traducciones_espanolas(self):
         respuesta = generar_palabras(
             {"body": json.dumps({"cantidad": 4, "idioma": "en"})},

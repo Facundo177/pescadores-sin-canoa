@@ -140,6 +140,48 @@ export function localizarCatalogo(catalogo, idioma) {
   });
 }
 
+function normalizarClaveItem(valor) {
+  return String(valor || '')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+export function combinarItemsSinDuplicados(itemsExistentes, itemsNuevos) {
+  const idsExistentes = new Set();
+  const etiquetasExistentes = new Set();
+  const nuevos = [];
+
+  const obtenerEtiquetas = (item) =>
+    [item.etiqueta, item.etiquetaObjetivo, item.etiqueta_espanol]
+      .map(normalizarClaveItem)
+      .filter(Boolean);
+
+  for (const item of itemsExistentes) {
+    const id = normalizarClaveItem(item.id);
+    if (id) idsExistentes.add(id);
+    obtenerEtiquetas(item).forEach((etiqueta) => etiquetasExistentes.add(etiqueta));
+  }
+
+  for (const item of itemsNuevos) {
+    const id = normalizarClaveItem(item.id);
+    const etiquetas = obtenerEtiquetas(item);
+    if (
+      (id && idsExistentes.has(id)) ||
+      etiquetas.some((etiqueta) => etiquetasExistentes.has(etiqueta))
+    ) {
+      continue;
+    }
+
+    if (id) idsExistentes.add(id);
+    etiquetas.forEach((etiqueta) => etiquetasExistentes.add(etiqueta));
+    nuevos.push(item);
+  }
+
+  return [...itemsExistentes, ...nuevos];
+}
+
 /**
  * Expande las referencias de palabras comunes a los items que consume cada nivel.
  * @param {Array<object>} niveles

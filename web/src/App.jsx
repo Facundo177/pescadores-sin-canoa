@@ -5,7 +5,12 @@ import {
   evaluarSeleccion,
   obtenerResumenPartida
 } from '../js/juego.js';
-import { cargarCatalogoImagenes, cargarNiveles, localizarCatalogo } from '../js/niveles.js';
+import {
+  cargarCatalogoImagenes,
+  cargarNiveles,
+  combinarItemsSinDuplicados,
+  localizarCatalogo
+} from '../js/niveles.js';
 import {
   aplicarPreferenciasDOM,
   cargarPreferencias,
@@ -224,7 +229,11 @@ export default function App() {
                   imagenId: undefined
                 }));
           setCatalogo((prev) =>
-            prev.map((n) => (n.id === nivelId ? { ...n, items: itemsLocalizados } : n))
+            prev.map((n) =>
+              n.id === nivelId
+                ? { ...n, items: combinarItemsSinDuplicados(n.items, itemsLocalizados) }
+                : n
+            )
           );
           anunciar(`Se cargaron ${resultado.items.length} palabras nuevas (${resultado.origen}).`);
         } else {
