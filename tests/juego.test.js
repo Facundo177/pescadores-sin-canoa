@@ -327,7 +327,7 @@ describe('Preferencias de ritmo e idioma', () => {
         pista: 'Círculo rojo',
         aprendizaje: 'El rojo es un color primario.',
         traducciones: {
-          en: { etiqueta: 'Red' }
+          en: { etiqueta: 'Red', consigna: 'Choose the color Red' }
         }
       }]
     }];
@@ -340,16 +340,19 @@ describe('Preferencias de ritmo e idioma', () => {
     expect(localizado[0].items[0].aprendizaje).toBe('El rojo es un color primario.');
   });
 
-  it('conserva opciones en español en vocabulario y números al practicar otro idioma', () => {
+  it('mantiene consignas en español y localiza los objetivos de vocabulario y números', () => {
     const catalogo = [
       {
         id: 'vocabulario',
         titulo: 'Vocabulario',
         items: [{
           id: 'agua',
-          etiqueta: 'Agua',
+          etiqueta: 'agua',
           consigna: 'Elegí la palabra Agua',
-          traducciones: { en: { etiqueta: 'Water' }, pt: { etiqueta: 'Água' } }
+          traducciones: {
+            en: { etiqueta: 'water', consigna: 'Choose the word water' },
+            pt: { etiqueta: 'água', consigna: 'Escolha a palavra água' }
+          }
         }]
       },
       {
@@ -359,17 +362,45 @@ describe('Preferencias de ritmo e idioma', () => {
           id: 'num-3',
           etiqueta: 'Tres',
           consigna: 'Elegí el número Tres',
-          traducciones: { en: { etiqueta: 'Three' }, pt: { etiqueta: 'Três' } }
+          traducciones: {
+            en: { etiqueta: 'Three', consigna: 'Choose the number Three' },
+            pt: { etiqueta: 'Três', consigna: 'Escolha o número Três' }
+          }
         }]
       }
     ];
 
     const ingles = localizarCatalogo(catalogo, 'en');
-    expect(ingles[0].items[0].etiqueta).toBe('Agua');
-    expect(ingles[0].items[0].etiquetaObjetivo).toBe('Water');
-    expect(ingles[0].items[0].consigna).toBe('Elegí la palabra Water');
+    expect(ingles[0].items[0].etiqueta).toBe('agua');
+    expect(ingles[0].items[0].etiquetaObjetivo).toBe('water');
+    expect(ingles[0].items[0].consigna).toBe('Elegí la palabra water');
     expect(ingles[1].items[0].etiqueta).toBe('Tres');
     expect(ingles[1].items[0].consigna).toBe('Elegí el número Three');
+
+    const portugues = localizarCatalogo(catalogo, 'pt');
+    expect(portugues[0].items[0].consigna).toBe('Elegí la palabra água');
+    expect(portugues[1].items[0].consigna).toBe('Elegí el número Três');
+  });
+
+  it('conserva las consignas españolas para los seis juegos del catálogo', () => {
+    const niveles = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'data', 'niveles.json'), 'utf-8')
+    ).niveles;
+    const palabras = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'data', 'palabras-imagenes.json'), 'utf-8')
+    );
+    const catalogo = localizarCatalogo(expandirCatalogoComun(niveles, palabras), 'en');
+    const obtenerConsigna = (nivelId, predicado) =>
+      catalogo.find((nivel) => nivel.id === nivelId).items.find(predicado).consigna;
+
+    expect(obtenerConsigna('colores', (item) => item.id === 'rojo')).toBe('Elegí el color Red');
+    expect(obtenerConsigna('vocabulario', (item) => item.id === 'agua')).toBe('Elegí la palabra water');
+    expect(obtenerConsigna('letras', (item) => item.id === 'letra-a')).toBe('Elegí la letra A');
+    expect(obtenerConsigna('numeros', (item) => item.etiqueta === 'Uno')).toBe('Elegí el número One');
+    expect(obtenerConsigna('completar-palabra', (item) => item.id === 'comp-casa'))
+      .toBe('Completá la palabra house');
+    expect(obtenerConsigna('como-se-escribe', (item) => item.id === 'ort-vaca'))
+      .toBe('¿Cómo se escribe cow?');
   });
 });
 
