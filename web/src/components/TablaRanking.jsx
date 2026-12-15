@@ -9,26 +9,78 @@ function formatearTiempo(seg) {
   return m > 0 ? `${m}m ${r}s` : `${r}s`;
 }
 
+function etiquetaRitmo(ritmoSeg) {
+  if (!ritmoSeg) return '';
+  if (ritmoSeg <= 10) return 'Rápido (10 s)';
+  if (ritmoSeg <= 20) return 'Normal (20 s)';
+  return 'Relajado (30 s)';
+}
+
+function ordenarFilas(filas, orden) {
+  return [...filas].sort((a, b) => {
+    if (orden === 'tiempo') {
+      const ta = a.duracionSeg ?? Infinity;
+      const tb = b.duracionSeg ?? Infinity;
+      if (ta !== tb) return ta - tb;
+      return b.puntaje - a.puntaje;
+    }
+    if (b.puntaje !== a.puntaje) return b.puntaje - a.puntaje;
+    const ta = a.duracionSeg ?? Infinity;
+    const tb = b.duracionSeg ?? Infinity;
+    return ta - tb;
+  });
+}
+
+function SubTabla({ filas, orden, conTemporizador }) {
+  const ordenadas = useMemo(() => ordenarFilas(filas, orden), [filas, orden]);
+  if (!ordenadas.length) return null;
+  return (
+    <div className="tabla-contenedor">
+      <h4 style={{ margin: '0 0 8px', fontSize: '1rem', fontWeight: 700 }}>
+        {conTemporizador ? '⏱ Con temporizador' : '🌊 Sin temporizador'}
+      </h4>
+      <table className="tabla-ranking">
+        <caption className="sr-only">
+          {conTemporizador ? 'Puntajes con temporizador' : 'Puntajes sin temporizador'}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Apodo</th>
+            <th scope="col">Puntaje</th>
+            <th scope="col">Tiempo</th>
+            {conTemporizador && <th scope="col">Ritmo</th>}
+            <th scope="col">Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ordenadas.map((fila, indice) => (
+            <tr key={`${fila.apodo}-${fila.fecha}-${indice}`}>
+              <td>{indice + 1}</td>
+              <td>{String(fila.apodo || '')}</td>
+              <td>{`${fila.puntaje}/${fila.totalRondas || '-'}`}</td>
+              <td>{formatearTiempo(fila.duracionSeg)}</td>
+              {conTemporizador && <td>{etiquetaRitmo(fila.ritmoSeg)}</td>}
+              <td>{fila.fecha ? new Date(fila.fecha).toLocaleDateString('es-AR') : '-'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function TablaRanking({ nivelId, onCambiarNivel, ranking, errorRanking }) {
   const tieneApi = Boolean(obtenerApiBaseUrl());
   const [orden, setOrden] = useState('puntaje');
 
-  const filaOrdenadas = useMemo(() => {
-    if (!Array.isArray(ranking)) return [];
-    return [...ranking].sort((a, b) => {
-      if (orden === 'tiempo') {
-        const ta = a.duracionSeg ?? Infinity;
-        const tb = b.duracionSeg ?? Infinity;
-        if (ta !== tb) return ta - tb;
-        return b.puntaje - a.puntaje;
-      }
-      // puntaje: más aciertos primero, desempate por tiempo
-      if (b.puntaje !== a.puntaje) return b.puntaje - a.puntaje;
-      const ta = a.duracionSeg ?? Infinity;
-      const tb = b.duracionSeg ?? Infinity;
-      return ta - tb;
-    });
-  }, [ranking, orden]);
+  const { conTimer, sinTimer } = useMemo(() => {
+    if (!Array.isArray(ranking)) return { conTimer: [], sinTimer: [] };
+    return {
+      conTimer: ranking.filter((f) => f.conTemporizador),
+      sinTimer: ranking.filter((f) => !f.conTemporizador),
+    };
+  }, [ranking]);
 
   return (
     <section id="seccion-ranking" className="seccion-ranking" aria-labelledby="titulo-ranking">
@@ -64,48 +116,27 @@ export function TablaRanking({ nivelId, onCambiarNivel, ranking, errorRanking })
               value={orden}
               onChange={(e) => setOrden(e.target.value)}
             >
-              <option value="puntaje">Puntaje</option>
+              <option value="puntaje">Puntaje (primer intento)</option>
               <option value="tiempo">Menor tiempo</option>
             </select>
           </div>
         </div>
       </div>
 
-      <div className="tabla-contenedor">
-        <table className="tabla-ranking">
-          <caption className="sr-only">Mejores puntajes por nivel</caption>
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Apodo</th>
-              <th scope="col">Puntaje</th>
-              <th scope="col">Tiempo</th>
-              <th scope="col">Fecha</th>
-            </tr>
-          </thead>
-          <tbody id="cuerpo-tabla-ranking">
-            {errorRanking ? (
-              <tr>
-                <td colSpan={5}>No se pudo cargar la tabla de líderes: {errorRanking}</td>
-              </tr>
-            ) : !filaOrdenadas.length ? (
-              <tr>
-                <td colSpan={5}>Todavía no hay puntajes registrados en este nivel.</td>
-              </tr>
-            ) : (
-              filaOrdenadas.map((fila, indice) => (
-                <tr key={`${fila.apodo}-${fila.fecha}-${indice}`}>
-                  <td>{indice + 1}</td>
-                  <td>{String(fila.apodo || '')}</td>
-                  <td>{`${fila.puntaje}/${fila.totalRondas || '-'}`}</td>
-                  <td>{formatearTiempo(fila.duracionSeg)}</td>
-                  <td>{fila.fecha ? new Date(fila.fecha).toLocaleDateString('es-AR') : '-'}</td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+      {errorRanking ? (
+        <div className="tabla-contenedor">
+          <p>No se pudo cargar la tabla de líderes: {errorRanking}</p>
+        </div>
+      ) : !ranking?.length ? (
+        <div className="tabla-contenedor">
+          <p>Todavía no hay puntajes registrados en este nivel.</p>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <SubTabla filas={sinTimer} orden={orden} conTemporizador={false} />
+          <SubTabla filas={conTimer} orden={orden} conTemporizador={true} />
+        </div>
+      )}
     </section>
   );
 }

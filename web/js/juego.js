@@ -276,7 +276,10 @@ export function crearPartida(nivel, config = {}, rng = Math.random) {
     itemsAprendidos: [],
     estado: 'jugando',
     ultimoResultado: null,
-    iniciadoEn: Date.now()
+    iniciadoEn: Date.now(),
+    tiempoInicioRonda: Date.now(),
+    tiempoRondas: [],
+    aciertosEnPrimerIntento: 0
   };
 }
 
@@ -465,6 +468,9 @@ export function evaluarSeleccion(estado, opcionId) {
       ? estado.itemsAprendidos
       : [...estado.itemsAprendidos, ronda.objetivo.id];
 
+    const tiempoRonda = Math.round((Date.now() - (estado.tiempoInicioRonda ?? Date.now())) / 1000);
+    const esPrimerIntento = estado.intentosRondaActual === 0;
+
     const resultado = {
       valido: true,
       acierto: true,
@@ -479,7 +485,9 @@ export function evaluarSeleccion(estado, opcionId) {
       estado: {
         ...estado,
         aciertos: estado.aciertos + 1,
+        aciertosEnPrimerIntento: estado.aciertosEnPrimerIntento + (esPrimerIntento ? 1 : 0),
         intentosRondaActual: estado.intentosRondaActual + 1,
+        tiempoRondas: [...(estado.tiempoRondas || []), tiempoRonda],
         itemsAprendidos: aprendidosActualizados,
         estado: 'ronda_resuelta',
         ultimoResultado: resultado
@@ -550,6 +558,7 @@ export function avanzarRonda(estado) {
     huecosCompletados: [],
     intentosRondaActual: 0,
     opcionesDescartadas: [],
+    tiempoInicioRonda: Date.now(),
     estado: 'jugando',
     ultimoResultado: null
   };
@@ -564,13 +573,16 @@ export function obtenerResumenPartida(estado) {
   const duracionSeg = estado.iniciadoEn
     ? Math.round((Date.now() - estado.iniciadoEn) / 1000)
     : null;
+  const tiempoRondas = estado.tiempoRondas || [];
+  const duracionSumaSeg = tiempoRondas.length ? tiempoRondas.reduce((a, b) => a + b, 0) : duracionSeg;
   return {
     nivelId: estado.nivelId,
     nivelTitulo: estado.nivelTitulo,
-    aciertos: estado.aciertos,
+    aciertos: estado.aciertosEnPrimerIntento ?? estado.aciertos,
+    aciertosTotal: estado.aciertos,
     errores: estado.errores,
     totalRondas: estado.rondas.length,
     itemsAprendidos: [...estado.itemsAprendidos],
-    duracionSeg
+    duracionSeg: duracionSumaSeg
   };
 }

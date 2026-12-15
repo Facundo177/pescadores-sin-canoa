@@ -47,7 +47,11 @@ export function VistaResumen({
         nivelId: resumen.nivelId,
         puntaje: resumen.aciertos,
         totalRondas: resumen.totalRondas,
-        duracionSeg: resumen.duracionSeg ?? null
+        duracionSeg: resumen.duracionSeg ?? null,
+        conTemporizador: preferencias.temporizadorActivo && !preferencias.modoCognitivo,
+        ritmoSeg: (preferencias.temporizadorActivo && !preferencias.modoCognitivo)
+          ? (preferencias.duracionTemporizadorSeg ?? null)
+          : null
       });
 
       setGuardadoOk(true);

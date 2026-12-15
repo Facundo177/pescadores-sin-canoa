@@ -7,6 +7,8 @@
  * para que la demo siga siendo completamente jugable sin despliegue previo.
  */
 
+import { apodoEsInapropiado } from './apodos.js';
+
 const RANKING_LOCAL_KEY = 'reflejos_accesibles_ranking_local_v1';
 
 /**
@@ -61,6 +63,9 @@ export async function guardarPuntajeRanking(datos, deps = {}) {
   if (!apodoLimpio) {
     throw new Error('Escribí un apodo para guardar tu puntaje.');
   }
+  if (apodoEsInapropiado(apodoLimpio)) {
+    throw new Error('Ese apodo no está permitido. Elegí otro nombre.');
+  }
 
   const payload = {
     apodo: apodoLimpio,
@@ -68,6 +73,8 @@ export async function guardarPuntajeRanking(datos, deps = {}) {
     totalRondas: Number(datos.totalRondas) || 0,
     nivelId: String(datos.nivelId || 'colores'),
     duracionSeg: datos.duracionSeg != null ? Number(datos.duracionSeg) : null,
+    conTemporizador: Boolean(datos.conTemporizador),
+    ritmoSeg: datos.ritmoSeg != null ? Number(datos.ritmoSeg) : null,
     fecha: new Date().toISOString()
   };
 
