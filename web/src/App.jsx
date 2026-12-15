@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   avanzarRonda,
   crearPartida,
@@ -47,6 +47,7 @@ export default function App() {
   const [errorRanking, setErrorRanking] = useState('');
   const [panelAbierto, setPanelAbierto] = useState(false);
   const [seccionPendiente, setSeccionPendiente] = useState(null);
+  const secuenciaGeneracion = useRef(0);
 
   const anunciar = useCallback((mensaje) => {
     setMensajeLive('');
@@ -210,15 +211,18 @@ export default function App() {
           idioma: preferencias.idiomaContenido
         });
         if (resultado.items && resultado.items.length > 0) {
+          const loteGeneracion = ++secuenciaGeneracion.current;
           const itemsLocalizados =
             preferencias.idiomaContenido === 'es'
               ? resultado.items.map((item) => ({
                   ...item,
+                  loteGeneracion,
                   imagen: null,
                   imagenId: undefined
                 }))
               : resultado.items.map((item) => ({
                   ...item,
+                  loteGeneracion,
                   etiqueta: item.etiqueta_espanol || item.etiqueta,
                   etiquetaObjetivo: item.etiqueta,
                   consigna: `Elegí la palabra ${item.etiqueta}`,

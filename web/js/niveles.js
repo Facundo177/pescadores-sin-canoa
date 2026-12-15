@@ -179,7 +179,7 @@ export function combinarItemsSinDuplicados(itemsExistentes, itemsNuevos) {
     nuevos.push(item);
   }
 
-  return [...itemsExistentes, ...nuevos];
+  return [...nuevos, ...itemsExistentes];
 }
 
 /**

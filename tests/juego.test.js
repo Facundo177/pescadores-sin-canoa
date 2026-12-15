@@ -92,6 +92,35 @@ describe('Lógica del juego (juego.js)', () => {
     expect(partidaPequena.rondas).toHaveLength(NIVEL_DEMO.items.length);
   });
 
+  it('prioriza el lote más reciente y completa con palabras anteriores', () => {
+    const loteAnterior = Array.from({ length: 4 }, (_, indice) => ({
+      id: `anterior-${indice}`,
+      etiqueta: `Anterior ${indice}`,
+      consigna: `Elegí Anterior ${indice}`,
+      aprendizaje: 'Dato anterior',
+      loteGeneracion: 1
+    }));
+    const loteReciente = Array.from({ length: 4 }, (_, indice) => ({
+      id: `reciente-${indice}`,
+      etiqueta: `Reciente ${indice}`,
+      consigna: `Elegí Reciente ${indice}`,
+      aprendizaje: 'Dato reciente',
+      loteGeneracion: 2
+    }));
+    const nivel = {
+      ...NIVEL_DEMO,
+      items: [...loteReciente, ...loteAnterior, ...NIVEL_DEMO.items]
+    };
+
+    const partida = crearPartida(nivel, { cantidadRondas: 6 }, rngFijo);
+    const ids = partida.rondas.map((ronda) => ronda.objetivo.id);
+
+    expect(ids).toHaveLength(6);
+    expect(ids).toEqual(expect.arrayContaining(loteReciente.map((item) => item.id)));
+    expect(ids.filter((id) => id.startsWith('anterior-'))).toHaveLength(2);
+    expect(ids.some((id) => NIVEL_DEMO.items.some((item) => item.id === id))).toBe(false);
+  });
+
   it('registra un acierto, devuelve el aprendizaje y cambia a ronda_resuelta', () => {
     const partida = crearPartida(NIVEL_DEMO, {}, rngFijo);
     const ronda = obtenerRondaActual(partida);
@@ -177,8 +206,9 @@ describe('Contrato de datos (data/niveles.json)', () => {
       { id: 'bedrock-barco', etiqueta: 'Barco', simbolo: '⛵' }
     ]);
     expect(combinados).toHaveLength(28);
-    expect(combinados.slice(0, 27)).toEqual(vocabulario.items);
-    expect(combinados[27].imagenId).toBeUndefined();
+    expect(combinados[0].id).toBe('bedrock-barco');
+    expect(combinados.slice(1)).toEqual(vocabulario.items);
+    expect(combinados[0].imagenId).toBeUndefined();
     expect(obtenerOpcionesCantidadRondas(combinados.length)).toEqual([6, 9, 12]);
 
     expect(completar.items.every((item) => {

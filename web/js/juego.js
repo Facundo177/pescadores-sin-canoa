@@ -206,7 +206,29 @@ export function crearPartida(nivel, config = {}, rng = Math.random) {
     opcionesRondas.includes(solicitadas)
       ? solicitadas
       : (opcionesRondas[opcionesRondas.length - 1] ?? nivel.items.length);
-  const objetivosOrdenados = mezclarLista(nivel.items, rng).slice(0, cantidadRondas);
+  const tieneLotesGenerados = nivel.items.some((item) => Number.isInteger(item.loteGeneracion));
+  let objetivosOrdenados;
+
+  if (!tieneLotesGenerados) {
+    objetivosOrdenados = mezclarLista(nivel.items, rng).slice(0, cantidadRondas);
+  } else {
+    const itemsPorLote = new Map();
+    for (const item of nivel.items) {
+      const lote = Number.isInteger(item.loteGeneracion) ? item.loteGeneracion : 0;
+      const itemsDelLote = itemsPorLote.get(lote) || [];
+      itemsDelLote.push(item);
+      itemsPorLote.set(lote, itemsDelLote);
+    }
+
+    const seleccionados = [];
+    const lotesOrdenados = [...itemsPorLote.entries()].sort(([loteA], [loteB]) => loteB - loteA);
+    for (const [, itemsDelLote] of lotesOrdenados) {
+      const restantes = cantidadRondas - seleccionados.length;
+      if (restantes <= 0) break;
+      seleccionados.push(...mezclarLista(itemsDelLote, rng).slice(0, restantes));
+    }
+    objetivosOrdenados = mezclarLista(seleccionados, rng);
+  }
   const rondas = objetivosOrdenados.map((objetivo, indice) => {
     if (nivel.tipoObjetivo === 'completar') {
       const estructura = generarPasosCompletarPalabra(
