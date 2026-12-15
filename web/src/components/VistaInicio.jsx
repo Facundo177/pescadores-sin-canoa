@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { TablaRanking } from './TablaRanking.jsx';
 import { Landing } from './landing/Landing.jsx';
 import { obtenerOpcionesCantidadRondas } from '../../js/juego.js';
+import { obtenerCantidadRondasNivel } from '../../js/accesibilidad.js';
 
 export function VistaInicio({
   catalogo,
@@ -127,12 +128,19 @@ export function VistaInicio({
                     <label htmlFor={`rondas-${nivel.id}`}>Rondas por partida</label>
                     <select
                       id={`rondas-${nivel.id}`}
-                      value={obtenerOpcionesCantidadRondas(nivel.items.length).includes(preferencias.cantidadRondas)
-                        ? preferencias.cantidadRondas
+                      value={obtenerOpcionesCantidadRondas(nivel.items.length).includes(
+                        obtenerCantidadRondasNivel(preferencias, nivel.id)
+                      )
+                        ? obtenerCantidadRondasNivel(preferencias, nivel.id)
                         : obtenerOpcionesCantidadRondas(nivel.items.length).at(-1)}
-                      onChange={(event) => onCambiarPreferencias({
-                        cantidadRondas: Number(event.target.value)
-                      })}
+                      onChange={(event) =>
+                        onCambiarPreferencias({
+                          rondasPorNivel: {
+                            ...preferencias.rondasPorNivel,
+                            [nivel.id]: Number(event.target.value)
+                          }
+                        })
+                      }
                     >
                       {obtenerOpcionesCantidadRondas(nivel.items.length).map((cantidad) => (
                         <option key={cantidad} value={cantidad}>
