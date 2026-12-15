@@ -430,6 +430,42 @@ describe('Nuevos modos: Completar palabra y ¿Cómo se escribe?', () => {
     expect(final.resultado.rondaCompletada).toBe(true);
     expect(final.estado.estado).toBe('ronda_resuelta');
     expect(final.estado.aciertos).toBe(1);
+    expect(final.estado.aciertosEnPrimerIntento).toBe(0);
+  });
+
+  it('suma puntos en obtenerResumenPartida al resolver "completar palabra" sin errores', () => {
+    const nivelDos = {
+      ...NIVEL_COMPLETAR,
+      items: [
+        { id: 'comp-casa', etiqueta: 'Casa', consigna: 'Completá Casa', aprendizaje: 'Dato casa' },
+        { id: 'comp-gato', etiqueta: 'Gato', consigna: 'Completá Gato', aprendizaje: 'Dato gato' }
+      ]
+    };
+    let estado = crearPartida(nivelDos, { modoCognitivo: false }, rngFijo);
+
+    // Ronda 1: sin errores en ambos huecos -> suma 1 punto
+    const r1 = obtenerRondaActual(estado);
+    for (const paso of r1.pasosHuecos) {
+      const ok = paso.opciones.find((op) => op.letra === paso.letraCorrecta);
+      estado = evaluarSeleccion(estado, ok.id).estado;
+    }
+    estado = avanzarRonda(estado);
+
+    // Ronda 2: 1 error antes de completar -> suma aciertosTotal pero no aciertosEnPrimerIntento
+    const r2 = obtenerRondaActual(estado);
+    const err = r2.pasosHuecos[0].opciones.find((op) => op.letra !== r2.pasosHuecos[0].letraCorrecta);
+    estado = evaluarSeleccion(estado, err.id).estado;
+    for (const paso of r2.pasosHuecos) {
+      const ok = paso.opciones.find((op) => op.letra === paso.letraCorrecta);
+      estado = evaluarSeleccion(estado, ok.id).estado;
+    }
+    estado = avanzarRonda(estado);
+
+    const resumen = obtenerResumenPartida(estado);
+    expect(resumen.aciertos).toBe(1);
+    expect(resumen.aciertosTotal).toBe(2);
+    expect(resumen.errores).toBe(1);
+    expect(resumen.totalRondas).toBe(2);
   });
 
   it('genera opciones con palabras mal escritas en "ortografia" y evalúa aciertos y errores', () => {

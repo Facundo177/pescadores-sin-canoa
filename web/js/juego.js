@@ -393,6 +393,9 @@ function evaluarSeleccionCompletar(estado, ronda, opcionId) {
     ? estado.itemsAprendidos
     : [...estado.itemsAprendidos, ronda.objetivo.id];
 
+  const tiempoRonda = Math.round((Date.now() - (estado.tiempoInicioRonda ?? Date.now())) / 1000);
+  const esPrimerIntento = estado.intentosRondaActual === ronda.pasosHuecos.length - 1;
+
   const resultado = {
     valido: true,
     acierto: true,
@@ -408,7 +411,9 @@ function evaluarSeleccionCompletar(estado, ronda, opcionId) {
       ...estado,
       huecosCompletados: huecosActualizados,
       aciertos: estado.aciertos + 1,
+      aciertosEnPrimerIntento: estado.aciertosEnPrimerIntento + (esPrimerIntento ? 1 : 0),
       intentosRondaActual: estado.intentosRondaActual + 1,
+      tiempoRondas: [...(estado.tiempoRondas || []), tiempoRonda],
       itemsAprendidos: aprendidosActualizados,
       estado: 'ronda_resuelta',
       ultimoResultado: resultado
