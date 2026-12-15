@@ -5,6 +5,19 @@
 const CAMPOS_NIVEL_OBLIGATORIOS = ['id', 'titulo', 'tipoObjetivo', 'items'];
 const CAMPOS_ITEM_OBLIGATORIOS = ['id', 'etiqueta', 'consigna', 'aprendizaje'];
 
+function crearConsignaLocalizada(item, etiquetaTraducida) {
+  if (typeof item.consigna !== 'string' || typeof item.etiqueta !== 'string') {
+    return item.consigna;
+  }
+
+  const etiquetaEscapada = item.etiqueta.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const consignaPlantilla = item.consigna.replace(
+    new RegExp(`(^|[^\\p{L}\\p{N}_])${etiquetaEscapada}(?=$|[^\\p{L}\\p{N}_])`, 'iu'),
+    '$1{palabra}'
+  );
+  return consignaPlantilla.replace('{palabra}', etiquetaTraducida);
+}
+
 /**
  * Valida la estructura de un nivel individual.
  * @param {unknown} nivel
@@ -107,17 +120,10 @@ export function localizarCatalogo(catalogo, idioma) {
         const traduccion = item.traducciones && item.traducciones[idioma];
         if (!traduccion) return { ...item };
 
-        const consignaLocalizada =
-          typeof traduccion.consigna === 'string'
-            ? traduccion.consigna
-            : typeof item.consigna === 'string'
-              ? item.consigna.replace(item.etiqueta, traduccion.etiqueta)
-              : item.consigna;
-
         return {
           ...item,
           etiquetaObjetivo: traduccion.etiqueta,
-          consigna: consignaLocalizada,
+          consigna: crearConsignaLocalizada(item, traduccion.etiqueta),
           ...(Array.isArray(traduccion.erroresOrtograficos)
             ? { erroresOrtograficos: [...traduccion.erroresOrtograficos] }
             : {}),
