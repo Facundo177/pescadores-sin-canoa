@@ -20,6 +20,7 @@ export const PREFERENCIAS_POR_DEFECTO = {
   temporizadorActivo: false,
   duracionTemporizadorSeg: 0,
   cantidadRondas: 6,
+  rondasPorNivel: {},
   idiomaContenido: 'es'
 };
 
@@ -60,12 +61,30 @@ export function normalizarPreferencias(raw = {}) {
     ? Number(combinadas.cantidadRondas)
     : 6;
 
+  const rondasPorNivel =
+    combinadas.rondasPorNivel && typeof combinadas.rondasPorNivel === 'object'
+      ? combinadas.rondasPorNivel
+      : {};
+  combinadas.rondasPorNivel = Object.fromEntries(
+    Object.entries(rondasPorNivel)
+      .filter(([nivelId, cantidad]) =>
+        nivelId.length > 0 && [6, 9, 12].includes(Number(cantidad))
+      )
+      .map(([nivelId, cantidad]) => [nivelId, Number(cantidad)])
+  );
+
   // Regla de accesibilidad cognitiva: nunca forzar temporizador activo.
   if (combinadas.modoCognitivo) {
     combinadas.temporizadorActivo = false;
   }
 
   return combinadas;
+}
+
+export function obtenerCantidadRondasNivel(preferencias, nivelId) {
+  const cantidadPorNivel = preferencias?.rondasPorNivel?.[nivelId];
+  const cantidad = Number(cantidadPorNivel ?? preferencias?.cantidadRondas);
+  return [6, 9, 12].includes(cantidad) ? cantidad : 6;
 }
 
 /**

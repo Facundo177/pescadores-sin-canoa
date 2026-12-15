@@ -18,7 +18,10 @@ import {
   localizarCatalogo,
   validarCatalogoNiveles
 } from '../web/js/niveles.js';
-import { normalizarPreferencias } from '../web/js/accesibilidad.js';
+import {
+  normalizarPreferencias,
+  obtenerCantidadRondasNivel
+} from '../web/js/accesibilidad.js';
 import { obtenerRespaldoVisual } from '../web/src/components/IlustracionPalabra.jsx';
 
 const NIVEL_DEMO = {
@@ -277,6 +280,20 @@ describe('Contrato de datos (data/niveles.json)', () => {
 });
 
 describe('Preferencias de ritmo e idioma', () => {
+  it('mantiene la cantidad de rondas independiente para cada nivel', () => {
+    const preferencias = normalizarPreferencias({
+      rondasPorNivel: {
+        colores: 9,
+        vocabulario: 12,
+        letras: 15
+      }
+    });
+
+    expect(obtenerCantidadRondasNivel(preferencias, 'colores')).toBe(9);
+    expect(obtenerCantidadRondasNivel(preferencias, 'vocabulario')).toBe(12);
+    expect(obtenerCantidadRondasNivel(preferencias, 'letras')).toBe(6);
+  });
+
   it('normaliza las duraciones disponibles y mantiene el modo cognitivo sin tiempo', () => {
     expect(normalizarPreferencias({ duracionTemporizadorSeg: 30 }).duracionTemporizadorSeg).toBe(30);
     expect(normalizarPreferencias({ duracionTemporizadorSeg: 30 }).temporizadorActivo).toBe(true);

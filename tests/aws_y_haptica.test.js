@@ -53,6 +53,30 @@ describe('Cliente API Gateway / DynamoDB / Bedrock (api.js)', () => {
     expect(ranking[1].apodo).toBe('Ana');
   });
 
+  it('no usa el tiempo para desempatar puntajes locales', async () => {
+    const storage = crearStorageMemoria();
+    storage.setItem('reflejos_accesibles_ranking_local_v1', JSON.stringify([
+      {
+        apodo: 'Más rápido',
+        puntaje: 5,
+        nivelId: 'colores',
+        duracionSeg: 20,
+        fecha: '2026-12-14T10:00:00.000Z'
+      },
+      {
+        apodo: 'Más reciente',
+        puntaje: 5,
+        nivelId: 'colores',
+        duracionSeg: 90,
+        fecha: '2026-12-15T10:00:00.000Z'
+      }
+    ]));
+
+    const { ranking } = await obtenerRanking('colores', { apiUrl: '', storage });
+
+    expect(ranking.map((fila) => fila.apodo)).toEqual(['Más reciente', 'Más rápido']);
+  });
+
   it('envía POST y GET a API Gateway cuando apiUrl está configurado', async () => {
     const fetchMock = vi
       .fn()

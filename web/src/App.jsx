@@ -15,7 +15,8 @@ import {
   aplicarPreferenciasDOM,
   cargarPreferencias,
   guardarPreferencias,
-  normalizarPreferencias
+  normalizarPreferencias,
+  obtenerCantidadRondasNivel
 } from '../js/accesibilidad.js';
 import { detenerVoz } from '../js/voz.js';
 import { obtenerRanking, solicitarPalabrasBedrock } from '../js/api.js';
@@ -107,7 +108,7 @@ export default function App() {
       detenerVoz();
       const nuevaPartida = crearPartida(nivel, {
         modoCognitivo: prefsActuales.modoCognitivo,
-        cantidadRondas: prefsActuales.cantidadRondas
+        cantidadRondas: obtenerCantidadRondasNivel(prefsActuales, nivelId)
       });
       setPartida(nuevaPartida);
       setVista('juego');
@@ -120,7 +121,9 @@ export default function App() {
   const cambiarPreferencias = useCallback(
     (parcial) => {
       const prevCognitivo = preferencias.modoCognitivo;
-      const cantidadAnterior = preferencias.cantidadRondas;
+      const cantidadAnterior = partida
+        ? obtenerCantidadRondasNivel(preferencias, partida.nivelId)
+        : null;
       const idiomaAnterior = preferencias.idiomaContenido;
       const nuevas = guardarPreferencias(
         normalizarPreferencias({ ...preferencias, ...parcial })
@@ -137,7 +140,7 @@ export default function App() {
             if (localizado) {
               const nuevaPartida = crearPartida(localizado, {
                 modoCognitivo: nuevas.modoCognitivo,
-                cantidadRondas: nuevas.cantidadRondas
+                cantidadRondas: obtenerCantidadRondasNivel(nuevas, partida.nivelId)
               });
               setPartida(nuevaPartida);
             }
@@ -149,7 +152,7 @@ export default function App() {
         partida &&
         partida.estado !== 'completado' &&
         (prevCognitivo !== nuevas.modoCognitivo ||
-          cantidadAnterior !== nuevas.cantidadRondas)
+          cantidadAnterior !== obtenerCantidadRondasNivel(nuevas, partida.nivelId))
       ) {
         iniciarNivel(partida.nivelId, nuevas);
       }

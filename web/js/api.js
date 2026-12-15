@@ -145,10 +145,6 @@ export async function obtenerRanking(nivelId = 'colores', deps = {}) {
     .filter((item) => item.nivelId === nivelId)
     .sort((a, b) => {
       if (b.puntaje !== a.puntaje) return b.puntaje - a.puntaje;
-      // Mismo puntaje: menor tiempo gana (null va al final)
-      const ta = a.duracionSeg ?? Infinity;
-      const tb = b.duracionSeg ?? Infinity;
-      if (ta !== tb) return ta - tb;
       return String(b.fecha || '').localeCompare(String(a.fecha || ''));
     })
     .slice(0, limite);
