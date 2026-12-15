@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { obtenerOpcionesActivas, obtenerRondaActual } from '../../js/juego.js';
 import { vibrar } from '../../js/haptica.js';
-import { hablar, hablarSecuencia } from '../../js/voz.js';
+import { hablar, hablarSecuencia, detenerVoz } from '../../js/voz.js';
 import { IlustracionPalabra } from './IlustracionPalabra.jsx';
 
 function deletrearParaLector(texto) {
@@ -186,7 +186,9 @@ export function VistaJuego({
       ronda.objetivo.descripcionImagen ||
       '';
 
-    hablarConsigna();
+    const timerVoz = window.setTimeout(() => {
+      hablarConsigna();
+    }, 0);
     const anuncioInicial = esOrtografia
       ? `Ronda ${ronda.numero} de ${ronda.total}. Observá la imagen. ${altObjetivo} ¿Cómo se escribe esta palabra?`
       : esCompletar
@@ -198,6 +200,11 @@ export function VistaJuego({
       const primeraOpcion = gridRef.current.querySelector('button.opcion-btn');
       if (primeraOpcion) primeraOpcion.focus();
     }
+
+    return () => {
+      window.clearTimeout(timerVoz);
+      detenerVoz();
+    };
   }, [
     partida.rondaActual,
     partida.indiceRondaActual,

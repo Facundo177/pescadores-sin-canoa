@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { detenerVoz, hablarSecuencia } from '../web/js/voz.js';
+import { detenerVoz, esNavegadorBrave, hablarSecuencia, soportaWebSpeech } from '../web/js/voz.js';
 
 function prepararSpeechSynthesis() {
   const cola = [];
@@ -78,5 +78,28 @@ describe('Lectura secuencial multilingüe', () => {
     await expect(resultado).resolves.toEqual({ metodo: 'silencio' });
     cola[0].onend();
     expect(cola).toHaveLength(1);
+  });
+
+  it('no invoca speechSynthesis.cancel si no había una locución activa', () => {
+    const { speechSynthesis } = prepararSpeechSynthesis();
+    detenerVoz();
+    expect(speechSynthesis.cancel).not.toHaveBeenCalled();
+  });
+
+  it('desactiva Web Speech de forma segura en Brave para evitar cierres nativos', () => {
+    const { cola, speechSynthesis } = prepararSpeechSynthesis();
+    vi.stubGlobal('navigator', { brave: { isBrave: async () => true } });
+
+    expect(esNavegadorBrave()).toBe(true);
+    expect(soportaWebSpeech()).toBe(false);
+
+    return hablarSecuencia({
+      segmentos: [{ texto: 'Elegí el color Rojo', idioma: 'es' }]
+    }).then((res) => {
+      expect(res).toEqual({ metodo: 'silencio' });
+      expect(cola).toHaveLength(0);
+      expect(speechSynthesis.speak).not.toHaveBeenCalled();
+      expect(speechSynthesis.cancel).not.toHaveBeenCalled();
+    });
   });
 });

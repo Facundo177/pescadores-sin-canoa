@@ -6,6 +6,7 @@
 
 let audioActual = null;
 let cancelarSecuenciaActual = null;
+let hablandoWebSpeech = false;
 
 const IDIOMAS_VOZ = {
   es: 'es-AR',
@@ -14,10 +15,23 @@ const IDIOMAS_VOZ = {
 };
 
 /**
- * Verifica si el navegador soporta síntesis de voz nativa (Web Speech API).
+ * Detecta Brave, donde Web Speech API (speechSynthesis) puede provocar cierres
+ * nativos del navegador en escritorio/Linux. Los MP3 de Polly siguen funcionando.
+ * @param {Navigator | undefined} [nav]
+ * @returns {boolean}
+ */
+export function esNavegadorBrave(nav = typeof navigator !== 'undefined' ? navigator : undefined) {
+  return Boolean(nav && nav.brave);
+}
+
+/**
+ * Verifica si el navegador soporta síntesis de voz nativa (Web Speech API) de forma segura.
  * @returns {boolean}
  */
 export function soportaWebSpeech() {
+  if (esNavegadorBrave()) {
+    return false;
+  }
   return (
     typeof window !== 'undefined' &&
     'speechSynthesis' in window &&
@@ -45,12 +59,15 @@ export function detenerVoz() {
     audioActual = null;
   }
 
-  if (soportaWebSpeech()) {
+  if (soportaWebSpeech() && hablandoWebSpeech) {
+    hablandoWebSpeech = false;
     try {
       window.speechSynthesis.cancel();
     } catch {
       // Ignorar errores de speechSynthesis
     }
+  } else {
+    hablandoWebSpeech = false;
   }
 }
 
@@ -117,12 +134,18 @@ function crearUtterance(texto, idioma = 'es') {
   utterance.pitch = 1;
 
   const prefijo = lang.toLowerCase().split('-')[0];
-  const voces = window.speechSynthesis.getVoices();
-  const vozIdioma =
-    voces.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase())) ||
-    voces.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefijo));
-  if (vozIdioma) {
-    utterance.voice = vozIdioma;
+  try {
+    const voces = typeof window.speechSynthesis.getVoices === 'function'
+      ? window.speechSynthesis.getVoices()
+      : [];
+    const vozIdioma =
+      voces.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase())) ||
+      voces.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefijo));
+    if (vozIdioma) {
+      utterance.voice = vozIdioma;
+    }
+  } catch {
+    // Algunos navegadores lanzan error o devuelven vacío al consultar voces
   }
 
   return utterance;
@@ -134,9 +157,17 @@ function hablarConWebSpeech(texto, idioma = 'es') {
   try {
     const utterance = crearUtterance(texto, idioma);
     if (!utterance) return false;
+    hablandoWebSpeech = true;
+    utterance.onend = () => {
+      hablandoWebSpeech = false;
+    };
+    utterance.onerror = () => {
+      hablandoWebSpeech = false;
+    };
     window.speechSynthesis.speak(utterance);
     return true;
   } catch {
+    hablandoWebSpeech = false;
     return false;
   }
 }
@@ -198,6 +229,7 @@ export function hablarSecuencia({ segmentos, habilitado = true }) {
         };
         utterance.onend = avanzar;
         utterance.onerror = avanzar;
+        hablandoWebSpeech = true;
         window.speechSynthesis.speak(utterance);
         intentosVoz += 1;
       } catch {
