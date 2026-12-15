@@ -23,9 +23,14 @@ export function validarNivel(nivel) {
     }
   }
 
-  if (!Array.isArray(nivel.items) || nivel.items.length === 0) {
+  const tieneReferencias =
+    ['vocabulario', 'completar-palabra', 'como-se-escribe'].includes(nivel.id) &&
+    Array.isArray(nivel.palabrasIds) &&
+    nivel.palabrasIds.length > 0;
+
+  if (!tieneReferencias && (!Array.isArray(nivel.items) || nivel.items.length === 0)) {
     errores.push(`El nivel "${nivel.id || 'sin-id'}" debe tener al menos un ítem.`);
-  } else {
+  } else if (!tieneReferencias) {
     nivel.items.forEach((item, indice) => {
       if (!item || typeof item !== 'object') {
         errores.push(`El ítem #${indice + 1} del nivel "${nivel.id}" no es un objeto válido.`);
@@ -86,48 +91,172 @@ export function validarCatalogoNiveles(data) {
  * @returns {Promise<{ version: string, idioma: string, niveles: Array<object> }>}
  */
 export function localizarCatalogo(catalogo, idioma) {
-  if (!Array.isArray(catalogo) || idioma === 'es') {
-    return catalogo.map((nivel) => ({
+  if (!Array.isArray(catalogo)) return [];
+
+  const localizado = catalogo.map((nivel) => {
+    if (idioma === 'es') {
+      return {
+        ...nivel,
+        items: nivel.items.map((item) => ({ ...item }))
+      };
+    }
+
+    return {
       ...nivel,
-      items: nivel.items.map((item) => ({ ...item }))
-    }));
+      items: nivel.items.map((item) => {
+        const traduccion = item.traducciones && item.traducciones[idioma];
+        if (!traduccion) return { ...item };
+
+        const consignaLocalizada =
+          typeof traduccion.consigna === 'string'
+            ? traduccion.consigna
+            : typeof item.consigna === 'string'
+              ? item.consigna.replace(item.etiqueta, traduccion.etiqueta)
+              : item.consigna;
+
+        return {
+          ...item,
+          etiquetaObjetivo: traduccion.etiqueta,
+          consigna: consignaLocalizada,
+          ...(Array.isArray(traduccion.erroresOrtograficos)
+            ? { erroresOrtograficos: [...traduccion.erroresOrtograficos] }
+            : {}),
+          audioObjetivo: undefined,
+          audioAprendizaje: undefined
+        };
+      })
+    };
+  });
+
+  return localizado.map((nivel) => {
+    if (nivel.id !== 'completar-palabra') return nivel;
+
+    const items = nivel.items.filter((item) => {
+      const palabra = String(item.etiquetaObjetivo || item.etiqueta || '');
+      const letras = Array.from(palabra.normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+      return letras.length >= 3 && letras.length <= 6;
+    });
+    return { ...nivel, items };
+  });
+}
+
+/**
+ * Expande las referencias de palabras comunes a los items que consume cada nivel.
+ * @param {Array<object>} niveles
+ * @param {unknown} palabrasBase
+ * @returns {Array<object>}
+ */
+export function expandirCatalogoComun(niveles, palabrasBase) {
+  if (!Array.isArray(palabrasBase?.palabras)) {
+    throw new Error('El catálogo común debe contener un arreglo "palabras".');
   }
 
-  return catalogo.map((nivel) => ({
-    ...nivel,
-    items: nivel.items.map((item) => {
-      const traduccion = item.traducciones && item.traducciones[idioma];
-      if (!traduccion) return { ...item };
+  const porId = new Map(palabrasBase.palabras.map((palabra) => [palabra.id, palabra]));
 
-      const consignaLocalizada =
-        typeof item.consigna === 'string'
-          ? item.consigna.replace(item.etiqueta, traduccion.etiqueta)
-          : item.consigna;
+  return niveles.map((nivel) => {
+    if (!['vocabulario', 'completar-palabra', 'como-se-escribe'].includes(nivel.id)) {
+      return nivel;
+    }
 
-      return {
-        ...item,
-        etiquetaObjetivo: traduccion.etiqueta,
-        consigna: consignaLocalizada,
-        ...(Array.isArray(traduccion.erroresOrtograficos)
-          ? { erroresOrtograficos: [...traduccion.erroresOrtograficos] }
-          : {}),
-        audioObjetivo: undefined,
-        audioAprendizaje: undefined
-      };
-    })
-  }));
+    const items = (nivel.palabrasIds || [])
+      .map((palabraId) => porId.get(palabraId))
+      .filter(Boolean)
+      .map((palabra) => {
+        if (nivel.id === 'vocabulario') {
+          const juego = palabra.juegos?.vocabulario;
+          const es = typeof juego === 'object' ? juego.es : null;
+          return {
+            id: palabra.id,
+            etiqueta: palabra.es,
+            traducciones: {
+              en: { etiqueta: palabra.en, ...(juego?.en ? { consigna: juego.en.consigna, pista: juego.en.pista, aprendizaje: juego.en.aprendizaje } : {}) },
+              pt: { etiqueta: palabra.pt, ...(juego?.pt ? { consigna: juego.pt.consigna, pista: juego.pt.pista, aprendizaje: juego.pt.aprendizaje } : {}) }
+            },
+            consigna: es?.consigna || `Elegí la palabra ${palabra.es}`,
+            valorVisual: palabra.es,
+            simbolo: palabra.emoji || '',
+            imagenId: palabra.id,
+            pista: es?.pista || 'Palabra cotidiana',
+            aprendizaje: es?.aprendizaje || `¡Muy bien! ${palabra.es} es una palabra útil.`,
+            audioObjetivo: `assets/audio/vocabulario-${palabra.id}-objetivo.mp3`,
+            audioAprendizaje: `assets/audio/vocabulario-${palabra.id}-aprendizaje.mp3`
+          };
+        }
+
+        if (nivel.id === 'completar-palabra') {
+          const juego = palabra.juegos?.['completar-palabra'];
+          const es = typeof juego === 'object' ? juego.es : null;
+          return {
+            id: `comp-${palabra.id}`,
+            etiqueta: palabra.es,
+            traducciones: {
+              en: { etiqueta: palabra.en, ...(juego?.en || {}) },
+              pt: { etiqueta: palabra.pt, ...(juego?.pt || {}) }
+            },
+            consigna: es?.consigna || `Completá la palabra ${palabra.es}`,
+            valorVisual: palabra.es,
+            simbolo: palabra.emoji || '',
+            imagenId: palabra.id,
+            descripcionImagen: es?.descripcionImagen || `Ilustración sencilla de ${palabra.es}.`,
+            pista: es?.pista || 'Palabra cotidiana',
+            descripcionAcierto: es?.descripcionAcierto || `nombra ${palabra.es.toLowerCase()} de forma correcta.`,
+            aprendizaje: es?.aprendizaje || `¡Muy bien! ${palabra.es} se escribe correctamente.`,
+            audioObjetivo: undefined,
+            audioAprendizaje: undefined
+          };
+        }
+
+        const juego = palabra.juegos?.['como-se-escribe'];
+        const es = typeof juego === 'object' ? juego.es : null;
+        return {
+          id: `ort-${palabra.id}`,
+          etiqueta: palabra.es,
+          erroresOrtograficos: es?.erroresOrtograficos || [],
+          traducciones: {
+            en: {
+              etiqueta: palabra.en,
+              erroresOrtograficos: juego?.en?.erroresOrtograficos || [],
+              consigna: juego?.en?.consigna,
+              pista: juego?.en?.pista,
+              aprendizaje: juego?.en?.aprendizaje
+            },
+            pt: {
+              etiqueta: palabra.pt,
+              erroresOrtograficos: juego?.pt?.erroresOrtograficos || [],
+              consigna: juego?.pt?.consigna,
+              pista: juego?.pt?.pista,
+              aprendizaje: juego?.pt?.aprendizaje
+            }
+          },
+          consigna: es?.consigna || `¿Cómo se escribe ${palabra.es}?`,
+          valorVisual: palabra.es,
+          simbolo: palabra.emoji || '',
+          imagenId: palabra.id,
+          descripcionImagen: palabra.alt?.es || `Ilustración sencilla de ${palabra.es}.`,
+          pista: es?.pista || 'Palabra cotidiana',
+          aprendizaje: es?.aprendizaje || `¡Muy bien! ${palabra.es} se escribe correctamente.`
+        };
+      });
+
+    return { ...nivel, items };
+  });
 }
 
 export async function cargarNiveles(url = '/data/niveles.json') {
-  const respuesta = await fetch(url, {
-    headers: { Accept: 'application/json' }
-  });
+  const [respuesta, respuestaPalabras] = await Promise.all([
+    fetch(url, { headers: { Accept: 'application/json' } }),
+    fetch('/data/palabras-imagenes.json', { headers: { Accept: 'application/json' } })
+  ]);
 
   if (!respuesta.ok) {
     throw new Error(`No se pudieron cargar los niveles (HTTP ${respuesta.status}).`);
   }
+  if (!respuestaPalabras.ok) {
+    throw new Error(`No se pudo cargar el catálogo común (HTTP ${respuestaPalabras.status}).`);
+  }
 
   const data = await respuesta.json();
+  const palabrasBase = await respuestaPalabras.json();
   const validacion = validarCatalogoNiveles(data);
 
   if (!validacion.valido) {
@@ -137,7 +266,7 @@ export async function cargarNiveles(url = '/data/niveles.json') {
   return {
     version: data.version || '1.0.0',
     idioma: data.idioma || 'es-AR',
-    niveles: validacion.niveles
+    niveles: expandirCatalogoComun(validacion.niveles, palabrasBase)
   };
 }
 

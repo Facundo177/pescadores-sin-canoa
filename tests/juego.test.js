@@ -6,12 +6,14 @@ import {
   crearPartida,
   evaluarSeleccion,
   generarOpcionesRonda,
+  obtenerOpcionesCantidadRondas,
   obtenerOpcionesActivas,
   obtenerResumenPartida,
   obtenerRondaActual
 } from '../web/js/juego.js';
-import { cargarCatalogoImagenes, localizarCatalogo, validarCatalogoNiveles } from '../web/js/niveles.js';
+import { cargarCatalogoImagenes, expandirCatalogoComun, localizarCatalogo, validarCatalogoNiveles } from '../web/js/niveles.js';
 import { normalizarPreferencias } from '../web/js/accesibilidad.js';
+import { obtenerRespaldoVisual } from '../web/src/components/IlustracionPalabra.jsx';
 
 const NIVEL_DEMO = {
   id: 'colores',
@@ -29,6 +31,20 @@ const NIVEL_DEMO = {
 const rngFijo = () => 0.5;
 
 describe('Lógica del juego (juego.js)', () => {
+  it('usa emoji y luego la primera letra como respaldo visual', () => {
+    expect(obtenerRespaldoVisual({ simbolo: '🌳', etiqueta: 'Árbol' })).toBe('🌳');
+    expect(obtenerRespaldoVisual({ simbolo: '', etiqueta: 'Árbol' })).toBe('Á');
+    expect(obtenerRespaldoVisual({ simbolo: '', etiqueta: '' })).toBe('');
+  });
+
+  it('ofrece cantidades de rondas según el tamaño real del listado', () => {
+    expect(obtenerOpcionesCantidadRondas(12)).toEqual([6, 9, 12]);
+    expect(obtenerOpcionesCantidadRondas(10)).toEqual([6, 9]);
+    expect(obtenerOpcionesCantidadRondas(8)).toEqual([6]);
+    expect(obtenerOpcionesCantidadRondas(4)).toEqual([4]);
+    expect(obtenerOpcionesCantidadRondas(3)).toEqual([3]);
+  });
+
   it('genera opciones de ronda incluyendo el objetivo sin duplicados', () => {
     const opciones = generarOpcionesRonda(NIVEL_DEMO.items, NIVEL_DEMO.items[0], 3, rngFijo);
     expect(opciones).toHaveLength(3);
@@ -49,6 +65,25 @@ describe('Lógica del juego (juego.js)', () => {
 
   it('lanza error si el nivel no tiene ítems', () => {
     expect(() => crearPartida({ id: 'vacio', items: [] })).toThrow();
+  });
+
+  it('limita cada partida a 6 rondas sin repetir objetivos', () => {
+    const nivelGrande = {
+      ...NIVEL_DEMO,
+      items: [
+        ...NIVEL_DEMO.items,
+        { id: 'naranja', etiqueta: 'Naranja', consigna: 'Elegí Naranja', aprendizaje: 'Dato naranja' },
+        { id: 'violeta', etiqueta: 'Violeta', consigna: 'Elegí Violeta', aprendizaje: 'Dato violeta' },
+        { id: 'rosa', etiqueta: 'Rosa', consigna: 'Elegí Rosa', aprendizaje: 'Dato rosa' }
+      ]
+    };
+
+    const partida = crearPartida(nivelGrande, {}, rngFijo);
+    expect(partida.rondas).toHaveLength(6);
+    expect(new Set(partida.rondas.map((ronda) => ronda.objetivo.id)).size).toBe(6);
+
+    const partidaPequena = crearPartida(NIVEL_DEMO, {}, rngFijo);
+    expect(partidaPequena.rondas).toHaveLength(NIVEL_DEMO.items.length);
   });
 
   it('registra un acierto, devuelve el aprendizaje y cambia a ronda_resuelta', () => {
@@ -113,6 +148,47 @@ describe('Lógica del juego (juego.js)', () => {
 });
 
 describe('Contrato de datos (data/niveles.json)', () => {
+  it('expande el catálogo común y filtra completar palabra por longitud localizada', () => {
+    const niveles = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'data', 'niveles.json'), 'utf-8')
+    ).niveles;
+    const palabras = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'data', 'palabras-imagenes.json'), 'utf-8')
+    );
+
+    const expandido = expandirCatalogoComun(niveles, palabras);
+    const vocabulario = expandido.find((nivel) => nivel.id === 'vocabulario');
+    const completar = expandido.find((nivel) => nivel.id === 'completar-palabra');
+    const ortografia = expandido.find((nivel) => nivel.id === 'como-se-escribe');
+
+    expect(vocabulario.items).toHaveLength(27);
+    expect(ortografia.items).toHaveLength(27);
+    expect(completar.items.every((item) => {
+      const largo = Array.from(item.etiqueta).length;
+      return largo >= 3 && largo <= 6;
+    })).toBe(true);
+
+    for (const item of ortografia.items) {
+      expect(item.erroresOrtograficos).toHaveLength(3);
+      expect(item.traducciones.en.erroresOrtograficos).toHaveLength(3);
+      expect(item.traducciones.pt.erroresOrtograficos).toHaveLength(3);
+    }
+
+    const completarEn = localizarCatalogo(expandirCatalogoComun(niveles, palabras), 'en')
+      .find((nivel) => nivel.id === 'completar-palabra');
+    const completarPt = localizarCatalogo(expandirCatalogoComun(niveles, palabras), 'pt')
+      .find((nivel) => nivel.id === 'completar-palabra');
+
+    expect(completarEn.items.every((item) => {
+      const largo = Array.from(item.etiquetaObjetivo).length;
+      return largo >= 3 && largo <= 6;
+    })).toBe(true);
+    expect(completarPt.items.every((item) => {
+      const largo = Array.from(item.etiquetaObjetivo).length;
+      return largo >= 3 && largo <= 6;
+    })).toBe(true);
+  });
+
   it('contiene los cuatro niveles requeridos y pasa la validación', () => {
     const ruta = path.resolve(process.cwd(), 'data', 'niveles.json');
     const contenido = JSON.parse(fs.readFileSync(ruta, 'utf-8'));
@@ -134,6 +210,21 @@ describe('Contrato de datos (data/niveles.json)', () => {
         expect(item.traducciones?.pt?.etiqueta, `${nivel.id}/${item.id} sin portugués`).toBeTruthy();
       }
     }
+  });
+
+  it('incluye catálogos ampliados con cantidades equilibradas', () => {
+    const ruta = path.resolve(process.cwd(), 'data', 'niveles.json');
+    const contenido = JSON.parse(fs.readFileSync(ruta, 'utf-8'));
+    const porId = Object.fromEntries(contenido.niveles.map((nivel) => [nivel.id, nivel]));
+
+    expect(porId.colores.items).toHaveLength(12);
+    expect(porId.letras.items).toHaveLength(26);
+    expect(porId.numeros.items).toHaveLength(10);
+    expect(porId.numeros.items.at(-1).traducciones.en.etiqueta).toBe('Ten');
+    expect(porId.numeros.items.at(-1).traducciones.pt.etiqueta).toBe('Dez');
+    expect(porId.vocabulario.palabrasIds).toHaveLength(27);
+    expect(porId['completar-palabra'].palabrasIds).toHaveLength(27);
+    expect(porId['como-se-escribe'].palabrasIds).toHaveLength(27);
   });
 });
 
@@ -369,6 +460,12 @@ describe('Catálogo de imágenes aprobadas (cargarCatalogoImagenes)', () => {
     const palabrasData = JSON.parse(
       fs.readFileSync(path.resolve(process.cwd(), 'data', 'palabras-imagenes.json'), 'utf-8')
     );
+    const catalogoImagenes = JSON.parse(
+      fs.readFileSync(
+        path.resolve(process.cwd(), 'web', 'assets', 'imagenes', 'palabras', 'catalogo.json'),
+        'utf-8'
+      )
+    );
     const ids = new Set(palabrasData.palabras.map((p) => p.id));
 
     for (const nivel of nivelesData.niveles) {
@@ -376,6 +473,13 @@ describe('Catálogo de imágenes aprobadas (cargarCatalogoImagenes)', () => {
         for (const item of nivel.items) {
           expect(item.imagenId, `${nivel.id}/${item.id} sin imagenId`).toBeTruthy();
           expect(ids.has(item.imagenId), `${item.imagenId} falta en palabras-imagenes.json`).toBe(true);
+          const entradaImagen = catalogoImagenes.imagenes[item.imagenId];
+          expect(entradaImagen, `${item.imagenId} no está configurado en catalogo.json`).toBeTruthy();
+          expect(
+            fs.existsSync(path.resolve(process.cwd(), 'web', entradaImagen.archivo)),
+            `${item.imagenId} apunta a un archivo inexistente`
+          ).toBe(true);
+          expect(Object.keys(entradaImagen.alt)).toEqual(expect.arrayContaining(['es', 'en', 'pt']));
         }
       }
     }

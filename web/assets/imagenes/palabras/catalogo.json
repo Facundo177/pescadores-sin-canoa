@@ -126,6 +126,123 @@
         "en": "Sporty footwear with laces for feet",
         "pt": "Calçado esportivo com cadarços para os pés"
       }
+    },
+    "gato": {
+      "archivo": "assets/imagenes/palabras/gato-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Animal pequeño con orejas en punta y bigotes",
+        "en": "Small furry animal with pointed ears and whiskers",
+        "pt": "Animal pequeno com orelhas pontudas e bigodes"
+      }
+    },
+    "arbol": {
+      "archivo": "assets/imagenes/palabras/arbol-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Árbol verde con tronco marrón",
+        "en": "Simple friendly illustration of tree",
+        "pt": "Ilustração simples e amigável de árvore"
+      }
+    },
+    "dedo": {
+      "archivo": "assets/imagenes/palabras/dedo-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Dedo señalando de manera amable",
+        "en": "Simple friendly illustration of finger",
+        "pt": "Ilustração simples e amigável de dedo"
+      }
+    },
+    "leche": {
+      "archivo": "assets/imagenes/palabras/leche-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Vaso sencillo de leche blanca",
+        "en": "Simple friendly illustration of milk",
+        "pt": "Ilustração simples e amigável de leite"
+      }
+    },
+    "mano": {
+      "archivo": "assets/imagenes/palabras/mano-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Mano abierta con cinco dedos",
+        "en": "Simple friendly illustration of hand",
+        "pt": "Ilustração simples e amigável de mão"
+      }
+    },
+    "nube": {
+      "archivo": "assets/imagenes/palabras/nube-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Nube suave y blanca",
+        "en": "Simple friendly illustration of cloud",
+        "pt": "Ilustração simples e amigável de nuvem"
+      }
+    },
+    "pan": {
+      "archivo": "assets/imagenes/palabras/pan-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Pan horneado dorado de forma sencilla",
+        "en": "Simple friendly illustration of bread",
+        "pt": "Ilustração simples e amigável de pão"
+      }
+    },
+    "pez": {
+      "archivo": "assets/imagenes/palabras/pez-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Pez pequeño de colores vivos nadando",
+        "en": "Simple friendly illustration of fish",
+        "pt": "Ilustração simples e amigável de peixe"
+      }
+    },
+    "raton": {
+      "archivo": "assets/imagenes/palabras/raton-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Ratón pequeño gris con cola",
+        "en": "Simple friendly illustration of mouse",
+        "pt": "Ilustração simples e amigável de rato"
+      }
+    },
+    "rey": {
+      "archivo": "assets/imagenes/palabras/rey-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Personaje rey simpático con corona",
+        "en": "Simple friendly illustration of king",
+        "pt": "Ilustração simples e amigável de rei"
+      }
+    },
+    "taza": {
+      "archivo": "assets/imagenes/palabras/taza-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Taza sencilla para beber",
+        "en": "Simple friendly illustration of cup",
+        "pt": "Ilustração simples e amigável de caneca"
+      }
+    },
+    "tren": {
+      "archivo": "assets/imagenes/palabras/tren-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Tren pequeño de colores sobre vías",
+        "en": "Simple friendly illustration of train",
+        "pt": "Ilustração simples e amigável de trem"
+      }
+    },
+    "uva": {
+      "archivo": "assets/imagenes/palabras/uva-v1.webp",
+      "version": 1,
+      "alt": {
+        "es": "Racimo de uvas moradas",
+        "en": "Simple friendly illustration of grape",
+        "pt": "Ilustração simples e amigável de uva"
+      }
     }
   }
 }

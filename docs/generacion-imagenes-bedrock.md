@@ -200,6 +200,13 @@ Concepto:    "{prompt_base}, {visual_hint}, simple scene, one main subject"
 * `{personaje_base}` es una descripción fija del personaje que hace las acciones (se define junto con el estilo).
 * Si un `visual_hint` falta en un verbo, adjetivo o concepto, `scripts/generar_imagenes.py` **falla con un aviso** en vez de generar una imagen a ciegas.
 
+### Prompts preparados para elementos pendientes
+
+Los prompts completos de Gato y de los elementos nuevos que todavía no tienen
+imagen aprobada están reunidos en
+[prompts-imagenes-nuevas.md](prompts-imagenes-nuevas.md). Cada entrada usa el
+prompt base, el negative prompt y el `en` del registro correspondiente.
+
 ---
 
 ## Comandos rápidos

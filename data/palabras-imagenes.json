@@ -17,7 +17,82 @@
         "en": "Bright light-blue drop of clear liquid",
         "pt": "Gota azul-clara brilhante de líquido transparente"
       },
-      "visual_hint": "a single bright blue water droplet"
+      "visual_hint": "a single bright blue water droplet",
+      "emoji": "💧",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra Agua",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Bien! El agua es esencial para hidratarnos todos los días y cuidar la vida."
+          },
+          "en": {
+            "consigna": "Choose the word water",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! water is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra água",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! água é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra agua",
+            "descripcionImagen": "Ilustración sencilla de agua.",
+            "pista": "Palabra cotidiana",
+            "descripcionAcierto": "nombra agua de forma correcta.",
+            "aprendizaje": "¡Muy bien! agua se escribe A-G-U-A y es una palabra útil."
+          },
+          "en": {
+            "consigna": "Complete the word water",
+            "descripcionImagen": "Simple illustration of water.",
+            "pista": "Everyday word",
+            "descripcionAcierto": "names water correctly.",
+            "aprendizaje": "Great! water is a useful word and is spelled correctly."
+          },
+          "pt": {
+            "consigna": "Complete a palavra água",
+            "descripcionImagen": "Ilustração simples de água.",
+            "pista": "Palavra cotidiana",
+            "descripcionAcierto": "nomeia água corretamente.",
+            "aprendizaje": "Ótimo! água é uma palavra útil escrita corretamente."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe agua?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! agua se escribe correctamente.",
+            "erroresOrtograficos": [
+              "aagua",
+              "gua",
+              "agus"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of water",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! water is spelled correctly.",
+            "erroresOrtograficos": [
+              "wwater",
+              "ater",
+              "watex"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de água",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! água está escrito corretamente.",
+            "erroresOrtograficos": [
+              "áágua",
+              "gua",
+              "águx"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "casa",
@@ -30,7 +105,82 @@
         "en": "Building with a red triangular roof, windows and a warm door",
         "pt": "Construção com telhado triangular vermelho, janelas e porta acolhedora"
       },
-      "visual_hint": null
+      "visual_hint": null,
+      "emoji": "🏠",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra Casa",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Correcto! Casa nombra el lugar donde vivimos y descansamos."
+          },
+          "en": {
+            "consigna": "Choose the word house",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! house is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra casa",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! casa é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Casa",
+            "descripcionImagen": "Ilustración de una casa con techo triangular rojo y puerta cálida.",
+            "pista": "Lugar donde vivimos",
+            "descripcionAcierto": "nombra el hogar donde vivimos y descansamos.",
+            "aprendizaje": "¡Muy bien! Casa se escribe C-A-S-A y nombra el hogar donde vivimos y descansamos."
+          },
+          "en": {
+            "consigna": "Complete the word house",
+            "descripcionImagen": "Simple illustration of house.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names house correctly.",
+            "aprendizaje": "Great! house is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra casa",
+            "descripcionImagen": "Ilustração simples de casa.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia casa corretamente.",
+            "aprendizaje": "Ótimo! casa está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe casa?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! casa se escribe correctamente.",
+            "erroresOrtograficos": [
+              "ccasa",
+              "asa",
+              "cass"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of house",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! house is spelled correctly.",
+            "erroresOrtograficos": [
+              "hhouse",
+              "ouse",
+              "housx"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de casa",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! casa está escrito corretamente.",
+            "erroresOrtograficos": [
+              "ccasa",
+              "asa",
+              "casx"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "libro",
@@ -43,7 +193,82 @@
         "en": "Open object with white pages and a colorful cover",
         "pt": "Objeto aberto com páginas brancas e capa colorida"
       },
-      "visual_hint": "an open picture book with blank pages"
+      "visual_hint": "an open picture book with blank pages",
+      "emoji": "📖",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra Libro",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! Un libro guarda historias, conocimientos y palabras para leer."
+          },
+          "en": {
+            "consigna": "Choose the word book",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! book is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra livro",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! livro é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra libro",
+            "descripcionImagen": "Ilustración sencilla de libro.",
+            "pista": "Palabra cotidiana",
+            "descripcionAcierto": "nombra libro de forma correcta.",
+            "aprendizaje": "¡Muy bien! libro se escribe L-I-B-R-O y es una palabra útil."
+          },
+          "en": {
+            "consigna": "Complete the word book",
+            "descripcionImagen": "Simple illustration of book.",
+            "pista": "Everyday word",
+            "descripcionAcierto": "names book correctly.",
+            "aprendizaje": "Great! book is a useful word and is spelled correctly."
+          },
+          "pt": {
+            "consigna": "Complete a palavra livro",
+            "descripcionImagen": "Ilustração simples de livro.",
+            "pista": "Palavra cotidiana",
+            "descripcionAcierto": "nomeia livro corretamente.",
+            "aprendizaje": "Ótimo! livro é uma palavra útil escrita corretamente."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe libro?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! libro se escribe correctamente.",
+            "erroresOrtograficos": [
+              "llibro",
+              "ibro",
+              "librs"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of book",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! book is spelled correctly.",
+            "erroresOrtograficos": [
+              "bbook",
+              "ook",
+              "boox"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de livro",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! livro está escrito corretamente.",
+            "erroresOrtograficos": [
+              "llivro",
+              "ivro",
+              "livrx"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "sol",
@@ -56,7 +281,82 @@
         "en": "Round yellow star with warm rays around it",
         "pt": "Astro redondo amarelo com raios quentes ao redor"
       },
-      "visual_hint": null
+      "visual_hint": null,
+      "emoji": "☀",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra Sol",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Excelente! El sol nos da luz y calor durante el día."
+          },
+          "en": {
+            "consigna": "Choose the word sun",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! sun is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra sol",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! sol é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Sol",
+            "descripcionImagen": "Ilustración sencilla de sol.",
+            "pista": "Astro que da luz",
+            "descripcionAcierto": "nombra sol de forma correcta.",
+            "aprendizaje": "¡Excelente! Sol se escribe S-O-L y nos da luz y calor durante el día."
+          },
+          "en": {
+            "consigna": "Complete the word sun",
+            "descripcionImagen": "Simple illustration of sun.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names sun correctly.",
+            "aprendizaje": "Great! sun is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra sol",
+            "descripcionImagen": "Ilustração simples de sol.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia sol corretamente.",
+            "aprendizaje": "Ótimo! sol está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe sol?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! sol se escribe correctamente.",
+            "erroresOrtograficos": [
+              "ssol",
+              "ol",
+              "sos"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of sun",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! sun is spelled correctly.",
+            "erroresOrtograficos": [
+              "ssun",
+              "un",
+              "sux"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de sol",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! sol está escrito corretamente.",
+            "erroresOrtograficos": [
+              "ssol",
+              "ol",
+              "sox"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "gato",
@@ -69,7 +369,82 @@
         "en": "Small furry animal with pointed ears and whiskers",
         "pt": "Animal pequeno com orelhas pontudas e bigodes"
       },
-      "visual_hint": null
+      "visual_hint": null,
+      "emoji": "🐱",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra gato",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! gato es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word cat",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! cat is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra gato",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! gato é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Gato",
+            "descripcionImagen": "Ilustración de un gato curioso con orejas en punta y bigotes.",
+            "pista": "Animal doméstico que maúlla",
+            "descripcionAcierto": "es un animal ágil al que le gusta jugar y dormir al sol.",
+            "aprendizaje": "¡Excelente! Gato se escribe G-A-T-O. Es un animal ágil al que le gusta jugar y dormir al sol."
+          },
+          "en": {
+            "consigna": "Complete the word cat",
+            "descripcionImagen": "Simple illustration of cat.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names cat correctly.",
+            "aprendizaje": "Great! cat is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra gato",
+            "descripcionImagen": "Ilustração simples de gato.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia gato corretamente.",
+            "aprendizaje": "Ótimo! gato está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe gato?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! gato se escribe correctamente.",
+            "erroresOrtograficos": [
+              "ggato",
+              "ato",
+              "gats"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of cat",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! cat is spelled correctly.",
+            "erroresOrtograficos": [
+              "ccat",
+              "at",
+              "cax"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de gato",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! gato está escrito corretamente.",
+            "erroresOrtograficos": [
+              "ggato",
+              "ato",
+              "gatx"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "luna",
@@ -82,7 +457,82 @@
         "en": "Yellow crescent shape accompanied by small stars",
         "pt": "Astro crescente amarelo acompanhado de pequenas estrelas"
       },
-      "visual_hint": "a smiling yellow crescent moon with small stars"
+      "visual_hint": "a smiling yellow crescent moon with small stars",
+      "emoji": "🌙",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra luna",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! luna es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word moon",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! moon is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra lua",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! lua é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Luna",
+            "descripcionImagen": "Ilustración de una luna creciente amarilla acompañada de estrellas.",
+            "pista": "Brilla en el cielo de noche",
+            "descripcionAcierto": "gira alrededor de la Tierra e ilumina la noche.",
+            "aprendizaje": "¡Genial! Luna se escribe L-U-N-A y gira alrededor de la Tierra iluminando la noche."
+          },
+          "en": {
+            "consigna": "Complete the word moon",
+            "descripcionImagen": "Simple illustration of moon.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names moon correctly.",
+            "aprendizaje": "Great! moon is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra lua",
+            "descripcionImagen": "Ilustração simples de lua.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia lua corretamente.",
+            "aprendizaje": "Ótimo! lua está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe luna?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! luna se escribe correctamente.",
+            "erroresOrtograficos": [
+              "lluna",
+              "una",
+              "luns"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of moon",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! moon is spelled correctly.",
+            "erroresOrtograficos": [
+              "mmoon",
+              "oon",
+              "moox"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de lua",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! lua está escrito corretamente.",
+            "erroresOrtograficos": [
+              "llua",
+              "ua",
+              "lux"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "mesa",
@@ -95,7 +545,82 @@
         "en": "Wooden furniture piece with a flat top and four legs",
         "pt": "Móvel de madeira com tampo plano e quatro pés"
       },
-      "visual_hint": "a simple wooden table with four legs"
+      "visual_hint": "a simple wooden table with four legs",
+      "emoji": "🪑",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra mesa",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! mesa es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word table",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! table is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra mesa",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! mesa é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Mesa",
+            "descripcionImagen": "Ilustración de una mesa de madera con cuatro patas.",
+            "pista": "Mueble donde comemos o dibujamos",
+            "descripcionAcierto": "nos sirve para comer, estudiar y compartir en familia.",
+            "aprendizaje": "¡Correcto! Mesa se escribe M-E-S-A. Nos sirve para comer, estudiar y compartir en familia."
+          },
+          "en": {
+            "consigna": "Complete the word table",
+            "descripcionImagen": "Simple illustration of table.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names table correctly.",
+            "aprendizaje": "Great! table is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra mesa",
+            "descripcionImagen": "Ilustração simples de mesa.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia mesa corretamente.",
+            "aprendizaje": "Ótimo! mesa está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe mesa?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! mesa se escribe correctamente.",
+            "erroresOrtograficos": [
+              "mmesa",
+              "esa",
+              "mess"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of table",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! table is spelled correctly.",
+            "erroresOrtograficos": [
+              "ttable",
+              "able",
+              "tablx"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de mesa",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! mesa está escrito corretamente.",
+            "erroresOrtograficos": [
+              "mmesa",
+              "esa",
+              "mesx"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "pato",
@@ -108,7 +633,82 @@
         "en": "Yellow bird with a wide beak swimming in water",
         "pt": "Ave amarela com bico largo nadando na água"
       },
-      "visual_hint": null
+      "visual_hint": null,
+      "emoji": "🦆",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra pato",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! pato es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word duck",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! duck is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra pato",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! pato é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Pato",
+            "descripcionImagen": "Ilustración de un pato simpático con pico ancho nadando en el agua.",
+            "pista": "Ave que nada en lagunas",
+            "descripcionAcierto": "tiene patas con membrana para nadar muy rápido.",
+            "aprendizaje": "¡Bien hecho! Pato se escribe P-A-T-O y tiene patas con membrana para nadar muy rápido."
+          },
+          "en": {
+            "consigna": "Complete the word duck",
+            "descripcionImagen": "Simple illustration of duck.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names duck correctly.",
+            "aprendizaje": "Great! duck is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra pato",
+            "descripcionImagen": "Ilustração simples de pato.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia pato corretamente.",
+            "aprendizaje": "Ótimo! pato está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe pato?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! pato se escribe correctamente.",
+            "erroresOrtograficos": [
+              "ppato",
+              "ato",
+              "pats"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of duck",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! duck is spelled correctly.",
+            "erroresOrtograficos": [
+              "dduck",
+              "uck",
+              "ducx"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de pato",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! pato está escrito corretamente.",
+            "erroresOrtograficos": [
+              "ppato",
+              "ato",
+              "patx"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "flor",
@@ -121,7 +721,82 @@
         "en": "Plant with five open bright petals and a green stem",
         "pt": "Planta com cinco pétalas abertas coloridas e caule verde"
       },
-      "visual_hint": null
+      "visual_hint": null,
+      "emoji": "🌸",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra flor",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! flor es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word flower",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! flower is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra flor",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! flor é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Flor",
+            "descripcionImagen": "Ilustración de una flor con cinco pétalos abiertos y tallo verde.",
+            "pista": "Crece en plantas y jardines",
+            "descripcionAcierto": "ayuda a las plantas a atraer abejas y mariposas.",
+            "aprendizaje": "¡Acertaste! Flor se escribe F-L-O-R y ayuda a las plantas a atraer abejas y mariposas."
+          },
+          "en": {
+            "consigna": "Complete the word flower",
+            "descripcionImagen": "Simple illustration of flower.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names flower correctly.",
+            "aprendizaje": "Great! flower is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra flor",
+            "descripcionImagen": "Ilustração simples de flor.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia flor corretamente.",
+            "aprendizaje": "Ótimo! flor está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe flor?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! flor se escribe correctamente.",
+            "erroresOrtograficos": [
+              "fflor",
+              "lor",
+              "flos"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of flower",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! flower is spelled correctly.",
+            "erroresOrtograficos": [
+              "fflower",
+              "lower",
+              "flowex"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de flor",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! flor está escrito corretamente.",
+            "erroresOrtograficos": [
+              "fflor",
+              "lor",
+              "flox"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "vaca",
@@ -134,7 +809,82 @@
         "en": "White farm animal with dark spots and short horns",
         "pt": "Animal branco do campo com manchas escuras e chifres curtos"
       },
-      "visual_hint": null
+      "visual_hint": null,
+      "emoji": "🐄",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra vaca",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! vaca es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word cow",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! cow is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra vaca",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! vaca é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra vaca",
+            "descripcionImagen": "Ilustración sencilla de vaca.",
+            "pista": "Palabra cotidiana",
+            "descripcionAcierto": "nombra vaca de forma correcta.",
+            "aprendizaje": "¡Muy bien! vaca se escribe V-A-C-A y es una palabra útil."
+          },
+          "en": {
+            "consigna": "Complete the word cow",
+            "descripcionImagen": "Simple illustration of cow.",
+            "pista": "Everyday word",
+            "descripcionAcierto": "names cow correctly.",
+            "aprendizaje": "Great! cow is a useful word and is spelled correctly."
+          },
+          "pt": {
+            "consigna": "Complete a palavra vaca",
+            "descripcionImagen": "Ilustração simples de vaca.",
+            "pista": "Palavra cotidiana",
+            "descripcionAcierto": "nomeia vaca corretamente.",
+            "aprendizaje": "Ótimo! vaca é uma palavra útil escrita corretamente."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe Vaca?",
+            "pista": "Animal de campo que da leche",
+            "aprendizaje": "¡Correcto! Vaca se escribe con V corta al inicio y C antes de la A.",
+            "erroresOrtograficos": [
+              "Baca",
+              "Vaka",
+              "Baka"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of cow",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: cow.",
+            "erroresOrtograficos": [
+              "Kow",
+              "Cau",
+              "Cowe"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de vaca",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: vaca.",
+            "erroresOrtograficos": [
+              "Baca",
+              "Vaka",
+              "Vaça"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "jirafa",
@@ -147,7 +897,82 @@
         "en": "Very tall animal with a long neck and brown spots",
         "pt": "Animal muito alto de pescoço comprido com manchas marrons"
       },
-      "visual_hint": null
+      "visual_hint": null,
+      "emoji": "🦒",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra jirafa",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! jirafa es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word giraffe",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! giraffe is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra girafa",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! girafa é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra jirafa",
+            "descripcionImagen": "Ilustración sencilla de jirafa.",
+            "pista": "Palabra cotidiana",
+            "descripcionAcierto": "nombra jirafa de forma correcta.",
+            "aprendizaje": "¡Muy bien! jirafa se escribe J-I-R-A-F-A y es una palabra útil."
+          },
+          "en": {
+            "consigna": "Complete the word giraffe",
+            "descripcionImagen": "Simple illustration of giraffe.",
+            "pista": "Everyday word",
+            "descripcionAcierto": "names giraffe correctly.",
+            "aprendizaje": "Great! giraffe is a useful word and is spelled correctly."
+          },
+          "pt": {
+            "consigna": "Complete a palavra girafa",
+            "descripcionImagen": "Ilustração simples de girafa.",
+            "pista": "Palavra cotidiana",
+            "descripcionAcierto": "nomeia girafa corretamente.",
+            "aprendizaje": "Ótimo! girafa é uma palavra útil escrita corretamente."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe Jirafa?",
+            "pista": "Animal muy alto de cuello largo",
+            "aprendizaje": "¡Muy bien! Jirafa en español se escribe con J al principio y una sola F.",
+            "erroresOrtograficos": [
+              "Girafa",
+              "Jiraffa",
+              "Giraffa"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of giraffe",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: giraffe.",
+            "erroresOrtograficos": [
+              "Jiraffe",
+              "Girafe",
+              "Gerafe"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de girafa",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: girafa.",
+            "erroresOrtograficos": [
+              "Jirafa",
+              "Giraffa",
+              "Jiraffa"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "llave",
@@ -160,7 +985,82 @@
         "en": "Golden metal object used to open doors",
         "pt": "Objeto metálico dourado usado para abrir portas"
       },
-      "visual_hint": "a golden metal house key"
+      "visual_hint": "a golden metal house key",
+      "emoji": "🔑",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra llave",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! llave es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word key",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! key is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra chave",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! chave é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra llave",
+            "descripcionImagen": "Ilustración sencilla de llave.",
+            "pista": "Palabra cotidiana",
+            "descripcionAcierto": "nombra llave de forma correcta.",
+            "aprendizaje": "¡Muy bien! llave se escribe L-L-A-V-E y es una palabra útil."
+          },
+          "en": {
+            "consigna": "Complete the word key",
+            "descripcionImagen": "Simple illustration of key.",
+            "pista": "Everyday word",
+            "descripcionAcierto": "names key correctly.",
+            "aprendizaje": "Great! key is a useful word and is spelled correctly."
+          },
+          "pt": {
+            "consigna": "Complete a palavra chave",
+            "descripcionImagen": "Ilustração simples de chave.",
+            "pista": "Palavra cotidiana",
+            "descripcionAcierto": "nomeia chave corretamente.",
+            "aprendizaje": "Ótimo! chave é uma palavra útil escrita corretamente."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe Llave?",
+            "pista": "Objeto metálico para abrir puertas",
+            "aprendizaje": "¡Excelente! Llave comienza con doble L (LL) y se escribe con V corta.",
+            "erroresOrtograficos": [
+              "Yave",
+              "Llabe",
+              "Yabe"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of key",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: key.",
+            "erroresOrtograficos": [
+              "Kei",
+              "Kie",
+              "Kee"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de chave",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: chave.",
+            "erroresOrtograficos": [
+              "Xave",
+              "Chabe",
+              "Xabe"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "queso",
@@ -173,7 +1073,82 @@
         "en": "Triangular wedge of yellow food with holes",
         "pt": "Fatia triangular de alimento amarelo com furos"
       },
-      "visual_hint": "a triangular wedge of yellow cheese with holes"
+      "visual_hint": "a triangular wedge of yellow cheese with holes",
+      "emoji": "🧀",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra queso",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! queso es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word cheese",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! cheese is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra queijo",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! queijo é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Queso",
+            "descripcionImagen": "Ilustración sencilla de queso.",
+            "pista": "Alimento que puede tener agujeros",
+            "descripcionAcierto": "nombra queso de forma correcta.",
+            "aprendizaje": "¡Bien! Queso se escribe Q-U-E-S-O y se prepara a partir de leche."
+          },
+          "en": {
+            "consigna": "Complete the word cheese",
+            "descripcionImagen": "Simple illustration of cheese.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names cheese correctly.",
+            "aprendizaje": "Great! cheese is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra queijo",
+            "descripcionImagen": "Ilustração simples de queijo.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia queijo corretamente.",
+            "aprendizaje": "Ótimo! queijo está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe Queso?",
+            "pista": "Alimento amarillo con agujeros",
+            "aprendizaje": "¡Genial! En español el sonido fuerte antes de la E se escribe con Q-U: Queso.",
+            "erroresOrtograficos": [
+              "Keso",
+              "Cueso",
+              "Quezo"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of cheese",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: cheese.",
+            "erroresOrtograficos": [
+              "Chese",
+              "Cheeze",
+              "Chees"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de queijo",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: queijo.",
+            "erroresOrtograficos": [
+              "Keijo",
+              "Queixo",
+              "Qeijo"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "huevo",
@@ -186,7 +1161,82 @@
         "en": "Whole oval food with a light-colored shell",
         "pt": "Alimento oval inteiro de casca clara"
       },
-      "visual_hint": "a single whole light-cream egg"
+      "visual_hint": "a single whole light-cream egg",
+      "emoji": "🥚",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra huevo",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! huevo es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word egg",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! egg is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra ovo",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! ovo é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra huevo",
+            "descripcionImagen": "Ilustración sencilla de huevo.",
+            "pista": "Palabra cotidiana",
+            "descripcionAcierto": "nombra huevo de forma correcta.",
+            "aprendizaje": "¡Muy bien! huevo se escribe H-U-E-V-O y es una palabra útil."
+          },
+          "en": {
+            "consigna": "Complete the word egg",
+            "descripcionImagen": "Simple illustration of egg.",
+            "pista": "Everyday word",
+            "descripcionAcierto": "names egg correctly.",
+            "aprendizaje": "Great! egg is a useful word and is spelled correctly."
+          },
+          "pt": {
+            "consigna": "Complete a palavra ovo",
+            "descripcionImagen": "Ilustração simples de ovo.",
+            "pista": "Palavra cotidiana",
+            "descripcionAcierto": "nomeia ovo corretamente.",
+            "aprendizaje": "Ótimo! ovo é uma palavra útil escrita corretamente."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe Huevo?",
+            "pista": "Tiene cáscara ovalada y se cocina",
+            "aprendizaje": "¡Muy bien! Las palabras que empiezan con 'hue-' llevan H muda al inicio y V en Huevo.",
+            "erroresOrtograficos": [
+              "Uevo",
+              "Huebo",
+              "Guevo"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of egg",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: egg.",
+            "erroresOrtograficos": [
+              "Eg",
+              "Eeg",
+              "Agg"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de ovo",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: ovo.",
+            "erroresOrtograficos": [
+              "Hovo",
+              "Obo",
+              "Ouvo"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "zapato",
@@ -199,7 +1249,1138 @@
         "en": "Sporty footwear with laces for feet",
         "pt": "Calçado esportivo com cadarços para os pés"
       },
-      "visual_hint": "a single colorful sneaker with laces"
+      "visual_hint": "a single colorful sneaker with laces",
+      "emoji": "👟",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra zapato",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! zapato es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word shoe",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! shoe is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra sapato",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! sapato é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra zapato",
+            "descripcionImagen": "Ilustración sencilla de zapato.",
+            "pista": "Palabra cotidiana",
+            "descripcionAcierto": "nombra zapato de forma correcta.",
+            "aprendizaje": "¡Muy bien! zapato se escribe Z-A-P-A-T-O y es una palabra útil."
+          },
+          "en": {
+            "consigna": "Complete the word shoe",
+            "descripcionImagen": "Simple illustration of shoe.",
+            "pista": "Everyday word",
+            "descripcionAcierto": "names shoe correctly.",
+            "aprendizaje": "Great! shoe is a useful word and is spelled correctly."
+          },
+          "pt": {
+            "consigna": "Complete a palavra sapato",
+            "descripcionImagen": "Ilustração simples de sapato.",
+            "pista": "Palavra cotidiana",
+            "descripcionAcierto": "nomeia sapato corretamente.",
+            "aprendizaje": "Ótimo! sapato é uma palavra útil escrita corretamente."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe Zapato?",
+            "pista": "Se usa en los pies para caminar",
+            "aprendizaje": "¡Acertaste! Zapato en español se escribe con Z al inicio y una sola T.",
+            "erroresOrtograficos": [
+              "Sapato",
+              "Zapatto",
+              "Capato"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of shoe",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: shoe.",
+            "erroresOrtograficos": [
+              "Shoo",
+              "Shue",
+              "Soe"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de sapato",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "Correct spelling: sapato.",
+            "erroresOrtograficos": [
+              "Zapato",
+              "Sapatu",
+              "Çapato"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "pan",
+      "tipo": "sustantivo",
+      "es": "pan",
+      "en": "bread",
+      "pt": "pão",
+      "alt": {
+        "es": "Pan horneado dorado de forma sencilla",
+        "en": "Simple friendly illustration of bread",
+        "pt": "Ilustração simples e amigável de pão"
+      },
+      "visual_hint": null,
+      "emoji": "🍞",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra pan",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! pan es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word bread",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! bread is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra pão",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! pão é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Pan",
+            "descripcionImagen": "Ilustración sencilla de pan.",
+            "pista": "Alimento horneado",
+            "descripcionAcierto": "nombra pan de forma correcta.",
+            "aprendizaje": "¡Bien! Pan se escribe P-A-N y es un alimento que acompaña muchas comidas."
+          },
+          "en": {
+            "consigna": "Complete the word bread",
+            "descripcionImagen": "Simple illustration of bread.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names bread correctly.",
+            "aprendizaje": "Great! bread is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra pão",
+            "descripcionImagen": "Ilustração simples de pão.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia pão corretamente.",
+            "aprendizaje": "Ótimo! pão está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe pan?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! pan se escribe correctamente.",
+            "erroresOrtograficos": [
+              "ppan",
+              "an",
+              "pas"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of bread",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! bread is spelled correctly.",
+            "erroresOrtograficos": [
+              "bbread",
+              "read",
+              "breax"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de pão",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! pão está escrito corretamente.",
+            "erroresOrtograficos": [
+              "ppão",
+              "ão",
+              "pãx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "pez",
+      "tipo": "sustantivo",
+      "es": "pez",
+      "en": "fish",
+      "pt": "peixe",
+      "alt": {
+        "es": "Pez pequeño de colores vivos nadando",
+        "en": "Simple friendly illustration of fish",
+        "pt": "Ilustração simples e amigável de peixe"
+      },
+      "visual_hint": null,
+      "emoji": "🐟",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra pez",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! pez es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word fish",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! fish is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra peixe",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! peixe é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Pez",
+            "descripcionImagen": "Ilustración sencilla de pez.",
+            "pista": "Animal que nada",
+            "descripcionAcierto": "nombra pez de forma correcta.",
+            "aprendizaje": "¡Correcto! Pez se escribe P-E-Z y respira dentro del agua."
+          },
+          "en": {
+            "consigna": "Complete the word fish",
+            "descripcionImagen": "Simple illustration of fish.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names fish correctly.",
+            "aprendizaje": "Great! fish is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra peixe",
+            "descripcionImagen": "Ilustração simples de peixe.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia peixe corretamente.",
+            "aprendizaje": "Ótimo! peixe está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe pez?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! pez se escribe correctamente.",
+            "erroresOrtograficos": [
+              "ppez",
+              "ez",
+              "pes"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of fish",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! fish is spelled correctly.",
+            "erroresOrtograficos": [
+              "ffish",
+              "ish",
+              "fisx"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de peixe",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! peixe está escrito corretamente.",
+            "erroresOrtograficos": [
+              "ppeixe",
+              "eixe",
+              "peixx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "rey",
+      "tipo": "sustantivo",
+      "es": "rey",
+      "en": "king",
+      "pt": "rei",
+      "alt": {
+        "es": "Personaje rey simpático con corona",
+        "en": "Simple friendly illustration of king",
+        "pt": "Ilustração simples e amigável de rei"
+      },
+      "visual_hint": null,
+      "emoji": "♛",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra rey",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! rey es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word king",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! king is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra rei",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! rei é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Rey",
+            "descripcionImagen": "Ilustración sencilla de rey.",
+            "pista": "Persona que gobierna",
+            "descripcionAcierto": "nombra rey de forma correcta.",
+            "aprendizaje": "¡Muy bien! Rey se escribe R-E-Y y representa a quien manda en un reino."
+          },
+          "en": {
+            "consigna": "Complete the word king",
+            "descripcionImagen": "Simple illustration of king.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names king correctly.",
+            "aprendizaje": "Great! king is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra rei",
+            "descripcionImagen": "Ilustração simples de rei.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia rei corretamente.",
+            "aprendizaje": "Ótimo! rei está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe rey?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! rey se escribe correctamente.",
+            "erroresOrtograficos": [
+              "rrey",
+              "ey",
+              "res"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of king",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! king is spelled correctly.",
+            "erroresOrtograficos": [
+              "kking",
+              "ing",
+              "kinx"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de rei",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! rei está escrito corretamente.",
+            "erroresOrtograficos": [
+              "rrei",
+              "ei",
+              "rex"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "uva",
+      "tipo": "sustantivo",
+      "es": "uva",
+      "en": "grape",
+      "pt": "uva",
+      "alt": {
+        "es": "Racimo de uvas moradas",
+        "en": "Simple friendly illustration of grape",
+        "pt": "Ilustração simples e amigável de uva"
+      },
+      "visual_hint": null,
+      "emoji": "🍇",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra uva",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! uva es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word grape",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! grape is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra uva",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! uva é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Uva",
+            "descripcionImagen": "Ilustración sencilla de uva.",
+            "pista": "Fruta pequeña y dulce",
+            "descripcionAcierto": "nombra uva de forma correcta.",
+            "aprendizaje": "¡Genial! Uva se escribe U-V-A y crece en racimos."
+          },
+          "en": {
+            "consigna": "Complete the word grape",
+            "descripcionImagen": "Simple illustration of grape.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names grape correctly.",
+            "aprendizaje": "Great! grape is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra uva",
+            "descripcionImagen": "Ilustração simples de uva.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia uva corretamente.",
+            "aprendizaje": "Ótimo! uva está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe uva?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! uva se escribe correctamente.",
+            "erroresOrtograficos": [
+              "uuva",
+              "va",
+              "uvs"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of grape",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! grape is spelled correctly.",
+            "erroresOrtograficos": [
+              "ggrape",
+              "rape",
+              "grapx"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de uva",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! uva está escrito corretamente.",
+            "erroresOrtograficos": [
+              "uuva",
+              "va",
+              "uvx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "raton",
+      "tipo": "sustantivo",
+      "es": "ratón",
+      "en": "mouse",
+      "pt": "rato",
+      "alt": {
+        "es": "Ratón pequeño gris con cola",
+        "en": "Simple friendly illustration of mouse",
+        "pt": "Ilustração simples e amigável de rato"
+      },
+      "visual_hint": null,
+      "emoji": "🐭",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra ratón",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! ratón es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word mouse",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! mouse is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra rato",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! rato é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Ratón",
+            "descripcionImagen": "Ilustración sencilla de ratón.",
+            "pista": "Animal pequeño con cola",
+            "descripcionAcierto": "nombra ratón de forma correcta.",
+            "aprendizaje": "¡Bien hecho! Ratón se escribe R-A-T-Ó-N y tiene cola larga."
+          },
+          "en": {
+            "consigna": "Complete the word mouse",
+            "descripcionImagen": "Simple illustration of mouse.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names mouse correctly.",
+            "aprendizaje": "Great! mouse is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra rato",
+            "descripcionImagen": "Ilustração simples de rato.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia rato corretamente.",
+            "aprendizaje": "Ótimo! rato está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe ratón?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! ratón se escribe correctamente.",
+            "erroresOrtograficos": [
+              "rratón",
+              "atón",
+              "ratós"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of mouse",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! mouse is spelled correctly.",
+            "erroresOrtograficos": [
+              "mmouse",
+              "ouse",
+              "mousx"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de rato",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! rato está escrito corretamente.",
+            "erroresOrtograficos": [
+              "rrato",
+              "ato",
+              "ratx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "dedo",
+      "tipo": "sustantivo",
+      "es": "dedo",
+      "en": "finger",
+      "pt": "dedo",
+      "alt": {
+        "es": "Dedo señalando de manera amable",
+        "en": "Simple friendly illustration of finger",
+        "pt": "Ilustração simples e amigável de dedo"
+      },
+      "visual_hint": null,
+      "emoji": "☝",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra dedo",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! dedo es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word finger",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! finger is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra dedo",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! dedo é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Dedo",
+            "descripcionImagen": "Ilustración sencilla de dedo.",
+            "pista": "Parte de la mano",
+            "descripcionAcierto": "nombra dedo de forma correcta.",
+            "aprendizaje": "¡Muy bien! Dedo se escribe D-E-D-O y nos ayuda a señalar y tocar."
+          },
+          "en": {
+            "consigna": "Complete the word finger",
+            "descripcionImagen": "Simple illustration of finger.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names finger correctly.",
+            "aprendizaje": "Great! finger is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra dedo",
+            "descripcionImagen": "Ilustração simples de dedo.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia dedo corretamente.",
+            "aprendizaje": "Ótimo! dedo está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe dedo?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! dedo se escribe correctamente.",
+            "erroresOrtograficos": [
+              "ddedo",
+              "edo",
+              "deds"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of finger",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! finger is spelled correctly.",
+            "erroresOrtograficos": [
+              "ffinger",
+              "inger",
+              "fingex"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de dedo",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! dedo está escrito corretamente.",
+            "erroresOrtograficos": [
+              "ddedo",
+              "edo",
+              "dedx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mano",
+      "tipo": "sustantivo",
+      "es": "mano",
+      "en": "hand",
+      "pt": "mão",
+      "alt": {
+        "es": "Mano abierta con cinco dedos",
+        "en": "Simple friendly illustration of hand",
+        "pt": "Ilustração simples e amigável de mão"
+      },
+      "visual_hint": null,
+      "emoji": "✋",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra mano",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! mano es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word hand",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! hand is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra mão",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! mão é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Mano",
+            "descripcionImagen": "Ilustración sencilla de mano.",
+            "pista": "Parte del cuerpo",
+            "descripcionAcierto": "nombra mano de forma correcta.",
+            "aprendizaje": "¡Excelente! Mano se escribe M-A-N-O y tiene cinco dedos."
+          },
+          "en": {
+            "consigna": "Complete the word hand",
+            "descripcionImagen": "Simple illustration of hand.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names hand correctly.",
+            "aprendizaje": "Great! hand is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra mão",
+            "descripcionImagen": "Ilustração simples de mão.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia mão corretamente.",
+            "aprendizaje": "Ótimo! mão está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe mano?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! mano se escribe correctamente.",
+            "erroresOrtograficos": [
+              "mmano",
+              "ano",
+              "mans"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of hand",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! hand is spelled correctly.",
+            "erroresOrtograficos": [
+              "hhand",
+              "and",
+              "hanx"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de mão",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! mão está escrito corretamente.",
+            "erroresOrtograficos": [
+              "mmão",
+              "ão",
+              "mãx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "nube",
+      "tipo": "sustantivo",
+      "es": "nube",
+      "en": "cloud",
+      "pt": "nuvem",
+      "alt": {
+        "es": "Nube suave y blanca",
+        "en": "Simple friendly illustration of cloud",
+        "pt": "Ilustração simples e amigável de nuvem"
+      },
+      "visual_hint": null,
+      "emoji": "☁",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra nube",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! nube es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word cloud",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! cloud is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra nuvem",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! nuvem é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Nube",
+            "descripcionImagen": "Ilustración sencilla de nube.",
+            "pista": "Algo blanco en el cielo",
+            "descripcionAcierto": "nombra nube de forma correcta.",
+            "aprendizaje": "¡Correcto! Nube se escribe N-U-B-E y está hecha de gotitas de agua."
+          },
+          "en": {
+            "consigna": "Complete the word cloud",
+            "descripcionImagen": "Simple illustration of cloud.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names cloud correctly.",
+            "aprendizaje": "Great! cloud is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra nuvem",
+            "descripcionImagen": "Ilustração simples de nuvem.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia nuvem corretamente.",
+            "aprendizaje": "Ótimo! nuvem está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe nube?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! nube se escribe correctamente.",
+            "erroresOrtograficos": [
+              "nnube",
+              "ube",
+              "nubs"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of cloud",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! cloud is spelled correctly.",
+            "erroresOrtograficos": [
+              "ccloud",
+              "loud",
+              "cloux"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de nuvem",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! nuvem está escrito corretamente.",
+            "erroresOrtograficos": [
+              "nnuvem",
+              "uvem",
+              "nuvex"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "arbol",
+      "tipo": "sustantivo",
+      "es": "árbol",
+      "en": "tree",
+      "pt": "árvore",
+      "alt": {
+        "es": "Árbol verde con tronco marrón",
+        "en": "Simple friendly illustration of tree",
+        "pt": "Ilustração simples e amigável de árvore"
+      },
+      "visual_hint": null,
+      "emoji": "🌳",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra árbol",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! árbol es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word tree",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! tree is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra árvore",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! árvore é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Árbol",
+            "descripcionImagen": "Ilustración sencilla de árbol.",
+            "pista": "Planta grande con tronco",
+            "descripcionAcierto": "nombra árbol de forma correcta.",
+            "aprendizaje": "¡Muy bien! Árbol se escribe con tilde en la primera sílaba y tiene ramas y hojas."
+          },
+          "en": {
+            "consigna": "Complete the word tree",
+            "descripcionImagen": "Simple illustration of tree.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names tree correctly.",
+            "aprendizaje": "Great! tree is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra árvore",
+            "descripcionImagen": "Ilustração simples de árvore.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia árvore corretamente.",
+            "aprendizaje": "Ótimo! árvore está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe árbol?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! árbol se escribe correctamente.",
+            "erroresOrtograficos": [
+              "áárbol",
+              "rbol",
+              "árbos"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of tree",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! tree is spelled correctly.",
+            "erroresOrtograficos": [
+              "ttree",
+              "ree",
+              "trex"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de árvore",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! árvore está escrito corretamente.",
+            "erroresOrtograficos": [
+              "áárvore",
+              "rvore",
+              "árvorx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "taza",
+      "tipo": "sustantivo",
+      "es": "taza",
+      "en": "cup",
+      "pt": "caneca",
+      "alt": {
+        "es": "Taza sencilla para beber",
+        "en": "Simple friendly illustration of cup",
+        "pt": "Ilustração simples e amigável de caneca"
+      },
+      "visual_hint": null,
+      "emoji": "☕",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra taza",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! taza es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word cup",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! cup is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra caneca",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! caneca é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Taza",
+            "descripcionImagen": "Ilustración sencilla de taza.",
+            "pista": "Recipiente para beber",
+            "descripcionAcierto": "nombra taza de forma correcta.",
+            "aprendizaje": "¡Correcto! Taza se escribe T-A-Z-A y sirve para tomar líquidos calientes."
+          },
+          "en": {
+            "consigna": "Complete the word cup",
+            "descripcionImagen": "Simple illustration of cup.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names cup correctly.",
+            "aprendizaje": "Great! cup is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra caneca",
+            "descripcionImagen": "Ilustração simples de caneca.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia caneca corretamente.",
+            "aprendizaje": "Ótimo! caneca está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe taza?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! taza se escribe correctamente.",
+            "erroresOrtograficos": [
+              "ttaza",
+              "aza",
+              "tazs"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of cup",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! cup is spelled correctly.",
+            "erroresOrtograficos": [
+              "ccup",
+              "up",
+              "cux"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de caneca",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! caneca está escrito corretamente.",
+            "erroresOrtograficos": [
+              "ccaneca",
+              "aneca",
+              "canecx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "tren",
+      "tipo": "sustantivo",
+      "es": "tren",
+      "en": "train",
+      "pt": "trem",
+      "alt": {
+        "es": "Tren pequeño de colores sobre vías",
+        "en": "Simple friendly illustration of train",
+        "pt": "Ilustração simples e amigável de trem"
+      },
+      "visual_hint": null,
+      "emoji": "🚆",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra tren",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! tren es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word train",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! train is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra trem",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! trem é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Tren",
+            "descripcionImagen": "Ilustración sencilla de tren.",
+            "pista": "Vehículo sobre rieles",
+            "descripcionAcierto": "nombra tren de forma correcta.",
+            "aprendizaje": "¡Muy bien! Tren se escribe T-R-E-N y viaja sobre vías."
+          },
+          "en": {
+            "consigna": "Complete the word train",
+            "descripcionImagen": "Simple illustration of train.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names train correctly.",
+            "aprendizaje": "Great! train is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra trem",
+            "descripcionImagen": "Ilustração simples de trem.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia trem corretamente.",
+            "aprendizaje": "Ótimo! trem está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe tren?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! tren se escribe correctamente.",
+            "erroresOrtograficos": [
+              "ttren",
+              "ren",
+              "tres"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of train",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! train is spelled correctly.",
+            "erroresOrtograficos": [
+              "ttrain",
+              "rain",
+              "traix"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de trem",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! trem está escrito corretamente.",
+            "erroresOrtograficos": [
+              "ttrem",
+              "rem",
+              "trex"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "leche",
+      "tipo": "sustantivo",
+      "es": "leche",
+      "en": "milk",
+      "pt": "leite",
+      "alt": {
+        "es": "Vaso sencillo de leche blanca",
+        "en": "Simple friendly illustration of milk",
+        "pt": "Ilustração simples e amigável de leite"
+      },
+      "visual_hint": null,
+      "emoji": "🥛",
+      "juegos": {
+        "vocabulario": {
+          "es": {
+            "consigna": "Elegí la palabra leche",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! leche es una palabra útil para aprender y usar cada día."
+          },
+          "en": {
+            "consigna": "Choose the word milk",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! milk is a useful everyday word."
+          },
+          "pt": {
+            "consigna": "Escolha a palavra leite",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! leite é uma palavra útil do dia a dia."
+          }
+        },
+        "completar-palabra": {
+          "es": {
+            "consigna": "Completá la palabra Leche",
+            "descripcionImagen": "Ilustración sencilla de leche.",
+            "pista": "Bebida nutritiva",
+            "descripcionAcierto": "nombra leche de forma correcta.",
+            "aprendizaje": "¡Genial! Leche se escribe L-E-C-H-E y puede ayudar a cuidar los huesos."
+          },
+          "en": {
+            "consigna": "Complete the word milk",
+            "descripcionImagen": "Simple illustration of milk.",
+            "pista": "Word with three to six letters",
+            "descripcionAcierto": "names milk correctly.",
+            "aprendizaje": "Great! milk is spelled correctly and names a word we can learn."
+          },
+          "pt": {
+            "consigna": "Complete a palavra leite",
+            "descripcionImagen": "Ilustração simples de leite.",
+            "pista": "Palavra com três a seis letras",
+            "descripcionAcierto": "nomeia leite corretamente.",
+            "aprendizaje": "Ótimo! leite está escrito corretamente e ajuda a aprender uma palavra nova."
+          }
+        },
+        "como-se-escribe": {
+          "es": {
+            "consigna": "¿Cómo se escribe leche?",
+            "pista": "Palabra cotidiana",
+            "aprendizaje": "¡Muy bien! leche se escribe correctamente.",
+            "erroresOrtograficos": [
+              "lleche",
+              "eche",
+              "lechs"
+            ]
+          },
+          "en": {
+            "consigna": "Choose the correct spelling of milk",
+            "pista": "Everyday word",
+            "aprendizaje": "Great! milk is spelled correctly.",
+            "erroresOrtograficos": [
+              "mmilk",
+              "ilk",
+              "milx"
+            ]
+          },
+          "pt": {
+            "consigna": "Escolha a escrita correta de leite",
+            "pista": "Palavra cotidiana",
+            "aprendizaje": "Ótimo! leite está escrito corretamente.",
+            "erroresOrtograficos": [
+              "lleite",
+              "eite",
+              "leitx"
+            ]
+          }
+        }
+      }
     }
   ]
 }

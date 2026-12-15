@@ -172,6 +172,16 @@ export function generarOpcionesRonda(
   return mezclarLista([objetivo, ...distractores], rng);
 }
 
+export const OPCIONES_CANTIDAD_RONDAS = [6, 9, 12];
+
+export function obtenerOpcionesCantidadRondas(cantidadItems) {
+  const total = Number.isFinite(cantidadItems) ? cantidadItems : 0;
+  if (total <= 0) return [];
+  if (total < 6) return [total];
+  const disponibles = OPCIONES_CANTIDAD_RONDAS.filter((cantidad) => cantidad <= total);
+  return disponibles.length > 0 ? disponibles : [total];
+}
+
 /**
  * Crea el estado inicial de una partida a partir de un nivel validado.
  * @param {object} nivel
@@ -190,7 +200,13 @@ export function crearPartida(nivel, config = {}, rng = Math.random) {
   const opcionesBase = config.opcionesPorRonda ?? nivel.opcionesPorRonda ?? 4;
   const opcionesPorRonda = modoCognitivo ? Math.min(opcionesBase, 3) : opcionesBase;
 
-  const objetivosOrdenados = mezclarLista(nivel.items, rng);
+  const opcionesRondas = obtenerOpcionesCantidadRondas(nivel.items.length);
+  const solicitadas = Number(config.cantidadRondas);
+  const cantidadRondas =
+    opcionesRondas.includes(solicitadas)
+      ? solicitadas
+      : (opcionesRondas[opcionesRondas.length - 1] ?? nivel.items.length);
+  const objetivosOrdenados = mezclarLista(nivel.items, rng).slice(0, cantidadRondas);
   const rondas = objetivosOrdenados.map((objetivo, indice) => {
     if (nivel.tipoObjetivo === 'completar') {
       const estructura = generarPasosCompletarPalabra(

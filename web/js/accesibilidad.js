@@ -19,6 +19,7 @@ export const PREFERENCIAS_POR_DEFECTO = {
   modoCognitivo: false,
   temporizadorActivo: false,
   duracionTemporizadorSeg: 0,
+  cantidadRondas: 6,
   idiomaContenido: 'es'
 };
 
@@ -54,6 +55,10 @@ export function normalizarPreferencias(raw = {}) {
   combinadas.idiomaContenido = ['es', 'en', 'pt'].includes(combinadas.idiomaContenido)
     ? combinadas.idiomaContenido
     : 'es';
+
+  combinadas.cantidadRondas = [6, 9, 12].includes(Number(combinadas.cantidadRondas))
+    ? Number(combinadas.cantidadRondas)
+    : 6;
 
   // Regla de accesibilidad cognitiva: nunca forzar temporizador activo.
   if (combinadas.modoCognitivo) {

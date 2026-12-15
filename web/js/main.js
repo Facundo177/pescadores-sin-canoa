@@ -253,7 +253,11 @@ async function manejarGenerarPalabrasBedrock(nivelId, boton) {
       idioma: appState.preferencias.idiomaContenido
     });
     if (resultado.items && resultado.items.length > 0) {
-      nivel.items = resultado.items;
+      nivel.items = resultado.items.map((item) => ({
+        ...item,
+        imagen: null,
+        imagenId: undefined
+      }));
       renderizarCatalogoNiveles();
       anunciar(`Se cargaron ${resultado.items.length} palabras nuevas (${resultado.origen}).`);
     } else {
@@ -460,7 +464,7 @@ function renderizarContenidoOpcion(opcion, tipoObjetivo, indice) {
 
   return `
     ${atajo}
-    <span class="opcion-muestra-texto" aria-hidden="true">${opcion.simbolo || opcion.valorVisual || opcion.etiqueta}</span>
+    <span class="opcion-muestra-texto" aria-hidden="true">${opcion.simbolo || opcion.valorVisual?.charAt(0).toLocaleUpperCase() || opcion.etiqueta?.charAt(0).toLocaleUpperCase() || ''}</span>
     <span class="opcion-btn__etiqueta">${opcion.etiqueta}</span>
   `;
 }
@@ -649,7 +653,8 @@ function iniciarNivel(nivelId) {
   detenerVoz();
 
   appState.partida = crearPartida(nivel, {
-    modoCognitivo: appState.preferencias.modoCognitivo
+    modoCognitivo: appState.preferencias.modoCognitivo,
+    cantidadRondas: appState.preferencias.cantidadRondas
   });
 
   mostrarVista('juego');

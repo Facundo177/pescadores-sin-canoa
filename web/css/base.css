@@ -725,6 +725,23 @@ a {
   gap: 0.5rem;
 }
 
+.control-rondas-nivel {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+  gap: 0.35rem;
+}
+
+.control-rondas-nivel label {
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+}
+
+.control-rondas-nivel select {
+  width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+}
+
 /* --------------------------------------------------------------------------
    Vista de juego
    -------------------------------------------------------------------------- */

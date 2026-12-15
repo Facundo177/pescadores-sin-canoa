@@ -13,7 +13,7 @@ import {
   normalizarPreferencias
 } from '../js/accesibilidad.js';
 import { detenerVoz } from '../js/voz.js';
-import { obtenerRanking } from '../js/api.js';
+import { obtenerRanking, solicitarPalabrasBedrock } from '../js/api.js';
 import {
   cargarProgreso,
   registrarResultadoNivel,
@@ -100,7 +100,8 @@ export default function App() {
 
       detenerVoz();
       const nuevaPartida = crearPartida(nivel, {
-        modoCognitivo: prefsActuales.modoCognitivo
+        modoCognitivo: prefsActuales.modoCognitivo,
+        cantidadRondas: prefsActuales.cantidadRondas
       });
       setPartida(nuevaPartida);
       setVista('juego');
@@ -113,6 +114,7 @@ export default function App() {
   const cambiarPreferencias = useCallback(
     (parcial) => {
       const prevCognitivo = preferencias.modoCognitivo;
+      const cantidadAnterior = preferencias.cantidadRondas;
       const idiomaAnterior = preferencias.idiomaContenido;
       const nuevas = guardarPreferencias(
         normalizarPreferencias({ ...preferencias, ...parcial })
@@ -128,7 +130,8 @@ export default function App() {
               .find((nivel) => nivel.id === partida.nivelId);
             if (localizado) {
               const nuevaPartida = crearPartida(localizado, {
-                modoCognitivo: nuevas.modoCognitivo
+                modoCognitivo: nuevas.modoCognitivo,
+                cantidadRondas: nuevas.cantidadRondas
               });
               setPartida(nuevaPartida);
             }
@@ -139,7 +142,8 @@ export default function App() {
       if (
         partida &&
         partida.estado !== 'completado' &&
-        prevCognitivo !== nuevas.modoCognitivo
+        (prevCognitivo !== nuevas.modoCognitivo ||
+          cantidadAnterior !== nuevas.cantidadRondas)
       ) {
         iniciarNivel(partida.nivelId, nuevas);
       }
@@ -192,6 +196,48 @@ export default function App() {
     setProgreso(cargarProgreso());
     anunciar('Se reinició el progreso guardado en este navegador.');
   }, [anunciar]);
+
+  const manejarGenerarPalabrasBedrock = useCallback(
+    async (nivelId) => {
+      try {
+        const resultado = await solicitarPalabrasBedrock(nivelId, {
+          cantidad: 4,
+          idioma: preferencias.idiomaContenido
+        });
+        if (resultado.items && resultado.items.length > 0) {
+          const itemsLocalizados =
+            preferencias.idiomaContenido === 'es'
+              ? resultado.items.map((item) => ({
+                  ...item,
+                  imagen: null,
+                  imagenId: undefined
+                }))
+              : resultado.items.map((item) => ({
+                  ...item,
+                  etiqueta: item.etiqueta_espanol || item.etiqueta,
+                  etiquetaObjetivo: item.etiqueta,
+                  consigna: `Elegí la palabra ${item.etiqueta}`,
+                  aprendizaje: item.aprendizaje_espanol || item.aprendizaje,
+                  descripcionAcierto:
+                    item.aprendizaje_espanol || 'Es una palabra nueva para aprender.',
+                  imagen: null,
+                  imagenId: undefined
+                }));
+          setCatalogo((prev) =>
+            prev.map((n) => (n.id === nivelId ? { ...n, items: itemsLocalizados } : n))
+          );
+          anunciar(`Se cargaron ${resultado.items.length} palabras nuevas (${resultado.origen}).`);
+        } else {
+          anunciar(
+            'Sin API Gateway configurado: se mantiene la lista fija de palabras de data/niveles.json.'
+          );
+        }
+      } catch (error) {
+        anunciar(`No se pudo consultar Bedrock, se mantiene la lista fija: ${error.message}`);
+      }
+    },
+    [anunciar, preferencias.idiomaContenido]
+  );
 
   const manejarCambiarNivelRanking = useCallback(
     (nuevoNivelId) => {
@@ -282,6 +328,7 @@ export default function App() {
             onCambiarPreferencias={cambiarPreferencias}
             onIniciarNivel={iniciarNivel}
             onReiniciarProgreso={manejarReiniciarProgreso}
+            onGenerarPalabrasBedrock={manejarGenerarPalabrasBedrock}
             nivelRanking={nivelRanking}
             onCambiarNivelRanking={manejarCambiarNivelRanking}
             ranking={ranking}

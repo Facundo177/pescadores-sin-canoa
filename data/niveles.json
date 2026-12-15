@@ -165,6 +165,162 @@
           "aprendizaje": "¡Acertaste! El violeta se obtiene mezclando rojo y azul. Se ve en las flores de lavanda y en las uvas.",
           "audioObjetivo": "assets/audio/colores-violeta-objetivo.mp3",
           "audioAprendizaje": "assets/audio/colores-violeta-aprendizaje.mp3"
+        },
+        {
+          "id": "rosa",
+          "etiqueta": "Rosa",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Pink",
+              "consigna": "Choose the color Pink",
+              "pista": "Pink shape",
+              "aprendizaje": "Great! Pink is a warm and friendly color seen in flowers and sunsets."
+            },
+            "pt": {
+              "etiqueta": "Rosa",
+              "consigna": "Escolha a cor Rosa",
+              "pista": "Círculo rosa",
+              "aprendizaje": "Muito bem! O rosa é uma cor acolhedora que vemos em flores e pores do sol."
+            }
+          },
+          "consigna": "Elegí el color Rosa",
+          "valorVisual": "#EC407A",
+          "contrasteTexto": "#111111",
+          "simbolo": "♥",
+          "pista": "Corazón rosa",
+          "aprendizaje": "¡Muy bien! El rosa es un color cálido que vemos en flores y atardeceres.",
+          "audioObjetivo": "assets/audio/colores-rosa-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-rosa-aprendizaje.mp3"
+        },
+        {
+          "id": "marron",
+          "etiqueta": "Marrón",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Brown",
+              "consigna": "Choose the color Brown",
+              "pista": "Brown shape",
+              "aprendizaje": "Correct! Brown reminds us of soil, wood and tree trunks."
+            },
+            "pt": {
+              "etiqueta": "Marrom",
+              "consigna": "Escolha a cor Marrom",
+              "pista": "Pentágono marrón",
+              "aprendizaje": "Correto! O marrom lembra a terra, a madeira e os troncos das árvores."
+            }
+          },
+          "consigna": "Elegí el color Marrón",
+          "valorVisual": "#795548",
+          "contrasteTexto": "#FFFFFF",
+          "simbolo": "⬟",
+          "pista": "Pentágono marrón",
+          "aprendizaje": "¡Correcto! El marrón recuerda la tierra, la madera y los troncos de los árboles.",
+          "audioObjetivo": "assets/audio/colores-marron-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-marron-aprendizaje.mp3"
+        },
+        {
+          "id": "negro",
+          "etiqueta": "Negro",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Black",
+              "consigna": "Choose the color Black",
+              "pista": "Black shape",
+              "aprendizaje": "Excellent! Black is very dark and appears at night and in some animals."
+            },
+            "pt": {
+              "etiqueta": "Preto",
+              "consigna": "Escolha a cor Preto",
+              "pista": "Cuadrado negro",
+              "aprendizaje": "Excelente! O preto é bem escuro e aparece à noite e em alguns animais."
+            }
+          },
+          "consigna": "Elegí el color Negro",
+          "valorVisual": "#212121",
+          "contrasteTexto": "#FFFFFF",
+          "simbolo": "⬛",
+          "pista": "Cuadrado negro",
+          "aprendizaje": "¡Excelente! El negro es muy oscuro y aparece en la noche y en algunos animales.",
+          "audioObjetivo": "assets/audio/colores-negro-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-negro-aprendizaje.mp3"
+        },
+        {
+          "id": "blanco",
+          "etiqueta": "Blanco",
+          "traducciones": {
+            "en": {
+              "etiqueta": "White",
+              "consigna": "Choose the color White",
+              "pista": "White shape",
+              "aprendizaje": "Great! White is very light and we can see it in clouds and snow."
+            },
+            "pt": {
+              "etiqueta": "Branco",
+              "consigna": "Escolha a cor Branco",
+              "pista": "Cuadrado blanco",
+              "aprendizaje": "Ótimo! O branco é bem claro e aparece nas nuvens e na neve."
+            }
+          },
+          "consigna": "Elegí el color Blanco",
+          "valorVisual": "#FAFAFA",
+          "contrasteTexto": "#111111",
+          "simbolo": "⬜",
+          "pista": "Cuadrado blanco",
+          "aprendizaje": "¡Genial! El blanco es muy claro y podemos verlo en las nubes y en la nieve.",
+          "audioObjetivo": "assets/audio/colores-blanco-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-blanco-aprendizaje.mp3"
+        },
+        {
+          "id": "gris",
+          "etiqueta": "Gris",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Gray",
+              "consigna": "Choose the color Gray",
+              "pista": "Gray shape",
+              "aprendizaje": "Well done! Gray mixes black and white and appears in stones and elephants."
+            },
+            "pt": {
+              "etiqueta": "Cinza",
+              "consigna": "Escolha a cor Cinza",
+              "pista": "Círculo gris",
+              "aprendizaje": "Muito bem! O cinza mistura preto e branco e aparece em pedras e elefantes."
+            }
+          },
+          "consigna": "Elegí el color Gris",
+          "valorVisual": "#757575",
+          "contrasteTexto": "#FFFFFF",
+          "simbolo": "●",
+          "pista": "Círculo gris",
+          "aprendizaje": "¡Bien hecho! El gris combina blanco y negro y aparece en piedras y elefantes.",
+          "audioObjetivo": "assets/audio/colores-gris-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-gris-aprendizaje.mp3"
+        },
+        {
+          "id": "celeste",
+          "etiqueta": "Celeste",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Light blue",
+              "consigna": "Choose the color Light blue",
+              "pista": "Light blue shape",
+              "aprendizaje": "Very good! Light blue is a soft shade of blue, like a clear sky."
+            },
+            "pt": {
+              "etiqueta": "Azul-claro",
+              "consigna": "Escolha a cor Azul-claro",
+              "pista": "Rombo celeste",
+              "aprendizaje": "Muito bem! O azul-claro é uma tonalidade suave que lembra o céu limpo."
+            }
+          },
+          "consigna": "Elegí el color Celeste",
+          "valorVisual": "#81D4FA",
+          "contrasteTexto": "#111111",
+          "simbolo": "◆",
+          "pista": "Rombo celeste",
+          "aprendizaje": "¡Muy bien! El celeste es una mezcla clara de azul y recuerda el cielo despejado.",
+          "audioObjetivo": "assets/audio/colores-celeste-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/colores-celeste-aprendizaje.mp3"
         }
       ]
     },
@@ -175,71 +331,35 @@
       "tipoObjetivo": "palabra",
       "estado": "base",
       "opcionesPorRonda": 4,
-      "items": [
-        {
-          "id": "agua",
-          "etiqueta": "Agua",
-          "traducciones": {
-            "en": { "etiqueta": "Water" },
-            "pt": { "etiqueta": "Água" }
-          },
-          "consigna": "Elegí la palabra Agua",
-          "valorVisual": "Agua",
-          "simbolo": "💧",
-          "imagenId": "agua",
-          "pista": "Palabra cotidiana",
-          "aprendizaje": "¡Bien! El agua es esencial para hidratarnos todos los días y cuidar la vida.",
-          "audioObjetivo": "assets/audio/vocabulario-agua-objetivo.mp3",
-          "audioAprendizaje": "assets/audio/vocabulario-agua-aprendizaje.mp3"
-        },
-        {
-          "id": "casa",
-          "etiqueta": "Casa",
-          "traducciones": {
-            "en": { "etiqueta": "House" },
-            "pt": { "etiqueta": "Casa" }
-          },
-          "consigna": "Elegí la palabra Casa",
-          "valorVisual": "Casa",
-          "simbolo": "🏠",
-          "imagenId": "casa",
-          "pista": "Palabra cotidiana",
-          "aprendizaje": "¡Correcto! Casa nombra el lugar donde vivimos y descansamos.",
-          "audioObjetivo": "assets/audio/vocabulario-casa-objetivo.mp3",
-          "audioAprendizaje": "assets/audio/vocabulario-casa-aprendizaje.mp3"
-        },
-        {
-          "id": "libro",
-          "etiqueta": "Libro",
-          "traducciones": {
-            "en": { "etiqueta": "Book" },
-            "pt": { "etiqueta": "Livro" }
-          },
-          "consigna": "Elegí la palabra Libro",
-          "valorVisual": "Libro",
-          "simbolo": "📖",
-          "imagenId": "libro",
-          "pista": "Palabra cotidiana",
-          "aprendizaje": "¡Muy bien! Un libro guarda historias, conocimientos y palabras para leer.",
-          "audioObjetivo": "assets/audio/vocabulario-libro-objetivo.mp3",
-          "audioAprendizaje": "assets/audio/vocabulario-libro-aprendizaje.mp3"
-        },
-        {
-          "id": "sol",
-          "etiqueta": "Sol",
-          "traducciones": {
-            "en": { "etiqueta": "Sun" },
-            "pt": { "etiqueta": "Sol" }
-          },
-          "consigna": "Elegí la palabra Sol",
-          "valorVisual": "Sol",
-          "simbolo": "☀",
-          "imagenId": "sol",
-          "pista": "Palabra cotidiana",
-          "aprendizaje": "¡Excelente! El sol nos da luz y calor durante el día.",
-          "audioObjetivo": "assets/audio/vocabulario-sol-objetivo.mp3",
-          "audioAprendizaje": "assets/audio/vocabulario-sol-aprendizaje.mp3"
-        }
+      "items": [],
+      "palabrasIds": [
+        "agua",
+        "casa",
+        "libro",
+        "sol",
+        "gato",
+        "luna",
+        "mesa",
+        "pato",
+        "flor",
+        "pan",
+        "pez",
+        "rey",
+        "uva",
+        "raton",
+        "dedo",
+        "mano",
+        "nube",
+        "arbol",
+        "leche",
+        "queso",
+        "tren",
+        "taza",
+        "vaca",
+        "jirafa",
+        "llave",
+        "huevo",
+        "zapato"
       ]
     },
     {
@@ -254,61 +374,495 @@
           "id": "letra-a",
           "etiqueta": "A",
           "traducciones": {
-            "en": { "etiqueta": "A" },
-            "pt": { "etiqueta": "A" }
+            "en": {
+              "etiqueta": "A"
+            },
+            "pt": {
+              "etiqueta": "A"
+            }
           },
           "consigna": "Elegí la letra A",
           "valorVisual": "A",
           "simbolo": "A",
-          "pista": "Primera vocal",
-          "aprendizaje": "¡Bien! La A es la primera letra del abecedario y una vocal abierta, como en Árbol.",
+          "pista": "Vocal",
+          "aprendizaje": "¡Muy bien! La letra A forma parte del abecedario y ayuda a leer muchas palabras.",
           "audioObjetivo": "assets/audio/letras-a-objetivo.mp3",
           "audioAprendizaje": "assets/audio/letras-a-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-b",
+          "etiqueta": "B",
+          "traducciones": {
+            "en": {
+              "etiqueta": "B"
+            },
+            "pt": {
+              "etiqueta": "B"
+            }
+          },
+          "consigna": "Elegí la letra B",
+          "valorVisual": "B",
+          "simbolo": "B",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra B forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-b-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-b-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-c",
+          "etiqueta": "C",
+          "traducciones": {
+            "en": {
+              "etiqueta": "C"
+            },
+            "pt": {
+              "etiqueta": "C"
+            }
+          },
+          "consigna": "Elegí la letra C",
+          "valorVisual": "C",
+          "simbolo": "C",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra C forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-c-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-c-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-d",
+          "etiqueta": "D",
+          "traducciones": {
+            "en": {
+              "etiqueta": "D"
+            },
+            "pt": {
+              "etiqueta": "D"
+            }
+          },
+          "consigna": "Elegí la letra D",
+          "valorVisual": "D",
+          "simbolo": "D",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra D forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-d-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-d-aprendizaje.mp3"
         },
         {
           "id": "letra-e",
           "etiqueta": "E",
           "traducciones": {
-            "en": { "etiqueta": "E" },
-            "pt": { "etiqueta": "E" }
+            "en": {
+              "etiqueta": "E"
+            },
+            "pt": {
+              "etiqueta": "E"
+            }
           },
           "consigna": "Elegí la letra E",
           "valorVisual": "E",
           "simbolo": "E",
-          "pista": "Segunda vocal",
-          "aprendizaje": "¡Correcto! La E es la segunda vocal y comienza palabras como Estrella.",
+          "pista": "Vocal",
+          "aprendizaje": "¡Muy bien! La letra E forma parte del abecedario y ayuda a leer muchas palabras.",
           "audioObjetivo": "assets/audio/letras-e-objetivo.mp3",
           "audioAprendizaje": "assets/audio/letras-e-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-f",
+          "etiqueta": "F",
+          "traducciones": {
+            "en": {
+              "etiqueta": "F"
+            },
+            "pt": {
+              "etiqueta": "F"
+            }
+          },
+          "consigna": "Elegí la letra F",
+          "valorVisual": "F",
+          "simbolo": "F",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra F forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-f-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-f-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-g",
+          "etiqueta": "G",
+          "traducciones": {
+            "en": {
+              "etiqueta": "G"
+            },
+            "pt": {
+              "etiqueta": "G"
+            }
+          },
+          "consigna": "Elegí la letra G",
+          "valorVisual": "G",
+          "simbolo": "G",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra G forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-g-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-g-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-h",
+          "etiqueta": "H",
+          "traducciones": {
+            "en": {
+              "etiqueta": "H"
+            },
+            "pt": {
+              "etiqueta": "H"
+            }
+          },
+          "consigna": "Elegí la letra H",
+          "valorVisual": "H",
+          "simbolo": "H",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra H forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-h-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-h-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-i",
+          "etiqueta": "I",
+          "traducciones": {
+            "en": {
+              "etiqueta": "I"
+            },
+            "pt": {
+              "etiqueta": "I"
+            }
+          },
+          "consigna": "Elegí la letra I",
+          "valorVisual": "I",
+          "simbolo": "I",
+          "pista": "Vocal",
+          "aprendizaje": "¡Muy bien! La letra I forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-i-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-i-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-j",
+          "etiqueta": "J",
+          "traducciones": {
+            "en": {
+              "etiqueta": "J"
+            },
+            "pt": {
+              "etiqueta": "J"
+            }
+          },
+          "consigna": "Elegí la letra J",
+          "valorVisual": "J",
+          "simbolo": "J",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra J forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-j-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-j-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-k",
+          "etiqueta": "K",
+          "traducciones": {
+            "en": {
+              "etiqueta": "K"
+            },
+            "pt": {
+              "etiqueta": "K"
+            }
+          },
+          "consigna": "Elegí la letra K",
+          "valorVisual": "K",
+          "simbolo": "K",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra K forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-k-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-k-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-l",
+          "etiqueta": "L",
+          "traducciones": {
+            "en": {
+              "etiqueta": "L"
+            },
+            "pt": {
+              "etiqueta": "L"
+            }
+          },
+          "consigna": "Elegí la letra L",
+          "valorVisual": "L",
+          "simbolo": "L",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra L forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-l-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-l-aprendizaje.mp3"
         },
         {
           "id": "letra-m",
           "etiqueta": "M",
           "traducciones": {
-            "en": { "etiqueta": "M" },
-            "pt": { "etiqueta": "M" }
+            "en": {
+              "etiqueta": "M"
+            },
+            "pt": {
+              "etiqueta": "M"
+            }
           },
           "consigna": "Elegí la letra M",
           "valorVisual": "M",
           "simbolo": "M",
           "pista": "Consonante",
-          "aprendizaje": "¡Muy bien! La M suena juntando los labios y abre palabras como Mano y Mesa.",
+          "aprendizaje": "¡Muy bien! La letra M forma parte del abecedario y ayuda a leer muchas palabras.",
           "audioObjetivo": "assets/audio/letras-m-objetivo.mp3",
           "audioAprendizaje": "assets/audio/letras-m-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-n",
+          "etiqueta": "N",
+          "traducciones": {
+            "en": {
+              "etiqueta": "N"
+            },
+            "pt": {
+              "etiqueta": "N"
+            }
+          },
+          "consigna": "Elegí la letra N",
+          "valorVisual": "N",
+          "simbolo": "N",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra N forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-n-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-n-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-o",
+          "etiqueta": "O",
+          "traducciones": {
+            "en": {
+              "etiqueta": "O"
+            },
+            "pt": {
+              "etiqueta": "O"
+            }
+          },
+          "consigna": "Elegí la letra O",
+          "valorVisual": "O",
+          "simbolo": "O",
+          "pista": "Vocal",
+          "aprendizaje": "¡Muy bien! La letra O forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-o-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-o-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-p",
+          "etiqueta": "P",
+          "traducciones": {
+            "en": {
+              "etiqueta": "P"
+            },
+            "pt": {
+              "etiqueta": "P"
+            }
+          },
+          "consigna": "Elegí la letra P",
+          "valorVisual": "P",
+          "simbolo": "P",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra P forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-p-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-p-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-q",
+          "etiqueta": "Q",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Q"
+            },
+            "pt": {
+              "etiqueta": "Q"
+            }
+          },
+          "consigna": "Elegí la letra Q",
+          "valorVisual": "Q",
+          "simbolo": "Q",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra Q forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-q-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-q-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-r",
+          "etiqueta": "R",
+          "traducciones": {
+            "en": {
+              "etiqueta": "R"
+            },
+            "pt": {
+              "etiqueta": "R"
+            }
+          },
+          "consigna": "Elegí la letra R",
+          "valorVisual": "R",
+          "simbolo": "R",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra R forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-r-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-r-aprendizaje.mp3"
         },
         {
           "id": "letra-s",
           "etiqueta": "S",
           "traducciones": {
-            "en": { "etiqueta": "S" },
-            "pt": { "etiqueta": "S" }
+            "en": {
+              "etiqueta": "S"
+            },
+            "pt": {
+              "etiqueta": "S"
+            }
           },
           "consigna": "Elegí la letra S",
           "valorVisual": "S",
           "simbolo": "S",
           "pista": "Consonante",
-          "aprendizaje": "¡Genial! La S tiene un sonido suave y aparece en Sol y Sonrisa.",
+          "aprendizaje": "¡Muy bien! La letra S forma parte del abecedario y ayuda a leer muchas palabras.",
           "audioObjetivo": "assets/audio/letras-s-objetivo.mp3",
           "audioAprendizaje": "assets/audio/letras-s-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-t",
+          "etiqueta": "T",
+          "traducciones": {
+            "en": {
+              "etiqueta": "T"
+            },
+            "pt": {
+              "etiqueta": "T"
+            }
+          },
+          "consigna": "Elegí la letra T",
+          "valorVisual": "T",
+          "simbolo": "T",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra T forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-t-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-t-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-u",
+          "etiqueta": "U",
+          "traducciones": {
+            "en": {
+              "etiqueta": "U"
+            },
+            "pt": {
+              "etiqueta": "U"
+            }
+          },
+          "consigna": "Elegí la letra U",
+          "valorVisual": "U",
+          "simbolo": "U",
+          "pista": "Vocal",
+          "aprendizaje": "¡Muy bien! La letra U forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-u-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-u-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-v",
+          "etiqueta": "V",
+          "traducciones": {
+            "en": {
+              "etiqueta": "V"
+            },
+            "pt": {
+              "etiqueta": "V"
+            }
+          },
+          "consigna": "Elegí la letra V",
+          "valorVisual": "V",
+          "simbolo": "V",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra V forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-v-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-v-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-w",
+          "etiqueta": "W",
+          "traducciones": {
+            "en": {
+              "etiqueta": "W"
+            },
+            "pt": {
+              "etiqueta": "W"
+            }
+          },
+          "consigna": "Elegí la letra W",
+          "valorVisual": "W",
+          "simbolo": "W",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra W forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-w-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-w-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-x",
+          "etiqueta": "X",
+          "traducciones": {
+            "en": {
+              "etiqueta": "X"
+            },
+            "pt": {
+              "etiqueta": "X"
+            }
+          },
+          "consigna": "Elegí la letra X",
+          "valorVisual": "X",
+          "simbolo": "X",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra X forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-x-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-x-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-y",
+          "etiqueta": "Y",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Y"
+            },
+            "pt": {
+              "etiqueta": "Y"
+            }
+          },
+          "consigna": "Elegí la letra Y",
+          "valorVisual": "Y",
+          "simbolo": "Y",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra Y forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-y-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-y-aprendizaje.mp3"
+        },
+        {
+          "id": "letra-z",
+          "etiqueta": "Z",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Z"
+            },
+            "pt": {
+              "etiqueta": "Z"
+            }
+          },
+          "consigna": "Elegí la letra Z",
+          "valorVisual": "Z",
+          "simbolo": "Z",
+          "pista": "Consonante",
+          "aprendizaje": "¡Muy bien! La letra Z forma parte del abecedario y ayuda a leer muchas palabras.",
+          "audioObjetivo": "assets/audio/letras-z-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/letras-z-aprendizaje.mp3"
         }
       ]
     },
@@ -469,6 +1023,106 @@
           "aprendizaje": "¡Excelente! Un dado tiene 6 caras y un insecto puede tener 6 patas.",
           "audioObjetivo": "assets/audio/numeros-6-objetivo.mp3",
           "audioAprendizaje": "assets/audio/numeros-6-aprendizaje.mp3"
+        },
+        {
+          "id": "num-7",
+          "etiqueta": "Siete",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Seven",
+              "consigna": "Choose the number 7",
+              "pista": "Seven",
+              "aprendizaje": "Great! There are 7 days in one week."
+            },
+            "pt": {
+              "etiqueta": "Sete",
+              "consigna": "Escolha o número 7",
+              "pista": "Sete",
+              "aprendizaje": "Ótimo! Uma semana tem 7 dias."
+            }
+          },
+          "consigna": "Elegí el número Siete",
+          "valorVisual": "7",
+          "simbolo": "7",
+          "pista": "Siete",
+          "aprendizaje": "¡Muy bien! Una semana tiene 7 días.",
+          "audioObjetivo": "assets/audio/numeros-7-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-7-aprendizaje.mp3"
+        },
+        {
+          "id": "num-8",
+          "etiqueta": "Ocho",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Eight",
+              "consigna": "Choose the number 8",
+              "pista": "Eight",
+              "aprendizaje": "Excellent! An octopus has 8 flexible arms."
+            },
+            "pt": {
+              "etiqueta": "Oito",
+              "consigna": "Escolha o número 8",
+              "pista": "Oito",
+              "aprendizaje": "Excelente! Um polvo tem 8 braços flexíveis."
+            }
+          },
+          "consigna": "Elegí el número Ocho",
+          "valorVisual": "8",
+          "simbolo": "8",
+          "pista": "Ocho",
+          "aprendizaje": "¡Excelente! Un pulpo tiene 8 brazos flexibles.",
+          "audioObjetivo": "assets/audio/numeros-8-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-8-aprendizaje.mp3"
+        },
+        {
+          "id": "num-9",
+          "etiqueta": "Nueve",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Nine",
+              "consigna": "Choose the number 9",
+              "pista": "Nine",
+              "aprendizaje": "Great! Nine comes just before ten."
+            },
+            "pt": {
+              "etiqueta": "Nove",
+              "consigna": "Escolha o número 9",
+              "pista": "Nove",
+              "aprendizaje": "Ótimo! O nove vem logo antes do dez."
+            }
+          },
+          "consigna": "Elegí el número Nueve",
+          "valorVisual": "9",
+          "simbolo": "9",
+          "pista": "Nueve",
+          "aprendizaje": "¡Muy bien! El nueve viene justo antes del diez.",
+          "audioObjetivo": "assets/audio/numeros-9-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-9-aprendizaje.mp3"
+        },
+        {
+          "id": "num-10",
+          "etiqueta": "Diez",
+          "traducciones": {
+            "en": {
+              "etiqueta": "Ten",
+              "consigna": "Choose the number 10",
+              "pista": "Ten",
+              "aprendizaje": "Excellent! We have 10 fingers on our two hands."
+            },
+            "pt": {
+              "etiqueta": "Dez",
+              "consigna": "Escolha o número 10",
+              "pista": "Dez",
+              "aprendizaje": "Excelente! Temos 10 dedos nas duas mãos."
+            }
+          },
+          "consigna": "Elegí el número Diez",
+          "valorVisual": "10",
+          "simbolo": "10",
+          "pista": "Diez",
+          "aprendizaje": "¡Excelente! Tenemos 10 dedos en nuestras dos manos.",
+          "audioObjetivo": "assets/audio/numeros-10-objetivo.mp3",
+          "audioAprendizaje": "assets/audio/numeros-10-aprendizaje.mp3"
         }
       ]
     },
@@ -479,103 +1133,35 @@
       "tipoObjetivo": "completar",
       "estado": "completo",
       "opcionesPorRonda": 4,
-      "items": [
-        {
-          "id": "comp-casa",
-          "etiqueta": "Casa",
-          "traducciones": {
-            "en": { "etiqueta": "House" },
-            "pt": { "etiqueta": "Casa" }
-          },
-          "consigna": "Completá la palabra Casa",
-          "valorVisual": "Casa",
-          "simbolo": "🏠",
-          "imagenId": "casa",
-          "descripcionImagen": "Ilustración de una casa con techo triangular rojo y puerta cálida.",
-          "pista": "Lugar donde vivimos",
-          "descripcionAcierto": "nombra el hogar donde vivimos y descansamos.",
-          "aprendizaje": "¡Muy bien! Casa se escribe C-A-S-A y nombra el hogar donde vivimos y descansamos."
-        },
-        {
-          "id": "comp-gato",
-          "etiqueta": "Gato",
-          "traducciones": {
-            "en": { "etiqueta": "Cat" },
-            "pt": { "etiqueta": "Gato" }
-          },
-          "consigna": "Completá la palabra Gato",
-          "valorVisual": "Gato",
-          "simbolo": "🐱",
-          "imagenId": "gato",
-          "descripcionImagen": "Ilustración de un gato curioso con orejas en punta y bigotes.",
-          "pista": "Animal doméstico que maúlla",
-          "descripcionAcierto": "es un animal ágil al que le gusta jugar y dormir al sol.",
-          "aprendizaje": "¡Excelente! Gato se escribe G-A-T-O. Es un animal ágil al que le gusta jugar y dormir al sol."
-        },
-        {
-          "id": "comp-luna",
-          "etiqueta": "Luna",
-          "traducciones": {
-            "en": { "etiqueta": "Moon" },
-            "pt": { "etiqueta": "Lua" }
-          },
-          "consigna": "Completá la palabra Luna",
-          "valorVisual": "Luna",
-          "simbolo": "🌙",
-          "imagenId": "luna",
-          "descripcionImagen": "Ilustración de una luna creciente amarilla acompañada de estrellas.",
-          "pista": "Brilla en el cielo de noche",
-          "descripcionAcierto": "gira alrededor de la Tierra e ilumina la noche.",
-          "aprendizaje": "¡Genial! Luna se escribe L-U-N-A y gira alrededor de la Tierra iluminando la noche."
-        },
-        {
-          "id": "comp-mesa",
-          "etiqueta": "Mesa",
-          "traducciones": {
-            "en": { "etiqueta": "Table" },
-            "pt": { "etiqueta": "Mesa" }
-          },
-          "consigna": "Completá la palabra Mesa",
-          "valorVisual": "Mesa",
-          "simbolo": "🪑",
-          "imagenId": "mesa",
-          "descripcionImagen": "Ilustración de una mesa de madera con cuatro patas.",
-          "pista": "Mueble donde comemos o dibujamos",
-          "descripcionAcierto": "nos sirve para comer, estudiar y compartir en familia.",
-          "aprendizaje": "¡Correcto! Mesa se escribe M-E-S-A. Nos sirve para comer, estudiar y compartir en familia."
-        },
-        {
-          "id": "comp-pato",
-          "etiqueta": "Pato",
-          "traducciones": {
-            "en": { "etiqueta": "Duck" },
-            "pt": { "etiqueta": "Pato" }
-          },
-          "consigna": "Completá la palabra Pato",
-          "valorVisual": "Pato",
-          "simbolo": "🦆",
-          "imagenId": "pato",
-          "descripcionImagen": "Ilustración de un pato simpático con pico ancho nadando en el agua.",
-          "pista": "Ave que nada en lagunas",
-          "descripcionAcierto": "tiene patas con membrana para nadar muy rápido.",
-          "aprendizaje": "¡Bien hecho! Pato se escribe P-A-T-O y tiene patas con membrana para nadar muy rápido."
-        },
-        {
-          "id": "comp-flor",
-          "etiqueta": "Flor",
-          "traducciones": {
-            "en": { "etiqueta": "Flower" },
-            "pt": { "etiqueta": "Flor" }
-          },
-          "consigna": "Completá la palabra Flor",
-          "valorVisual": "Flor",
-          "simbolo": "🌸",
-          "imagenId": "flor",
-          "descripcionImagen": "Ilustración de una flor con cinco pétalos abiertos y tallo verde.",
-          "pista": "Crece en plantas y jardines",
-          "descripcionAcierto": "ayuda a las plantas a atraer abejas y mariposas.",
-          "aprendizaje": "¡Acertaste! Flor se escribe F-L-O-R y ayuda a las plantas a atraer abejas y mariposas."
-        }
+      "items": [],
+      "palabrasIds": [
+        "agua",
+        "casa",
+        "libro",
+        "sol",
+        "gato",
+        "luna",
+        "mesa",
+        "pato",
+        "flor",
+        "pan",
+        "pez",
+        "rey",
+        "uva",
+        "raton",
+        "dedo",
+        "mano",
+        "nube",
+        "arbol",
+        "leche",
+        "queso",
+        "tren",
+        "taza",
+        "vaca",
+        "jirafa",
+        "llave",
+        "huevo",
+        "zapato"
       ]
     },
     {
@@ -585,139 +1171,35 @@
       "tipoObjetivo": "ortografia",
       "estado": "completo",
       "opcionesPorRonda": 4,
-      "items": [
-        {
-          "id": "ort-vaca",
-          "etiqueta": "Vaca",
-          "erroresOrtograficos": ["Baca", "Vaka", "Baka"],
-          "traducciones": {
-            "en": {
-              "etiqueta": "Cow",
-              "erroresOrtograficos": ["Kow", "Cau", "Cowe"]
-            },
-            "pt": {
-              "etiqueta": "Vaca",
-              "erroresOrtograficos": ["Baca", "Vaka", "Vaça"]
-            }
-          },
-          "consigna": "¿Cómo se escribe Vaca?",
-          "valorVisual": "Vaca",
-          "simbolo": "🐄",
-          "imagenId": "vaca",
-          "descripcionImagen": "Ilustración de una vaca blanca con manchas oscuras y cuernos cortos.",
-          "pista": "Animal de campo que da leche",
-          "aprendizaje": "¡Correcto! Vaca se escribe con V corta al inicio y C antes de la A."
-        },
-        {
-          "id": "ort-jirafa",
-          "etiqueta": "Jirafa",
-          "erroresOrtograficos": ["Girafa", "Jiraffa", "Giraffa"],
-          "traducciones": {
-            "en": {
-              "etiqueta": "Giraffe",
-              "erroresOrtograficos": ["Jiraffe", "Girafe", "Gerafe"]
-            },
-            "pt": {
-              "etiqueta": "Girafa",
-              "erroresOrtograficos": ["Jirafa", "Giraffa", "Jiraffa"]
-            }
-          },
-          "consigna": "¿Cómo se escribe Jirafa?",
-          "valorVisual": "Jirafa",
-          "simbolo": "🦒",
-          "imagenId": "jirafa",
-          "descripcionImagen": "Ilustración de una jirafa alta de cuello largo con manchas marrones.",
-          "pista": "Animal muy alto de cuello largo",
-          "aprendizaje": "¡Muy bien! Jirafa en español se escribe con J al principio y una sola F."
-        },
-        {
-          "id": "ort-llave",
-          "etiqueta": "Llave",
-          "erroresOrtograficos": ["Yave", "Llabe", "Yabe"],
-          "traducciones": {
-            "en": {
-              "etiqueta": "Key",
-              "erroresOrtograficos": ["Kei", "Kie", "Kee"]
-            },
-            "pt": {
-              "etiqueta": "Chave",
-              "erroresOrtograficos": ["Xave", "Chabe", "Xabe"]
-            }
-          },
-          "consigna": "¿Cómo se escribe Llave?",
-          "valorVisual": "Llave",
-          "simbolo": "🔑",
-          "imagenId": "llave",
-          "descripcionImagen": "Ilustración de una llave metálica dorada para abrir puertas.",
-          "pista": "Objeto metálico para abrir puertas",
-          "aprendizaje": "¡Excelente! Llave comienza con doble L (LL) y se escribe con V corta."
-        },
-        {
-          "id": "ort-queso",
-          "etiqueta": "Queso",
-          "erroresOrtograficos": ["Keso", "Cueso", "Quezo"],
-          "traducciones": {
-            "en": {
-              "etiqueta": "Cheese",
-              "erroresOrtograficos": ["Chese", "Cheeze", "Chees"]
-            },
-            "pt": {
-              "etiqueta": "Queijo",
-              "erroresOrtograficos": ["Keijo", "Queixo", "Qeijo"]
-            }
-          },
-          "consigna": "¿Cómo se escribe Queso?",
-          "valorVisual": "Queso",
-          "simbolo": "🧀",
-          "imagenId": "queso",
-          "descripcionImagen": "Ilustración de una porción triangular de queso amarillo con agujeros.",
-          "pista": "Alimento amarillo con agujeros",
-          "aprendizaje": "¡Genial! En español el sonido fuerte antes de la E se escribe con Q-U: Queso."
-        },
-        {
-          "id": "ort-huevo",
-          "etiqueta": "Huevo",
-          "erroresOrtograficos": ["Uevo", "Huebo", "Guevo"],
-          "traducciones": {
-            "en": {
-              "etiqueta": "Egg",
-              "erroresOrtograficos": ["Eg", "Eeg", "Agg"]
-            },
-            "pt": {
-              "etiqueta": "Ovo",
-              "erroresOrtograficos": ["Hovo", "Obo", "Ouvo"]
-            }
-          },
-          "consigna": "¿Cómo se escribe Huevo?",
-          "valorVisual": "Huevo",
-          "simbolo": "🥚",
-          "imagenId": "huevo",
-          "descripcionImagen": "Ilustración de un huevo ovalado entero de color claro.",
-          "pista": "Tiene cáscara ovalada y se cocina",
-          "aprendizaje": "¡Muy bien! Las palabras que empiezan con 'hue-' llevan H muda al inicio y V en Huevo."
-        },
-        {
-          "id": "ort-zapato",
-          "etiqueta": "Zapato",
-          "erroresOrtograficos": ["Sapato", "Zapatto", "Capato"],
-          "traducciones": {
-            "en": {
-              "etiqueta": "Shoe",
-              "erroresOrtograficos": ["Shoo", "Shue", "Soe"]
-            },
-            "pt": {
-              "etiqueta": "Sapato",
-              "erroresOrtograficos": ["Zapato", "Sapatu", "Çapato"]
-            }
-          },
-          "consigna": "¿Cómo se escribe Zapato?",
-          "valorVisual": "Zapato",
-          "simbolo": "👟",
-          "imagenId": "zapato",
-          "descripcionImagen": "Ilustración de un zapato deportivo con cordones.",
-          "pista": "Se usa en los pies para caminar",
-          "aprendizaje": "¡Acertaste! Zapato en español se escribe con Z al inicio y una sola T."
-        }
+      "items": [],
+      "palabrasIds": [
+        "agua",
+        "casa",
+        "libro",
+        "sol",
+        "gato",
+        "luna",
+        "mesa",
+        "pato",
+        "flor",
+        "pan",
+        "pez",
+        "rey",
+        "uva",
+        "raton",
+        "dedo",
+        "mano",
+        "nube",
+        "arbol",
+        "leche",
+        "queso",
+        "tren",
+        "taza",
+        "vaca",
+        "jirafa",
+        "llave",
+        "huevo",
+        "zapato"
       ]
     }
   ]

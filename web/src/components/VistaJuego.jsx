@@ -534,7 +534,9 @@ export function VistaJuego({
           <div className="tarjeta-imagen-juego">
             <IlustracionPalabra
               imagenId={ronda.objetivo.imagenId}
+              imagen={ronda.objetivo.imagen}
               simbolo={ronda.objetivo.simbolo}
+              etiqueta={ronda.objetivo.etiquetaObjetivo || ronda.objetivo.etiqueta}
               descripcion={
                 catalogoImagenes?.[ronda.objetivo.imagenId]?.alt?.[preferencias.idiomaContenido] ||
                 catalogoImagenes?.[ronda.objetivo.imagenId]?.alt?.es ||
@@ -656,10 +658,12 @@ export function VistaJuego({
                 </span>
               ) : (
                 <span className="opcion-muestra-texto" aria-hidden="true">
-                  {partida.tipoObjetivo === 'palabra' && opcion.imagenId ? (
+                  {partida.tipoObjetivo === 'palabra' ? (
                     <IlustracionPalabra
                       imagenId={opcion.imagenId}
+                      imagen={opcion.imagen}
                       simbolo={opcion.simbolo || opcion.valorVisual || opcion.etiqueta}
+                      etiqueta={opcion.etiquetaObjetivo || opcion.etiqueta}
                       catalogoImagenes={catalogoImagenes}
                       idioma={preferencias.idiomaContenido}
                       decorativa={true}

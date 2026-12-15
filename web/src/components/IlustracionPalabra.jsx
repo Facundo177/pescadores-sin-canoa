@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 /**
  * Ilustraciones accesibles y de alto contraste para Vocabulario,
  * "Completar palabra" y "¿Cómo se escribe?".
- * Prioriza imágenes aprobadas en catalogo.json (generadas con Bedrock)
- * y hace fallback automático al SVG vectorial o al emoji si está pendiente o falla.
+ * Prioriza una imagen opcional o aprobada en catalogo.json y hace fallback
+ * automático al emoji, o a la primera letra si tampoco existe un emoji.
  */
 
 const TRAZO = '#3b1d14';
@@ -186,9 +186,19 @@ const ILUSTRACIONES = {
   zapato: SvgZapato
 };
 
+export function obtenerRespaldoVisual({ simbolo = '', etiqueta = '' } = {}) {
+  const emoji = String(simbolo || '').trim();
+  if (emoji) return emoji;
+
+  const texto = String(etiqueta || '').trim();
+  return texto ? texto.charAt(0).toLocaleUpperCase() : '';
+}
+
 export function IlustracionPalabra({
   imagenId,
+  imagen = '',
   simbolo = '',
+  etiqueta = '',
   descripcion = '',
   catalogoImagenes = null,
   idioma = 'es',
@@ -197,7 +207,7 @@ export function IlustracionPalabra({
   className = ''
 }) {
   const entradaCatalogo = imagenId && catalogoImagenes ? catalogoImagenes[imagenId] : null;
-  const archivo = entradaCatalogo?.archivo || '';
+  const archivo = imagen || entradaCatalogo?.archivo || '';
   const [errorCarga, setErrorCarga] = useState(false);
 
   useEffect(() => {
@@ -223,32 +233,15 @@ export function IlustracionPalabra({
     );
   }
 
-  const SvgComponente = usarSvgRespaldo ? ILUSTRACIONES[imagenId] : null;
-
-  if (!SvgComponente) {
-    return (
-      <span
-        className={`ilustracion-simbolo ${className}`.trim()}
-        role={!decorativa && descripcion ? 'img' : undefined}
-        aria-label={!decorativa && descripcion ? descripcion : undefined}
-        aria-hidden={decorativa || !descripcion ? true : undefined}
-      >
-        {simbolo}
-      </span>
-    );
-  }
-
+  const respaldo = obtenerRespaldoVisual({ simbolo, etiqueta });
   return (
-    <svg
-      viewBox="0 0 120 120"
-      width="120"
-      height="120"
+    <span
       className={`ilustracion-svg ${className}`.trim()}
       role={!decorativa && descripcion ? 'img' : undefined}
       aria-label={!decorativa && descripcion ? descripcion : undefined}
       aria-hidden={decorativa || !descripcion ? true : undefined}
     >
-      <SvgComponente />
-    </svg>
+      {respaldo}
+    </span>
   );
 }

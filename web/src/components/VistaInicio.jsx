@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { TablaRanking } from './TablaRanking.jsx';
 import { Landing } from './landing/Landing.jsx';
+import { obtenerOpcionesCantidadRondas } from '../../js/juego.js';
 
 export function VistaInicio({
   catalogo,
@@ -8,6 +10,7 @@ export function VistaInicio({
   onCambiarPreferencias,
   onIniciarNivel,
   onReiniciarProgreso,
+  onGenerarPalabrasBedrock,
   nivelRanking,
   onCambiarNivelRanking,
   ranking,
@@ -15,6 +18,17 @@ export function VistaInicio({
   onJugar,
   onAbrirAccesibilidad
 }) {
+  const [generandoBedrock, setGenerandoBedrock] = useState(false);
+
+  async function manejarBedrock(nivelId) {
+    setGenerandoBedrock(true);
+    try {
+      await onGenerarPalabrasBedrock(nivelId);
+    } finally {
+      setGenerandoBedrock(false);
+    }
+  }
+
   return (
     <div id="vista-inicio">
       <Landing catalogo={catalogo} onJugar={onJugar} onAbrirAccesibilidad={onAbrirAccesibilidad} />
@@ -108,6 +122,26 @@ export function VistaInicio({
                 Rondas: {nivel.items.length} · {textoProgreso}
               </p>
               <div className="tarjeta-nivel__acciones">
+                {obtenerOpcionesCantidadRondas(nivel.items.length).length > 0 && (
+                  <div className="control-select control-rondas-nivel">
+                    <label htmlFor={`rondas-${nivel.id}`}>Rondas por partida</label>
+                    <select
+                      id={`rondas-${nivel.id}`}
+                      value={obtenerOpcionesCantidadRondas(nivel.items.length).includes(preferencias.cantidadRondas)
+                        ? preferencias.cantidadRondas
+                        : obtenerOpcionesCantidadRondas(nivel.items.length).at(-1)}
+                      onChange={(event) => onCambiarPreferencias({
+                        cantidadRondas: Number(event.target.value)
+                      })}
+                    >
+                      {obtenerOpcionesCantidadRondas(nivel.items.length).map((cantidad) => (
+                        <option key={cantidad} value={cantidad}>
+                          {cantidad}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 <button
                   type="button"
                   className="btn btn--primario"
@@ -115,6 +149,16 @@ export function VistaInicio({
                 >
                   Jugar {nivel.titulo}
                 </button>
+                {nivel.id === 'vocabulario' && (
+                  <button
+                    type="button"
+                    className="btn btn--secundario"
+                    disabled={generandoBedrock}
+                    onClick={() => manejarBedrock(nivel.id)}
+                  >
+                    {generandoBedrock ? 'Generando palabras...' : 'Generar palabras (Bedrock / respaldo)'}
+                  </button>
+                )}
               </div>
             </article>
           );
