@@ -46,7 +46,8 @@ export function VistaResumen({
         apodo: apodoLimpio,
         nivelId: resumen.nivelId,
         puntaje: resumen.aciertos,
-        totalRondas: resumen.totalRondas
+        totalRondas: resumen.totalRondas,
+        duracionSeg: resumen.duracionSeg ?? null
       });
 
       setGuardadoOk(true);

@@ -275,7 +275,8 @@ export function crearPartida(nivel, config = {}, rng = Math.random) {
     opcionesDescartadas: [],
     itemsAprendidos: [],
     estado: 'jugando',
-    ultimoResultado: null
+    ultimoResultado: null,
+    iniciadoEn: Date.now()
   };
 }
 
@@ -560,12 +561,16 @@ export function avanzarRonda(estado) {
  * @returns {{ nivelId: string, nivelTitulo: string, aciertos: number, errores: number, totalRondas: number, itemsAprendidos: string[] }}
  */
 export function obtenerResumenPartida(estado) {
+  const duracionSeg = estado.iniciadoEn
+    ? Math.round((Date.now() - estado.iniciadoEn) / 1000)
+    : null;
   return {
     nivelId: estado.nivelId,
     nivelTitulo: estado.nivelTitulo,
     aciertos: estado.aciertos,
     errores: estado.errores,
     totalRondas: estado.rondas.length,
-    itemsAprendidos: [...estado.itemsAprendidos]
+    itemsAprendidos: [...estado.itemsAprendidos],
+    duracionSeg
   };
 }
