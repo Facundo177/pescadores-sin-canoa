@@ -128,4 +128,62 @@ describe('Lectura secuencial multilingüe', () => {
     expect(resultado).toEqual({ metodo: 'silencio' });
     expect(cola).toHaveLength(0);
   });
+
+  it('prioriza el audio MP3 de Polly en hablarSecuencia sin invocar Web Speech (incluso en Brave)', async () => {
+    const { cola, speechSynthesis } = prepararSpeechSynthesis();
+    vi.stubGlobal('navigator', { brave: { isBrave: async () => true } });
+    vi.stubGlobal(
+      'Audio',
+      class AudioPollyOk {
+        addEventListener() {}
+        removeEventListener() {}
+        pause() {}
+        play() {
+          return Promise.resolve();
+        }
+      }
+    );
+
+    const res = await hablarSecuencia({
+      segmentos: [{ texto: 'Observá la imagen', idioma: 'es' }],
+      audioUrl: 'assets/audio/colores-rojo-objetivo.mp3'
+    });
+
+    expect(res).toEqual({ metodo: 'polly' });
+    expect(cola).toHaveLength(0);
+    expect(speechSynthesis.speak).not.toHaveBeenCalled();
+  });
+
+  it('hace respaldo en Web Speech cuando el audio de Polly falla en hablarSecuencia', async () => {
+    const { cola } = prepararSpeechSynthesis();
+    vi.stubGlobal(
+      'Audio',
+      class AudioPollyError {
+        constructor() {
+          this.listeners = {};
+        }
+        addEventListener(evento, cb) {
+          this.listeners[evento] = cb;
+        }
+        removeEventListener() {}
+        pause() {}
+        play() {
+          queueMicrotask(() => this.listeners.error?.());
+          return new Promise(() => {});
+        }
+      }
+    );
+
+    const promesa = hablarSecuencia({
+      segmentos: [{ texto: 'Completá la palabra', idioma: 'es' }],
+      audioUrl: 'assets/audio/no-existe.mp3'
+    });
+
+    await new Promise((r) => setTimeout(r, 0));
+    expect(cola).toHaveLength(1);
+    expect(cola[0].text).toBe('Completá la palabra');
+    cola[0].onend();
+
+    await expect(promesa).resolves.toEqual({ metodo: 'webspeech' });
+  });
 });

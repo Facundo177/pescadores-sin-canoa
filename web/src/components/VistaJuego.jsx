@@ -134,6 +134,7 @@ export function VistaJuego({
             { texto: 'Observá la imagen. ¿Cómo se escribe', idioma: 'es' },
             { texto: etiquetaObjetivo, idioma }
           ],
+          audioUrl: idioma === 'es' ? ronda.objetivo.audioObjetivo : undefined,
           habilitado
         });
       }
@@ -144,6 +145,7 @@ export function VistaJuego({
             { texto: 'Completá la palabra', idioma: 'es' },
             { texto: etiquetaObjetivo, idioma }
           ],
+          audioUrl: idioma === 'es' ? ronda.objetivo.audioObjetivo : undefined,
           habilitado
         });
       }
@@ -360,6 +362,7 @@ export function VistaJuego({
             partida.tipoObjetivo,
             preferencias.idiomaContenido
           ),
+          audioUrl: preferencias.idiomaContenido === 'es' ? resultado.objetivo.audioAprendizaje : undefined,
           habilitado: preferencias.lecturaVoz
         });
         vibrar('acierto', { habilitado: preferencias.vibracionBajaVision });

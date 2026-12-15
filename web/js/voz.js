@@ -179,72 +179,97 @@ function hablarConWebSpeech(texto, idioma = 'es') {
 }
 
 /**
- * Lee varios fragmentos consecutivos, permitiendo usar una voz distinta por idioma.
- * @param {{ segmentos: Array<{ texto: string, idioma?: 'es'|'en'|'pt' }>, habilitado?: boolean }} opciones
- * @returns {Promise<{ metodo: 'webspeech' | 'silencio' }>}
+ * Lee varios fragmentos consecutivos, priorizando un audio MP3 de Polly si está disponible
+ * y usando Web Speech API por idioma como respaldo.
+ * @param {{ segmentos: Array<{ texto: string, idioma?: 'es'|'en'|'pt' }>, audioUrl?: string, habilitado?: boolean }} opciones
+ * @returns {Promise<{ metodo: 'polly' | 'webspeech' | 'silencio' }>}
  */
-export function hablarSecuencia({ segmentos, habilitado = true }) {
+export function hablarSecuencia({ segmentos, audioUrl, habilitado = true }) {
   detenerVoz();
+  const tokenActual = secuenciaToken;
 
-  const textos = Array.isArray(segmentos)
-    ? segmentos.filter((segmento) => segmento && segmento.texto && segmento.texto.trim())
-    : [];
-  if (!habilitado || textos.length === 0 || !soportaWebSpeech()) {
+  if (!habilitado) {
     return Promise.resolve({ metodo: 'silencio' });
   }
 
-  return new Promise((resolve) => {
-    let indice = 0;
-    let finalizada = false;
-    let intentosVoz = 0;
+  const ejecutarSecuenciaWebSpeech = () => {
+    const textos = Array.isArray(segmentos)
+      ? segmentos.filter((segmento) => segmento && segmento.texto && segmento.texto.trim())
+      : [];
+    if (textos.length === 0 || !soportaWebSpeech()) {
+      return Promise.resolve({ metodo: 'silencio' });
+    }
 
-    const finalizar = (metodo) => {
-      if (finalizada) return;
-      finalizada = true;
-      if (cancelarSecuenciaActual === cancelar) {
-        cancelarSecuenciaActual = null;
-      }
-      resolve({ metodo });
-    };
-    const cancelar = () => finalizar('silencio');
+    return new Promise((resolve) => {
+      let indice = 0;
+      let finalizada = false;
+      let intentosVoz = 0;
 
-    cancelarSecuenciaActual = cancelar;
+      const finalizar = (metodo) => {
+        if (finalizada) return;
+        finalizada = true;
+        if (cancelarSecuenciaActual === cancelar) {
+          cancelarSecuenciaActual = null;
+        }
+        resolve({ metodo });
+      };
+      const cancelar = () => finalizar('silencio');
 
-    const hablarSiguiente = () => {
-      if (finalizada) return;
-      if (indice >= textos.length) {
-        finalizar(intentosVoz > 0 ? 'webspeech' : 'silencio');
-        return;
-      }
+      cancelarSecuenciaActual = cancelar;
 
-      const segmento = textos[indice];
-      indice += 1;
-
-      try {
-        const utterance = crearUtterance(segmento.texto, segmento.idioma);
-        if (!utterance) {
-          hablarSiguiente();
+      const hablarSiguiente = () => {
+        if (finalizada || tokenActual !== secuenciaToken) {
+          finalizar('silencio');
+          return;
+        }
+        if (indice >= textos.length) {
+          finalizar(intentosVoz > 0 ? 'webspeech' : 'silencio');
           return;
         }
 
-        let segmentoFinalizado = false;
-        const avanzar = () => {
-          if (segmentoFinalizado) return;
-          segmentoFinalizado = true;
-          hablarSiguiente();
-        };
-        utterance.onend = avanzar;
-        utterance.onerror = avanzar;
-        hablandoWebSpeech = true;
-        window.speechSynthesis.speak(utterance);
-        intentosVoz += 1;
-      } catch {
-        hablarSiguiente();
-      }
-    };
+        const segmento = textos[indice];
+        indice += 1;
 
-    hablarSiguiente();
-  });
+        try {
+          const utterance = crearUtterance(segmento.texto, segmento.idioma);
+          if (!utterance) {
+            hablarSiguiente();
+            return;
+          }
+
+          let segmentoFinalizado = false;
+          const avanzar = () => {
+            if (segmentoFinalizado) return;
+            segmentoFinalizado = true;
+            hablarSiguiente();
+          };
+          utterance.onend = avanzar;
+          utterance.onerror = avanzar;
+          hablandoWebSpeech = true;
+          window.speechSynthesis.speak(utterance);
+          intentosVoz += 1;
+        } catch {
+          hablarSiguiente();
+        }
+      };
+
+      hablarSiguiente();
+    });
+  };
+
+  if (audioUrl) {
+    return reproducirAudioArchivo(audioUrl).then((reprodujoPolly) => {
+      if (tokenActual !== secuenciaToken) {
+        return { metodo: 'silencio' };
+      }
+      if (reprodujoPolly) {
+        return { metodo: 'polly' };
+      }
+      return ejecutarSecuenciaWebSpeech();
+    });
+  }
+
+  return ejecutarSecuenciaWebSpeech();
 }
 
 /**
